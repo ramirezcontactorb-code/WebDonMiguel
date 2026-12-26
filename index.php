@@ -844,7 +844,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 @media (max-width:760px){html{scroll-padding-top:122px}.menu{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;font-size:14px}.menu::-webkit-scrollbar{display:none}.menu a{padding:12px 15px;flex:none}}
 @media (max-width:560px){.top .nav{padding-block:9px}.top.scrolled .nav{padding-block:5px}}
 .qri-hoy{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}.qri-hoy li{padding:7px 13px;border-radius:99px;background:#eaf7fd;color:var(--ink);font-size:14.5px;font-weight:600}.qri-hoy b{color:#c81e2d;margin-left:3px}
-/* Logo y nombre en celeste. El camión entra manejando, frena y cada 8 segundos da otra vuelta */
+/* Logo y nombre en celeste. El camión entra manejando, frena y cada 10 segundos da otra vuelta */
 .logo-color{display:block;flex:none;width:79px;aspect-ratio:79/48;background-color:#01a0e1;-webkit-mask:url(img/logo.svg?v=5) center/contain no-repeat;mask:url(img/logo.svg?v=5) center/contain no-repeat}
 .f-logo .logo-color{display:block;width:95px;height:auto;border-radius:0;background:#01a0e1}
 .top .logo .wm,.f-logo .wm{color:#01a0e1!important}
@@ -852,36 +852,36 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 .top .logo{position:relative}
 .humo,.viento,.quema,.marcas{display:none}.logo-caja{position:relative;display:flex;flex:none}
 @media (prefers-reduced-motion:no-preference){
-  .top .logo{animation:conducir 8s infinite;will-change:transform}
-  .top .logo-color{transform-origin:35% 100%;animation:andar 8s infinite,brillo 8s infinite;background-image:linear-gradient(110deg,transparent 42%,#fffc 50%,transparent 58%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
-  .top .wm{display:inline-block;transform-origin:0 100%;animation:nombre 8s infinite}
+  .top .logo{animation:conducir 10s infinite;will-change:transform}
+  .top .logo-color{transform-origin:35% 100%;animation:andar 10s infinite,brillo 10s infinite;background-image:linear-gradient(110deg,transparent 42%,#fffc 50%,transparent 58%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
+  .top .wm{display:inline-block;transform-origin:0 100%;animation:nombre 10s infinite}
   /* líneas de velocidad */
   .top .logo::before,.top .logo::after{content:"";position:absolute;left:calc(100% + 8px);top:50%;height:36px;margin-top:-18px;opacity:0;pointer-events:none;transform-origin:0 50%;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#000 20%,transparent);mask:linear-gradient(90deg,#000 20%,transparent)}
-  .top .logo::before{width:210px;background-image:linear-gradient(#01a0e1,#01a0e1),linear-gradient(#01a0e1,#01a0e1),linear-gradient(#01a0e1,#01a0e1);background-size:65% 3px,100% 3px,50% 3px;background-position:0 2px,0 50%,0 33px;animation:rapido 8s linear infinite}
-  .top .logo::after{width:150px;left:calc(100% + 26px);background-image:linear-gradient(#6fcdf2,#6fcdf2),linear-gradient(#ed2939,#ed2939);background-size:100% 2px,70% 2px;background-position:0 10px,0 25px;animation:rapido 8s linear -.07s infinite}
+  .top .logo::before{width:210px;background-image:linear-gradient(#01a0e1,#01a0e1),linear-gradient(#01a0e1,#01a0e1),linear-gradient(#01a0e1,#01a0e1);background-size:65% 3px,100% 3px,50% 3px;background-position:0 2px,0 50%,0 33px;animation:rapido 10s linear infinite}
+  .top .logo::after{width:150px;left:calc(100% + 26px);background-image:linear-gradient(#6fcdf2,#6fcdf2),linear-gradient(#ed2939,#ed2939);background-size:100% 2px,70% 2px;background-position:0 10px,0 25px;animation:rapido 10s linear -.07s infinite}
   /* humo */
-  .humo{display:block;position:absolute;left:100%;bottom:2px;width:0;height:0;opacity:0;pointer-events:none;animation:enmarcha 8s linear infinite}
+  .humo{display:block;position:absolute;left:100%;bottom:2px;width:0;height:0;opacity:0;pointer-events:none;animation:enmarcha 10s linear infinite}
   .humo i{position:absolute;left:4px;bottom:0;width:13px;height:13px;border-radius:50%;background:#b9dcea;animation:puf .55s ease-out infinite}
   .humo i:nth-child(2){animation-delay:-.18s;background:#d3e9f2}.humo i:nth-child(3){animation-delay:-.36s}
   /* ruedas quemando asfalto: al frenar y, más fuerte, antes de salir */
   .quema{display:block;position:absolute;--h:48px;left:0;top:calc(50% - var(--h)/2);height:var(--h);width:calc(var(--h)*1.6458);overflow:visible;pointer-events:none}
-  .efe{animation:quemando 8s ease-in-out infinite}
+  .efe{animation:quemando 10s ease-in-out infinite}
   .giro circle{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:3.4 5.8;animation:girar .16s linear infinite}
-  .giro{animation:rodar 8s linear infinite}
+  .giro{animation:rodar 10s linear infinite}
   .hu{fill:#7f8a91;opacity:0;transform-box:fill-box;transform-origin:center;animation:quemar .68s ease-out infinite}
   .hu:nth-of-type(even){fill:#a9b3b9}
   .chi{stroke:#ff9d1c;stroke-width:1.4;stroke-linecap:round;fill:none;opacity:0;animation:chispa .33s linear infinite}
-  .marcas{display:block;position:absolute;--h:48px;left:0;top:calc(50% + var(--h)*.44);width:calc(var(--h)*1.6458);height:3px;pointer-events:none;opacity:0;animation:marcar 8s linear infinite}
-  .marcas::before,.marcas::after{content:"";position:absolute;top:0;left:19%;width:36%;height:3px;border-radius:3px;background:linear-gradient(90deg,#26282c,#26282cb0 55%,#26282c00);transform-origin:0 50%;animation:estirar 8s linear infinite}
+  .marcas{display:block;position:absolute;--h:48px;left:0;top:calc(50% + var(--h)*.44);width:calc(var(--h)*1.6458);height:3px;pointer-events:none;opacity:0;animation:marcar 10s linear infinite}
+  .marcas::before,.marcas::after{content:"";position:absolute;top:0;left:19%;width:36%;height:3px;border-radius:3px;background:linear-gradient(90deg,#26282c,#26282cb0 55%,#26282c00);transform-origin:0 50%;animation:estirar 10s linear infinite}
   .marcas::after{left:71%}
   /* viento: rayitas chicas que chocan con la cabina y pasan por encima */
-  .viento{display:block;position:absolute;--h:48px;top:calc(50% - var(--h)/2);left:calc(var(--h)*-.5417);height:var(--h);width:calc(var(--h)*1.25);overflow:visible;opacity:0;pointer-events:none;animation:enmarcha 8s linear infinite}
+  .viento{display:block;position:absolute;--h:48px;top:calc(50% - var(--h)/2);left:calc(var(--h)*-.5417);height:var(--h);width:calc(var(--h)*1.25);overflow:visible;opacity:0;pointer-events:none;animation:enmarcha 10s linear infinite}
   .viento path{fill:none;stroke:#01a0e1;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:var(--l) 100;animation:soplo .42s linear infinite}
   .viento path:nth-child(even){stroke:#6fcdf2;animation-duration:.34s}
 }
 @keyframes conducir{0%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.2,.65,.3,1)}13%{transform:translateX(-10px);animation-timing-function:ease-in-out}16%{transform:translateX(3px)}18%,87%{transform:none;animation-timing-function:ease-in-out}91%{transform:translateX(12px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateX(-85vw)}}
 @keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-2.5px) rotate(1.6deg)}10.5%{transform:none}13%{transform:rotate(-6deg)}15.5%{transform:rotate(2.5deg)}17.5%{transform:rotate(-1deg)}19%,83%{transform:none}84%,86%,88%{transform:translateY(-1px) rotate(-1.2deg)}85%,87%,89%{transform:translateY(.6px) rotate(.4deg)}91%{transform:rotate(-2deg)}93%,100%{transform:rotate(6deg)}}
-@keyframes nombre{0%,9%{transform:skewX(9deg)}13%{transform:skewX(-10deg)}15.5%{transform:skewX(4deg)}18%,87%{transform:none}91%{transform:skewX(-4deg)}94%,100%{transform:skewX(12deg)}}
+@keyframes nombre{0%,9%{transform:skewX(5deg)}13%{transform:skewX(-4deg)}16%{transform:skewX(1.5deg)}19%,88%{transform:none}91%{transform:skewX(-2deg)}94%,100%{transform:skewX(6deg)}}
 @keyframes brillo{0%,22%{background-position:100% 0}36%,100%{background-position:0 0}}
 @keyframes rapido{0%{opacity:1;transform:scaleX(1.2)}2%{transform:scaleX(.8)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.75)}8%{transform:scaleX(.95)}10.5%{opacity:.8;transform:scaleX(.45)}13%,91%{opacity:0;transform:scaleX(0)}93%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
 @keyframes enmarcha{0%,10%{opacity:1}20%,86%{opacity:0}90%,100%{opacity:1}}
@@ -1152,30 +1152,29 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* Mientras el camión espera, cada vuelta hace algo distinto: q1 motor encendido, q2 impaciente, q3 carga cilindros */
 .cil,.esc{display:none;position:absolute;pointer-events:none}.top .logo-color{position:relative;z-index:1}.top .wm i{display:inline-block;white-space:pre;font-style:normal;transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){
-  .top .wm i{animation:luz 8s calc(var(--i)*.045s) infinite}
+  .top .wm i{animation:luz 10s calc(var(--i)*.045s) infinite}
   .q1 .esc,.q3 .cil{display:block}
-  .top .q1 .logo-color{transform-origin:75% 100%;animation:andar 8s infinite,brillo 8s infinite,tiembla .17s linear infinite,acelera 8s ease-in-out infinite}
-  .top .q1 .wm i{animation:luz 8s calc(var(--i)*.045s) infinite,tiemblal .2s calc(var(--i)*-.07s) linear infinite}
-  .esc{left:73px;top:calc(50% + 10px);z-index:2;animation:solo 8s infinite}.esc b{position:absolute;width:9px;height:9px;border-radius:50%;background:#a9cfdf;animation:sube .9s ease-out infinite}.esc b:nth-child(2){animation-delay:-.3s}.esc b:nth-child(3){animation-delay:-.6s}
-  .top .q2 .logo-color{transform-origin:75% 100%;animation:andar 8s infinite,brillo 8s infinite,caballito 8s ease-in-out infinite}
-  .top .q2 .wm i{animation:luz 8s calc(var(--i)*.045s) infinite,empuje 8s calc(var(--i)*.02s) ease-in-out infinite}
-  .top .q3 .logo-color{animation:andar 8s infinite,brillo 8s infinite,recibe 8s ease-in-out infinite}
-  .top .q3 .wm i{animation:luz 8s calc(var(--i)*.045s) infinite,pisa 8s calc((13 - var(--i))*.115s + .75s) ease-in-out infinite}
-  .cil{--y:-5px;left:0;top:50%;width:10px;height:15px;margin-top:-23px;opacity:0;z-index:0;animation:carga 8s linear infinite}.cil.b{animation-name:carga2}.cil svg{display:block;width:100%;height:100%}
+  .top .q1 .logo-color{transform-origin:75% 100%;animation:andar 10s infinite,brillo 10s infinite,tiembla .17s linear infinite,acelera 10s ease-in-out infinite}
+  .top .q1 .wm i{animation:luz 10s calc(var(--i)*.045s) infinite}
+  .esc{left:73px;top:calc(50% + 10px);z-index:2;animation:solo 10s infinite}.esc b{position:absolute;width:9px;height:9px;border-radius:50%;background:#a9cfdf;animation:sube .9s ease-out infinite}.esc b:nth-child(2){animation-delay:-.3s}.esc b:nth-child(3){animation-delay:-.6s}
+  .top .q2 .logo-color{transform-origin:75% 100%;animation:andar 10s infinite,brillo 10s infinite,caballito 10s ease-in-out infinite}
+  .top .q2 .wm i{animation:luz 10s calc(var(--i)*.045s) infinite,empuje 10s calc(var(--i)*.02s) ease-in-out infinite}
+  .top .q3 .logo-color{animation:andar 10s infinite,brillo 10s infinite,recibe 10s ease-in-out infinite}
+  .top .q3 .wm i{animation:luz 10s calc(var(--i)*.045s) infinite,pisa 10s calc((13 - var(--i))*.144s + .94s) ease-in-out infinite}
+  .cil{--y:-5px;left:0;top:50%;width:10px;height:15px;margin-top:-23px;opacity:0;z-index:0;animation:carga 10s linear infinite}.cil.b{animation-name:carga2}.cil svg{display:block;width:100%;height:100%}
 }
 @media (max-width:560px){.esc{left:61px;top:calc(50% + 8px)}.cil{--y:-3px;margin-top:-20px;width:9px;height:13px}}
-@keyframes luz{0%,20%,30%,100%{color:#01a0e1}25%{color:#9adffb}}
+@keyframes luz{0%,20%,31%,100%{color:#01a0e1}25.5%{color:#46bdf0}}
 @keyframes tiembla{0%,100%{translate:0 0}25%{translate:.5px -1.4px}50%{translate:-.4px .3px}75%{translate:.3px -1px}}
-@keyframes tiemblal{0%,100%{translate:0 0}50%{translate:0 -1px}}
 @keyframes acelera{0%,34%,46%,62%,74%,100%{rotate:0deg}36%,64%{rotate:4deg}38%,66%{rotate:-1.5deg}40%,68%{rotate:3.5deg}43%,71%{rotate:-1deg}}
 @keyframes solo{0%,18%{opacity:0}21%,84%{opacity:1}88%,100%{opacity:0}}
 @keyframes sube{0%{transform:scale(.4);opacity:.95}100%{transform:translate(11px,-24px) scale(1.7);opacity:0}}
 @keyframes caballito{0%,21%{rotate:0deg;translate:0 0}25%{rotate:13deg;translate:3px 0}29%{rotate:10deg;translate:3px 0}32%{rotate:-3deg;translate:0 0}34%{rotate:0deg;translate:0 0}40%{translate:-9px 0;rotate:-3deg}43%{translate:7px 0;rotate:3deg}46%{translate:-7px 0;rotate:-3deg}49%{translate:7px 0;rotate:3deg}52%,60%{translate:0 0;rotate:0deg}64%{rotate:13deg;translate:3px 0}66%{rotate:9deg}68%{rotate:14deg;translate:3px 0}72%{rotate:-3deg;translate:0 0}75%,100%{rotate:0deg;translate:0 0}}
-@keyframes empuje{0%,31%{translate:0 0;rotate:0deg}33%{translate:0 -6px;rotate:0deg}35.5%,42%{translate:0 0;rotate:0deg}44%{translate:4px 0;rotate:12deg}47%{translate:0 0;rotate:-5deg}50%{translate:4px 0;rotate:12deg}54%{rotate:-4deg;translate:0 0}57%,71%{rotate:0deg;translate:0 0}73%{translate:0 -6px;rotate:0deg}76%,100%{translate:0 0;rotate:0deg}}
+@keyframes empuje{0%,42%,54%,100%{translate:0 0}47%{translate:2px 0}}
 @keyframes carga{0%,20%{left:103%;opacity:0;transform:translateY(var(--y))}21%{opacity:1}23%{left:93%;transform:translateY(0)}26%{transform:translateY(var(--y)) rotate(-14deg)}29%{left:77%;transform:none}32%{transform:translateY(var(--y)) rotate(12deg)}35%{left:61%;transform:none}38%{transform:translateY(var(--y)) rotate(-12deg)}41%{left:45%;transform:none;opacity:1}45%{left:29%;transform:translateY(var(--y)) rotate(-20deg);opacity:1}48%{left:24%;transform:translateY(10px);opacity:1}49%,100%{left:24%;transform:translateY(14px);opacity:0}}
 @keyframes carga2{0%,45%{left:103%;opacity:0;transform:translateY(var(--y))}46%{opacity:1}48%{left:93%;transform:none}51%{transform:translateY(var(--y)) rotate(-14deg)}54%{left:77%;transform:none}57%{transform:translateY(var(--y)) rotate(12deg)}60%{left:61%;transform:none}63%{transform:translateY(var(--y)) rotate(-12deg)}66%{left:45%;transform:none;opacity:1}70%{left:29%;transform:translateY(var(--y)) rotate(-20deg);opacity:1}73%{left:24%;transform:translateY(10px);opacity:1}74%,100%{left:24%;transform:translateY(14px);opacity:0}}
 @keyframes recibe{0%,47%{translate:0 0;scale:1}49%{translate:0 0;scale:1.06 .84}51.5%{scale:.97 1.05;translate:0 -3px}54%,72%{scale:1;translate:0 0}74%{translate:0 0;scale:1.06 .84}76.5%{scale:.97 1.05;translate:0 -3px}79%,100%{scale:1;translate:0 0}}
-@keyframes pisa{0%,11%{scale:1;translate:0 0}13%{scale:1.12 .72}16%{scale:.96 1.1;translate:0 -2px}19%,36%{scale:1;translate:0 0}38%{scale:1.12 .72}41%{scale:.96 1.1;translate:0 -2px}44%,100%{scale:1;translate:0 0}}
+@keyframes pisa{0%,11%,18%,100%{scale:1}13.5%{scale:1.02 .9}}
 /* Portada: el cuadro de Gasco da un saltito, le pasa un brillo y el logo late */
 @media (prefers-reduced-motion:no-preference){
   .hero .hero-marca{position:relative;overflow:hidden;transform-origin:50% 100%;animation:heroIn .9s var(--ease) both,marcasalta 6s ease-in-out 1.2s infinite}
@@ -1185,6 +1184,42 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @keyframes marcasalta{0%,14%,100%{translate:0 0;scale:1}2%{translate:0 0;scale:1.03 .92}5.5%{translate:0 -9px;scale:.985 1.04}9%{translate:0 0;scale:1.03 .93}11.5%{translate:0 -3px;scale:1}}
 @keyframes marcabrillo{0%,13%{transform:translateX(-110%)}32%,100%{transform:translateX(110%)}}
 @keyframes marcalate{0%,52%,68%,100%{scale:1;rotate:0deg}55%{scale:1.09;rotate:-2deg}58%{scale:1;rotate:0deg}61%{scale:1.09;rotate:2deg}64%{scale:1;rotate:0deg}}
+/* Precios y pasos del QR: se levantan de a uno, por turnos. Con el mouse encima se para el turno y se mueve solo el que se mira */
+@media (prefers-reduced-motion:no-preference){
+  .pcard,.qri-steps li{--t:0s;transition:translate .3s var(--ease),scale .3s var(--ease)}
+  .pcard:nth-child(2){--t:1.6s}
+  .pcard:nth-child(3){--t:3.2s}
+  .pcard:nth-child(4){--t:4.8s}
+  .qri-steps li:nth-child(2){--t:1.7s}
+  .qri-steps li:nth-child(3){--t:3.4s}
+  .qri-steps li:nth-child(4){--t:5.1s}
+  .pcard{animation:turno 8s ease-in-out calc(1s + var(--t)) infinite}
+  .pcard .foto-cil{transform-origin:50% 100%;animation:cilsalta 8s ease-in-out calc(1.12s + var(--t)) infinite}
+  .pbtn{animation:pedirzoom 8s ease-in-out calc(1.3s + var(--t)) infinite}
+  .qri-steps li{animation:turno 8.5s ease-in-out calc(1s + var(--t)) infinite}
+  .qri-steps li::before{transform-origin:50% 50%;animation:pasonum 8.5s ease-in-out calc(1.1s + var(--t)) infinite}
+  .qri-ic{animation:cilsalta 8.5s ease-in-out calc(1.12s + var(--t)) infinite}
+  /* "Cómo llegar": saltito cada 4 segundos */
+  .suc-ir:not(.suc-ll),.local .maps{transform-origin:50% 100%;animation:llegar 4s ease-in-out 1s infinite}
+  .suc-ir:hover,.local .maps:hover,.suc-ir:active,.suc-ir:focus-visible{animation:none!important}.suc-ir:not(.suc-ll):active{transform:scale(.96)}
+  @media (hover:hover){
+    .pgrid:hover :is(.pcard,.foto-cil,.pbtn),.qri-steps:hover :is(li,.qri-ic){animation:none}
+    .qri-steps:hover li::before{animation:none}
+    .pgrid .pcard:hover,.qri-steps li:hover{translate:0 -5px;scale:1.02;z-index:1}
+    .pgrid .pcard:hover .foto-cil,.qri-steps li:hover .qri-ic{animation:mirado .9s ease-in-out infinite}
+    .pgrid .pcard:hover .pbtn{animation:latido .9s ease-in-out infinite}
+    .pgrid .pcard .pbtn:hover{animation:none;scale:1.06}
+  }
+  .pbtn:active{animation:none!important;scale:.95}
+}
+@keyframes turno{0%,19%,100%{translate:0 0;scale:1}5%{translate:0 -6px;scale:1.02}7%,12%{translate:0 -5px;scale:1.018}}
+@keyframes cilsalta{0%,17%,100%{translate:0 0;scale:1;rotate:0deg}2%{translate:0 0;scale:1.06 .92}5%{translate:0 -7px;scale:.98 1.04;rotate:-3deg}8%{translate:0 0;scale:1.05 .94;rotate:0deg}11%{translate:0 -4px;scale:1;rotate:3deg}14%{translate:0 0;scale:1.02 .98;rotate:0deg}}
+@keyframes pedirzoom{0%,15%,100%{scale:1}4%{scale:1.09}7.5%{scale:.98}11%{scale:1.06}}
+@keyframes pasonum{0%,18%,100%{scale:1}5%{scale:1.35}8%{scale:1.15}12%{scale:1.22}}
+@keyframes llegar{0%,24%,100%{transform:none}3%{transform:scale(1.02,.94)}8%{transform:translateY(-4px) scale(1.03)}13%{transform:scale(1.02,.96)}18%{transform:translateY(-2px)}}
+@keyframes mirado{0%,100%{translate:0 0;rotate:0deg}30%{translate:0 -5px;rotate:-3deg}65%{translate:0 -1px;rotate:3deg}}
+@keyframes latido{0%,100%{scale:1}50%{scale:1.05}}
+@media (max-width:560px){@keyframes turno{0%,19%,100%{translate:0 0;scale:1}5%{translate:0 -4px;scale:1.03}7%,12%{translate:0 -3px;scale:1.025}}}
 </style>
 </head>
 <body>
@@ -1290,7 +1325,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
             <?php foreach (['domicilio', 'local'] as $modoP): $pi = gj_precio_info($c, $kg, $modoP); ?>
               <div class="pmodo<?= $pi['qr'] !== null ? ' conqr' : '' ?>" data-modo="<?= $modoP ?>"<?= $modoP === 'local' ? ' hidden' : '' ?>><?php if ($pi['qr'] !== null): ?><span class="qr-cinta">Descuento QR</span><?php endif; ?>
               <?php if ($pi['final'] === null): ?><span class="pamt consult">Consultar</span><span class="plbl">precio del día</span>
-              <?php elseif ($pi['qr'] !== null): ?><span class="pamt"><small>$</small><?= e($fmt($pi['qr'])) ?></span><span class="offer-qr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><?= preg_replace('~^con el uso de ~iu', '<span class="uso">$0</span><span class="con">Con </span>', e($textoQr)) ?></span><?php if ($pi['normal'] !== null && $pi['normal'] > $pi['qr']): ?><span class="pnormal">Precio normal <s><?= e(gj_clp($pi['normal'])) ?></s></span><span class="ahorro">Ahorras <?= e(gj_clp($pi['normal'] - $pi['qr'])) ?></span><?php endif; ?>
+              <?php elseif ($pi['qr'] !== null): ?><span class="pamt"><small>$</small><?= e($fmt($pi['qr'])) ?></span><span class="offer-qr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span><?= preg_replace('~^con el uso de ~iu', '<span class="uso">$0</span><span class="con">Con </span>', e($textoQr)) ?></span></span><?php if ($pi['normal'] !== null && $pi['normal'] > $pi['qr']): ?><span class="pnormal">Precio normal <s><?= e(gj_clp($pi['normal'])) ?></s></span><span class="ahorro">Ahorras <?= e(gj_clp($pi['normal'] - $pi['qr'])) ?></span><?php endif; ?>
               <?php else: ?><span class="pamt"><small>$</small><?= e($fmt($pi['final'])) ?></span><span class="plbl">por cilindro</span>
               <?php endif; ?>
               </div>

@@ -1,6 +1,7 @@
-Versión 26 (26-12-2026)
+Versión 27 (26-12-2026)
 
 Cambios:
+v27 Los cilindros, los pasos del QR y "Cómo llegar" se mueven por turnos y al pasar el mouse. Las letras del logo quedan más quietas y la vuelta es más lenta.
 v26 El cuadro de Gasco de la portada salta, brilla y late.
 v25 El camión del logo ya no enciende las luces.
 v24 Mientras espera, el camión del logo tiembla con el motor encendido, se impacienta o carga cilindros (se turnan).
