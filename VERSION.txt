@@ -1,0 +1,8 @@
+Versión 5 (26-12-2026)
+
+Cambios:
+v5  Menú nuevo de dos pisos con franja celeste, también en celular.
+v4  Número de versión en el panel y en este archivo.
+v3  Cuadro de Google Maps en todas las sucursales.
+v2  Mapa de portada: zoom solo a los locales a los 2 segundos y números separados.
+v1  Web de Gas Don Miguel: logo, colores, mapa de la Región Metropolitana y sucursales desde el panel.

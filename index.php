@@ -96,11 +96,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
 .logo-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--rojo);color:#fff;font-family:var(--f-serif);font-size:17px;letter-spacing:.02em}
-.nav-links{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--muted)}
-.nav-links a{text-decoration:none;position:relative;transition:color .3s}
-.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--rojo);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.nav-links a:hover{color:var(--ink)}
-.nav-links a:hover::after{transform:scaleX(1)}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden}
@@ -278,7 +273,6 @@ footer{border-top:1px solid var(--line);background:var(--bg-2);color:var(--ink);
   .perks div:nth-child(n+3){border-top:1px solid var(--line)}
   .locales,.steps{grid-template-columns:1fr}
   .steps{gap:32px}
-  .nav-links{display:none}
   .deal{padding:40px 32px;gap:32px}
   .foot{grid-template-columns:1fr 1fr}
   .safety{gap:48px}
@@ -659,8 +653,6 @@ section.band#seguridad{padding-top:56px}
 .qri-nota b{color:#ed2939}
 @media (max-width:860px){.qri-steps{grid-template-columns:1fr}.qri{padding:24px 18px}}
 .qr-link{color:#ed2939;font-weight:700;white-space:nowrap}
-.nav-links a.nav-qr{color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:6px}
-.nav-links a.nav-qr::before{content:"";width:8px;height:8px;border-radius:50%;background:#ed2939;box-shadow:0 0 0 3px #ed293933}
 #como-qr{scroll-margin-top:80px}
 .emergency .nums a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none;font-variant-numeric:tabular-nums;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
 .emergency .nums a.hot{background:#ed2939;color:#fff;border-color:#ed2939}
@@ -841,6 +833,16 @@ section.band#seguridad{padding-top:56px}
 .rm-no{position:absolute;inset:60px 16px auto;margin:0;padding-left:18px}
 @media (max-width:980px){.hero-foto.mapa-rm{aspect-ratio:1/.9;max-height:620px;width:100%}}
 @media (max-width:560px){.hero-foto.mapa-rm{aspect-ratio:1/1.12}.stage .price-tag{right:auto!important;left:10px!important}.rm-ti{left:12px;top:12px;font-size:11.5px}.rm-ti b{font-size:14.5px}.rm-ct{top:10px;right:10px}.rm-zm{right:10px;bottom:10px}}
+/* Menú de dos pisos: arriba logo y pedido, abajo franja celeste */
+.menu{display:flex;justify-content:center;background:var(--celeste-osc);font-size:14.5px;font-weight:600}
+.menu a{padding:13px 22px;color:#fff;text-decoration:none;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.menu a:hover{background:#ffffff24}.menu a.on{box-shadow:inset 0 -3px #fff}
+.menu a.menu-qr{background:#d81f30;font-weight:700}.menu a.menu-qr:hover{background:#bd1828}
+.menu a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.top .nav{padding-block:14px}.top.scrolled .nav{padding-block:8px}
+html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
+@media (max-width:760px){html{scroll-padding-top:122px}.menu{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;font-size:14px}.menu::-webkit-scrollbar{display:none}.menu a{padding:12px 15px;flex:none}}
+@media (max-width:560px){.top .nav{padding-block:9px}.top.scrolled .nav{padding-block:5px}}
 </style>
 </head>
 <body>
@@ -854,16 +856,16 @@ section.band#seguridad{padding-top:56px}
 <header class="top" id="top">
   <div class="wrap nav">
     <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><img class="mark" src="img/logo.svg?v=4" width="79" height="48" alt=""><span class="wm">Gas Don Miguel</span></a>
-    <nav class="nav-links" aria-label="Secciones">
+    <a class="btn btn-dark js-order" <?= $pedirAttr ?> style="padding:12px 20px">Hacer pedido</a>
+  </div>
+    <nav class="menu" aria-label="Secciones">
       <a href="#descuentos">Precios</a>
-<?php if ($desc): ?>      <a href="#como-qr" class="nav-qr">Descuento QR</a>
+<?php if ($desc): ?>      <a href="#como-qr" class="menu-qr">Descuento QR</a>
 <?php endif; ?>      <a href="#locales">Locales</a>
       <a href="#reparto">Reparto</a>
       <a href="#seguridad">Seguridad</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="btn btn-dark js-order" <?= $pedirAttr ?> style="padding:12px 20px">Hacer pedido</a>
-  </div>
 </header>
 
 <section class="hero" id="inicio">
@@ -986,7 +988,8 @@ section.band#seguridad{padding-top:56px}
         <?php foreach (array_slice($LOC, 1) as $n => $x): $m2 = gj_maps_url($x['direccion'], $x['comuna']); ?>
         <article class="local reveal"><span class="big"><?= sprintf('%02d', $n + 2) ?></span><div><?php if ($fl2 = ($x['foto'] !== '' ? gj_foto_url($c, $x['foto']) : null)): ?><img class="local-foto" src="<?= e($fl2) ?>" alt="Fachada de <?= e($x['nombre']) ?>" loading="lazy"><?php endif; ?><h3><?= e($x['nombre']) ?></h3>
           <dl><dt>Dirección</dt><dd><a class="addr" href="<?= e($m2) ?>" target="_blank" rel="noopener"><?= e($x['direccion']) ?><?= $x['comuna'] ? ', ' . e($x['comuna']) : '' ?></a></dd><dt>Horario</dt><dd><?= e($horaLarga) ?></dd><dt>Teléfono</dt><dd><a class="tn js-num" href="<?= e(gj_tel_href($tel)) ?>"><?= e($tel) ?></a></dd></dl><?= gj_extras_html($c, 'tels') ?>
-          <a class="maps" href="<?= e($m2) ?>" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar en Google Maps</a></div></article>
+          <a class="maps" href="<?= e($m2) ?>" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar en Google Maps</a>
+          <div class="mapa"><iframe title="Mapa de <?= e($x['nombre']) ?>, <?= e($x['direccion']) ?>" src="<?= e(gj_maps_embed($x['direccion'], $x['comuna'])) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></article>
         <?php endforeach; if (count($LOC) < 2): ?>
         <article class="local soon reveal"><span class="big">02</span><div><span class="soon-tag">Próximamente</span><h3><?= e($L2['titulo_pronto']) ?></h3>
           <p><?= e($L2['texto_pronto']) ?></p></div></article>
@@ -1329,5 +1332,18 @@ function gjEstado(){
 </script>
 <script src="mapa-rm.js?v=<?= @filemtime(__DIR__ . '/mapa-rm.js') ?: 1 ?>"></script>
 <script>MapaRM(document.getElementById("mapaRM"), { acercar: 2000, locales: <?= json_encode(gj_locales_mapa($c), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?> });</script>
+<script>
+/* Menú: marca la sección que se está viendo */
+(function(){
+  const l = [...document.querySelectorAll(".menu a")].map(a => [a, document.querySelector(a.getAttribute("href"))]).filter(x => x[1]);
+  const m = document.querySelector(".menu"); let t = 0, ult = null;
+  const ver = () => { t = 0; let act = null, y = -1e9;
+    const fin = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    l.forEach(([a, s]) => { const p = s.getBoundingClientRect().top; if ((p < innerHeight * .35 || (fin && p < innerHeight * .8)) && p >= y) { y = p; act = a; } });
+    l.forEach(([a]) => { a.classList.toggle("on", a === act); a === act ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+    if (act !== ult) { ult = act; if (m.scrollWidth > m.clientWidth) m.scrollTo({ left: act ? act.offsetLeft - (m.clientWidth - act.offsetWidth) / 2 : 0, behavior: "smooth" }); } };
+  addEventListener("scroll", () => { if (!t) t = requestAnimationFrame(ver); }, { passive: true }); ver();
+})();
+</script>
 </body>
 </html>

@@ -262,6 +262,7 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=4" width="72" height="44" alt=""
       <a href="?s=<?= $k ?>" class="<?= $k === $seccion ? 'on' : '' ?>"><?= icon($ic) ?><span><?= e($t) ?></span><?php if ($nuevos): ?><em><?= $nuevos ?></em><?php endif; ?></a>
     <?php endforeach; ?>
   </nav>
+  <div class="ver"><?= e(trim((string)strtok((string)@file_get_contents(__DIR__ . '/../VERSION.txt'), "\n"))) ?></div>
   <div class="me"><div><b><?= e($yo['nombre']) ?></b><small><?= e($yo['usuario']) ?> · <?= $yo['rol'] === 'admin' ? 'Administrador' : 'Personal' ?></small></div><a href="?s=salir" title="Cerrar sesión" aria-label="Cerrar sesión"><?= icon('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>') ?></a></div>
 </aside>
 <main class="main">
