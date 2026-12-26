@@ -850,7 +850,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 .top .logo .wm,.f-logo .wm{color:#01a0e1!important}
 .top{overflow:hidden;overflow:clip}.top .js-order{position:relative;z-index:2}
 .top .logo{position:relative}
-.humo,.viento{display:none}
+.humo,.viento,.quema,.marcas{display:none}.logo-caja{position:relative;display:flex;flex:none}
 @media (prefers-reduced-motion:no-preference){
   .top .logo{animation:conducir 8s infinite;will-change:transform}
   .top .logo-color{transform-origin:35% 100%;animation:andar 8s infinite,brillo 8s infinite;background-image:linear-gradient(110deg,transparent 42%,#fffc 50%,transparent 58%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
@@ -864,18 +864,35 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
   .humo{display:block;position:absolute;left:100%;bottom:2px;width:0;height:0;opacity:0;pointer-events:none;animation:enmarcha 8s linear infinite}
   .humo i{position:absolute;left:4px;bottom:0;width:13px;height:13px;border-radius:50%;background:#b9dcea;animation:puf .55s ease-out infinite}
   .humo i:nth-child(2){animation-delay:-.18s;background:#d3e9f2}.humo i:nth-child(3){animation-delay:-.36s}
+  /* ruedas quemando asfalto: al frenar y, más fuerte, antes de salir */
+  .quema{display:block;position:absolute;--h:48px;left:0;top:calc(50% - var(--h)/2);height:var(--h);width:calc(var(--h)*1.6458);overflow:visible;pointer-events:none;animation:quemando 8s step-end infinite}
+  .giro circle{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:3.4 5.8;animation:girar .16s linear infinite}
+  .giro{visibility:visible;animation:rodar 8s linear infinite}
+  .hu{fill:#7f8a91;opacity:0;transform-box:fill-box;transform-origin:center;animation:quemar .68s ease-out infinite}
+  .hu:nth-of-type(even){fill:#a9b3b9}
+  .chi{stroke:#ff9d1c;stroke-width:1.4;stroke-linecap:round;fill:none;opacity:0;animation:chispa .33s linear infinite}
+  .marcas{display:block;position:absolute;--h:48px;left:0;top:calc(50% + var(--h)*.44);width:calc(var(--h)*1.6458);height:3px;pointer-events:none;opacity:0;animation:marcar 8s linear infinite}
+  .marcas::before,.marcas::after{content:"";position:absolute;top:0;left:19%;width:36%;height:3px;border-radius:3px;background:linear-gradient(90deg,#26282c,#26282cb0 55%,#26282c00);transform-origin:0 50%;animation:estirar 8s linear infinite}
+  .marcas::after{left:71%}
   /* viento: rayitas chicas que chocan con la cabina y pasan por encima */
   .viento{display:block;position:absolute;--h:48px;top:calc(50% - var(--h)/2);left:calc(var(--h)*-.5417);height:var(--h);width:calc(var(--h)*1.25);overflow:visible;opacity:0;pointer-events:none;animation:enmarcha 8s linear infinite}
   .viento path{fill:none;stroke:#01a0e1;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:var(--l) 100;animation:soplo .42s linear infinite}
   .viento path:nth-child(even){stroke:#6fcdf2;animation-duration:.34s}
 }
 @keyframes conducir{0%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.2,.65,.3,1)}13%{transform:translateX(-10px);animation-timing-function:ease-in-out}16%{transform:translateX(3px)}18%,87%{transform:none;animation-timing-function:ease-in-out}91%{transform:translateX(12px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateX(-85vw)}}
-@keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-2.5px) rotate(1.6deg)}10.5%{transform:none}13%{transform:rotate(-6deg)}15.5%{transform:rotate(2.5deg)}17.5%{transform:rotate(-1deg)}19%,87%{transform:none}91%{transform:rotate(-2deg)}93%,100%{transform:rotate(6deg)}}
+@keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-2.5px) rotate(1.6deg)}10.5%{transform:none}13%{transform:rotate(-6deg)}15.5%{transform:rotate(2.5deg)}17.5%{transform:rotate(-1deg)}19%,83%{transform:none}84%,86%,88%{transform:translateY(-1px) rotate(-1.2deg)}85%,87%,89%{transform:translateY(.6px) rotate(.4deg)}91%{transform:rotate(-2deg)}93%,100%{transform:rotate(6deg)}}
 @keyframes nombre{0%,9%{transform:skewX(9deg)}13%{transform:skewX(-10deg)}15.5%{transform:skewX(4deg)}18%,87%{transform:none}91%{transform:skewX(-4deg)}94%,100%{transform:skewX(12deg)}}
 @keyframes brillo{0%,22%{background-position:100% 0}36%,100%{background-position:0 0}}
 @keyframes rapido{0%{opacity:1;transform:scaleX(1.2)}2%{transform:scaleX(.8)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.75)}8%{transform:scaleX(.95)}10.5%{opacity:.8;transform:scaleX(.45)}13%,91%{opacity:0;transform:scaleX(0)}93%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
 @keyframes enmarcha{0%,10%{opacity:1}15%,88%{opacity:0}90%,100%{opacity:1}}
 @keyframes puf{0%{transform:scale(.3);opacity:.95}100%{transform:translate(46px,-20px) scale(1.7);opacity:0}}
+@keyframes girar{to{transform:rotate(-360deg)}}
+@keyframes rodar{0%,14%{opacity:1}15.5%,82%{opacity:0}83%,100%{opacity:1}}
+@keyframes quemando{0%{visibility:hidden}8%{visibility:visible}17%{visibility:hidden}83%{visibility:visible}100%{visibility:visible}}
+@keyframes quemar{0%{transform:scale(.35);opacity:0}15%{opacity:.75}100%{transform:translate(26px,-13px) scale(2.3);opacity:0}}
+@keyframes chispa{0%{transform:none;opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes marcar{0%{opacity:.45}6%,83%{opacity:0}86%,98%{opacity:.8}100%{opacity:.45}}
+@keyframes estirar{0%,6%{transform:none}7%,83%{transform:scaleX(.15)}91%,100%{transform:none}}
 @keyframes soplo{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:-100}}
 /* "Hacer pedido": saltito y brillo cada 4 segundos; se detiene al pasar el mouse o apretar */
 @media (prefers-reduced-motion:no-preference){
@@ -894,7 +911,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (max-width:560px){
   body{font-size:16px}
   /* portada */
-  .top .viento{--h:40px}.logo .mark{width:66px;height:auto}.logo .wm{font-size:18px}
+  .top .viento,.top .quema,.top .marcas{--h:40px}.logo .mark{width:66px;height:auto}.logo .wm{font-size:18px}
   .hero-grid{padding-block:20px 24px!important;gap:26px!important}
   .hero-copy{gap:16px!important}
   .hero h1{font-size:clamp(32px,9.6vw,42px)!important;line-height:1.06!important}
@@ -1012,7 +1029,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <?php endif; ?>
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span><span class="humo" aria-hidden="true"><i></i><i></i><i></i></span><svg class="viento" viewBox="0 0 60 48" aria-hidden="true"><path pathLength="100" style="--l:38" d="M0 25C13 25 20 22 25 15S39 4 56 3"/><path pathLength="100" style="--l:30;animation-delay:-.2s" d="M5 16C15 16 19 13 24 8S37-1 50-2"/><path pathLength="100" style="--l:45;animation-delay:-.12s" d="M2 32H21"/><path pathLength="100" style="--l:45;animation-delay:-.27s" d="M7 39H21"/></svg></a>
+    <span class="logo-caja"><span class="marcas" aria-hidden="true"></span><a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span><span class="humo" aria-hidden="true"><i></i><i></i><i></i></span><svg class="viento" viewBox="0 0 60 48" aria-hidden="true"><path pathLength="100" style="--l:38" d="M0 25C13 25 20 22 25 15S39 4 56 3"/><path pathLength="100" style="--l:30;animation-delay:-.2s" d="M5 16C15 16 19 13 24 8S37-1 50-2"/><path pathLength="100" style="--l:45;animation-delay:-.12s" d="M2 32H21"/><path pathLength="100" style="--l:45;animation-delay:-.27s" d="M7 39H21"/></svg><svg class="quema" viewBox="0 0 79 48" aria-hidden="true"><g transform="translate(18 41)"><g class="giro"><circle r="4.4"/></g><circle class="hu" r="4.2" cx="3" cy="4" style="animation-delay:-0s"/><circle class="hu" r="5" cx="3" cy="4" style="animation-delay:-0.17s"/><circle class="hu" r="3.6" cx="3" cy="4" style="animation-delay:-0.34s"/><circle class="hu" r="4.6" cx="3" cy="4" style="animation-delay:-0.51s"/><path class="chi" d="M3 5l5 -1" style="--x:20px;--y:-7px;animation-delay:-0s"/><path class="chi" d="M3 5l5 -2.5" style="--x:15px;--y:-13px;animation-delay:-0.11s"/><path class="chi" d="M3 5l5 0" style="--x:24px;--y:-2px;animation-delay:-0.2s"/></g><g transform="translate(59 41)"><g class="giro"><circle r="4.4"/></g><circle class="hu" r="4.2" cx="3" cy="4" style="animation-delay:-0.08s"/><circle class="hu" r="5" cx="3" cy="4" style="animation-delay:-0.25s"/><circle class="hu" r="3.6" cx="3" cy="4" style="animation-delay:-0.42000000000000004s"/><circle class="hu" r="4.6" cx="3" cy="4" style="animation-delay:-0.59s"/><path class="chi" d="M3 5l5 -1" style="--x:20px;--y:-7px;animation-delay:-0.08s"/><path class="chi" d="M3 5l5 -2.5" style="--x:15px;--y:-13px;animation-delay:-0.19s"/><path class="chi" d="M3 5l5 0" style="--x:24px;--y:-2px;animation-delay:-0.28s"/></g></svg></a></span>
     <a class="btn btn-dark js-order" <?= $pedirAttr ?> style="padding:12px 20px">Hacer pedido</a>
   </div>
     <nav class="menu" aria-label="Secciones">

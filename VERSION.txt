@@ -1,6 +1,7 @@
-Versión 19 (26-12-2026)
+Versión 20 (26-12-2026)
 
 Cambios:
+v20 Las ruedas del camión queman asfalto: humo, chispas y marcas.
 v19 La portada completa se ve sin bajar, en cualquier pantalla. Dominio gasdonmiguel.cl para Google.
 v18 Portada nueva: cartel rojo con letras grandes y el mapa hasta el borde.
 v17 Todas las comunas con local llevan su etiqueta en el mapa.
