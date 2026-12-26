@@ -818,7 +818,7 @@ section.band#seguridad{padding-top:56px}
 .rm-c{fill:#c3e8f8;stroke:#fff;transition:fill .2s}.rm-c:hover{fill:#a9def5}.rm-c.on{fill:#01a0e1}
 .rm-t{fill:#1f4b5e;text-anchor:middle;font-weight:600;pointer-events:none}.rm-t{paint-order:stroke;stroke:#c3e8f8;stroke-width:.22em;stroke-linejoin:round}.rm-t.on{fill:#fff;stroke:#0077a8;font-weight:700}
 .rm-pin{cursor:pointer;outline:0}.rm-gota{fill:#ed2939;stroke:#fff;stroke-width:2}.rm-ojo{fill:#fff}.rm-num{fill:#c81e2d;font-size:12px;font-weight:800;text-anchor:middle}
-.rm-guia{stroke:#b81524;pointer-events:none}.rm-sombra{fill:#26282c;opacity:.35;pointer-events:none}.rm-guia-p{fill:#b81524;stroke:#fff;pointer-events:none}
+.rm-guia{stroke:#b81524;pointer-events:none}.rm-et{fill:#0077a8;stroke:#fff}.rm-lin{stroke:#0077a8}.rm-lin-p{fill:#0077a8;stroke:#fff}.rm-t.fuera{stroke:none!important;fill:#fff!important}.rm-sombra{fill:#26282c;opacity:.35;pointer-events:none}.rm-guia-p{fill:#b81524;stroke:#fff;pointer-events:none}
 .rm-pin:hover .rm-gota,.rm-pin.sel .rm-gota{fill:#b81524}.rm-pin:focus-visible .rm-gota{stroke:#26282c;stroke-width:3}
 .rm-ct,.rm-zm{position:absolute;z-index:2;display:flex;background:#fff;border-radius:10px;box-shadow:0 6px 18px -8px #26282c80;overflow:hidden}
 .rm-ct{top:14px;right:14px}.rm-zm{right:14px;bottom:14px;flex-direction:column}
@@ -960,7 +960,8 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .mbar{transition:opacity .25s,visibility .25s}.mbar.fuera{opacity:0!important;visibility:hidden;pointer-events:none}
   .mbar > *{min-height:52px;padding:0 14px!important;font-size:16.5px!important}.mb-order{flex:1.7!important}.mb-tel{background:#fff;color:var(--ink);border:1px solid #c9ccd1!important}
 }
-@media (max-width:350px){.pcard{grid-template-columns:50px minmax(0,1fr)!important}.pbtn{grid-column:1/-1;justify-content:center}.pk{display:inline;white-space:pre}.hero-ctas .btn{font-size:15px;padding-inline:8px!important}.logo .wm{font-size:16px!important}}
+@media (max-width:350px){
+  .rm-ct button{padding-left:9px!important;padding-right:9px!important;font-size:12.5px!important}.rm-ti b,.rm-ti strong{font-size:14.5px!important}.rm-ti span,.rm-ti small{display:none!important}.pcard{grid-template-columns:50px minmax(0,1fr)!important}.pbtn{grid-column:1/-1;justify-content:center}.pk{display:inline;white-space:pre}.hero-ctas .btn{font-size:15px;padding-inline:8px!important}.logo .wm{font-size:16px!important}}
 </style>
 </head>
 <body>

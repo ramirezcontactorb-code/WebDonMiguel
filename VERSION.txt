@@ -1,6 +1,8 @@
-Versión 14 (26-12-2026)
+Versión 16 (26-12-2026)
 
 Cambios:
+v16 Las etiquetas de comunas del mapa salen solo con el zoom puesto.
+v15 En el mapa siempre se lee el nombre de las comunas donde hay local.
 v14 El botón "Hacer pedido" da un saltito y brilla cada 4 segundos.
 v13 Sin la pista; rayitas de viento delante de la cabina del camión.
 v12 Logo y nombre en celeste; el camión pasa más seguido, con humo, brillo y camino.

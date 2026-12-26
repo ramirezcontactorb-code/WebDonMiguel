@@ -13,7 +13,7 @@
   window.MapaRM = function (caja, op) {
     var editar = op.editar, quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
     var svg = el("svg", { "class": "rm-svg", role: "group", "aria-label": "Mapa de la Región Metropolitana con los locales" }, caja);
-    var gC = el("g", {}, svg), gT = el("g", { "aria-hidden": "true" }, svg), gP = el("g", {}, svg);
+    var gC = el("g", {}, svg), gE = el("g", { "aria-hidden": "true" }, svg), gT = el("g", { "aria-hidden": "true" }, svg), gP = el("g", {}, svg);
     var com = COM.map(function (c) {
       var p = el("path", { d: c[2], "class": "rm-c" }, gC); el("title", {}, p).textContent = c[0];
       var b = p.getBBox(), t = el("text", { "class": "rm-t" }, gT); t.textContent = c[0];
@@ -26,6 +26,13 @@
       com.forEach(function (c) {
         c.on = pins.some(function (q) { var pt = svg.createSVGPoint(); pt.x = q.x; pt.y = q.y; return c.p.isPointInFill(pt); });
         c.p.classList.toggle("on", c.on);
+        if (c.on && !c.dentro) { // puntos de muestra dentro de la comuna, para ubicar su nombre
+          var b = c.p.getBBox(); c.dentro = [];
+          for (var i = 0; i < 14; i++) for (var j = 0; j < 14; j++) {
+            var m = svg.createSVGPoint(); m.x = b.x + b.width * (i + .5) / 14; m.y = b.y + b.height * (j + .5) / 14;
+            if (c.p.isPointInFill(m)) c.dentro.push([m.x, m.y]);
+          }
+        }
       });
     }
     function cabe(x0, y0, x1, y1, min) {
@@ -40,7 +47,7 @@
       var m = Math.max(x1 - x0, y1 - y0) * .3 + KM;
       var z = cabe(x0 - m, y0 - m, x1 + m, y1 + m, KM * (ls.length > 1 ? 9 : 24));
       if (!editar) { // deja libre arriba (título) y abajo (precio)
-        var W = caja.clientWidth || 1, H = caja.clientHeight || 1, ar = 64, ab = 105;
+        var W = caja.clientWidth || 1, H = caja.clientHeight || 1, ar = W < 340 ? 88 : 64, ab = 105;
         z.w = Math.max(z.w, (y1 - y0 + m) * W / Math.max(80, H - ar - ab)); z.y += (ab - ar) / 2 * z.w / W;
       }
       return z;
@@ -93,7 +100,13 @@
       if (foco !== null) { var f = gP.querySelector('[data-k="' + foco + '"]'); if (f) f.focus({ preventScroll: true }); }
       // nombres de comunas: solo los que caben y no chocan
       var px = W < 420 ? 10 : 11.5;
+      gE.textContent = "";
+      // primero las comunas con local: su nombre va siempre, adentro si cabe o al lado con una línea
+      var cerca = !editar && v.w < region().w * .6; // de lejos, sin etiquetas
+      if (cerca) com.slice().reverse().forEach(function (c) { if (c.on) nombrar(c, ocup, e, px + 1, [izq, arr, izq + v.w, arr + h]); });
       com.forEach(function (c) {
+        if (c.on && cerca) return;
+        c.t.classList.remove("fuera");
         var tw = c.n.length * px * .56 * e, th = px * 1.2 * e, x = c.c[0], y = c.c[1], b, ok = false;
         if (tw < c.w * .95) for (var k = 0; k < 3 && !ok; k++) {
           var yy = y + [0, th * 1.3, -th * 1.6][k]; b = [x - tw / 2, yy - th, x + tw / 2, yy + th * .3];
@@ -103,6 +116,46 @@
         c.t.style.display = ok ? "" : "none"; c.t.classList.toggle("on", !!c.on);
         if (ok) { c.t.setAttribute("font-size", px * e); ocup.push(b); }
       });
+    }
+    function nombrar(c, ocup, e, px, vis) {
+      c.t.style.display = "none"; c.t.classList.add("on");
+      var ve = c.dentro.filter(function (q) { return q[0] > vis[0] && q[0] < vis[2] && q[1] > vis[1] && q[1] < vis[3]; });
+      if (volando || !ve.length) return;
+      c.t.style.display = ""; c.t.setAttribute("font-size", px * e); c.t.classList.remove("fuera");
+      var tw = c.t.getComputedTextLength() || c.n.length * px * .58 * e, mx = tw / 2 + 2 * e, my = px * .62 * e, mejor = null;
+      var libre = function (x, y, a, b) {
+        return x - a > vis[0] && x + a < vis[2] && y - b > vis[1] && y + b < vis[3] && !ocup.some(function (o) { return x - a < o[2] && x + a > o[0] && y - b < o[3] && y + b > o[1]; });
+      };
+      var en = function (k, x, y) { var p = svg.createSVGPoint(); p.x = x; p.y = y; return k.p.isPointInFill(p); };
+      ve.concat([c.c]).forEach(function (q) {
+        var d = Math.hypot(q[0] - c.c[0], q[1] - c.c[1]);
+        if ((!mejor || d < mejor.d) && libre(q[0], q[1], mx, my) && en(c, q[0] - mx * .9, q[1]) && en(c, q[0] + mx * .9, q[1])) mejor = { x: q[0], y: q[1], d: d };
+      });
+      if (!mejor) { // no cabe adentro: etiqueta al lado
+        mx = tw / 2 + 7 * e; my = px * .95 * e;
+        var otras = com.filter(function (k) { return k.on && k !== c; });
+        for (var r = 0; r <= 190; r += 7) for (var g = 0; g < 24; g++) {
+          var x = c.c[0] + Math.cos(g * Math.PI / 12) * r * e, y = c.c[1] + Math.sin(g * Math.PI / 12) * r * e;
+          if (!libre(x, y, mx + 2 * e, my + 2 * e)) continue;
+          var d = 1e9, a = null;
+          ve.forEach(function (q) { var l = Math.hypot(Math.max(0, Math.abs(q[0] - x) - mx), Math.max(0, Math.abs(q[1] - y) - my)); if (l < d) { d = l; a = q; } });
+          var costo = d + r * e * .15;
+          if (!mejor || costo < mejor.d) otras.forEach(function (k) { [-1, -.5, 0, .5, 1].forEach(function (s) { [-1, 1].forEach(function (u) { if (en(k, x + s * mx, y + u * my)) costo += 14 * e; }); }); });
+          if (d > 0) for (var t = .1; t < 1; t += .2) { var lx = x + (a[0] - x) * t, ly = y + (a[1] - y) * t; if (ocup.some(function (o) { return lx > o[0] && lx < o[2] && ly > o[1] && ly < o[3]; })) costo += 12 * e; }
+          if (!mejor || costo < mejor.d) mejor = { x: x, y: y, d: costo, a: d > 0 ? a : null, f: true };
+        }
+      }
+      if (!mejor) { c.t.style.display = "none"; return; }
+      if (mejor.f) {
+        c.t.classList.add("fuera");
+        if (mejor.a) {
+          el("line", { x1: mejor.x, y1: mejor.y, x2: mejor.a[0], y2: mejor.a[1], "class": "rm-lin", "stroke-width": 1.5 * e }, gE);
+          el("circle", { cx: mejor.a[0], cy: mejor.a[1], r: 2.8 * e, "class": "rm-lin-p", "stroke-width": e }, gE);
+        }
+        el("rect", { x: mejor.x - mx, y: mejor.y - my, width: mx * 2, height: my * 2, rx: 5 * e, "class": "rm-et", "stroke-width": e }, gE);
+      }
+      c.t.setAttribute("x", mejor.x); c.t.setAttribute("y", mejor.y + px * .35 * e);
+      ocup.push([mejor.x - mx, mejor.y - my, mejor.x + mx, mejor.y + my]);
     }
     function lim(z) {
       var r = region(); z.w = Math.min(r.w, Math.max(KM * 1.5, z.w));
