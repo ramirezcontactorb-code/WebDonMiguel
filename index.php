@@ -843,6 +843,80 @@ section.band#seguridad{padding-top:56px}
 html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 @media (max-width:760px){html{scroll-padding-top:122px}.menu{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;font-size:14px}.menu::-webkit-scrollbar{display:none}.menu a{padding:12px 15px;flex:none}}
 @media (max-width:560px){.top .nav{padding-block:9px}.top.scrolled .nav{padding-block:5px}}
+.qri-hoy{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}.qri-hoy li{padding:7px 13px;border-radius:99px;background:#eaf7fd;color:var(--ink);font-size:14.5px;font-weight:600}.qri-hoy b{color:#c81e2d;margin-left:3px}
+.carr{display:none}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* ===== Celular ===== */
+@media (max-width:560px){
+  body{font-size:16px}
+  /* portada */
+  .logo .mark{width:66px;height:auto}.logo .wm{font-size:18px}
+  .hero-grid{padding-block:20px 24px!important;gap:26px!important}
+  .hero-copy{gap:16px!important}
+  .hero h1{font-size:clamp(32px,9.6vw,42px)!important;line-height:1.06!important}
+  .hero .lead{font-size:16.5px;line-height:1.5}
+  .hero-ctas{flex-wrap:nowrap}
+  .hero-ctas .btn{min-height:54px;padding-inline:14px!important;font-size:16.5px}
+  .hero-ctas .btn-primary{flex:1.7 1 0!important}.hero-ctas .btn-soft{flex:1 1 0!important}
+  .hero-meta{font-size:14.5px!important}
+  .hero-foto.mapa-rm{aspect-ratio:1/1.06}
+  .rm-ti{font-size:13px!important}.rm-ti b{font-size:16px!important}
+  .rm-ct button,.rm-zm button{min-height:44px}.rm-zm button{width:44px}
+  .stage .price-tag{padding:10px 14px!important}.stage .price-tag small,.stage .price-tag span{font-size:12.5px!important;letter-spacing:0!important}.stage .price-tag b{font-size:22px!important}
+  .perks .wrap{gap:0 14px}.perks div{padding-block:14px!important;font-size:15px!important}.perks b{line-height:1.25}.perks small{font-size:13.5px!important;line-height:1.35}
+  /* precios: una fila por cilindro */
+  section.band{padding-block:36px!important}section.band#descuentos{padding-top:28px!important}
+  .prices{padding:24px 14px 18px!important;border-radius:20px!important}
+  .prices-head{padding-inline:4px;gap:18px!important;margin-bottom:16px!important}
+  .prices-head p{font-size:15.5px!important;line-height:1.5}
+  .prices .qr-link{display:inline-block;padding-block:8px}
+  .seg button{min-height:46px;font-size:15.5px!important}
+  .pgrid{grid-template-columns:1fr!important;gap:10px!important}
+  .pcard{display:grid!important;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px!important;padding:12px 14px 12px 10px!important}
+  .pimg{height:92px!important}.pimg > div{width:auto!important;height:100%;display:flex;align-items:flex-end;justify-content:center}.pimg img{width:auto!important;height:auto!important;max-width:64px!important;max-height:92px!important;object-fit:contain}
+  .pcard .qr-cinta{display:none}
+  .pkg{font-size:14.5px;letter-spacing:.04em}.pkg-row{flex-wrap:nowrap!important;gap:6px!important;white-space:nowrap}.pkg{letter-spacing:0!important}.tag-inline{font-size:12px;letter-spacing:0;text-transform:none;padding:3px 6px}
+  .pamt{font-size:28px!important}.pamt.consult{font-size:22px!important}.plbl{font-size:13.5px}
+  .pcard .pmodo.conqr .offer-qr{margin:0!important;padding:0!important;border-radius:0;background:none!important;color:#c81e2d!important;font-size:13.5px!important;line-height:1.3}.pcard .offer-qr svg{display:none}
+  .pnormal{font-size:13.5px!important;margin-top:2px!important;white-space:nowrap}.pcard .ahorro{font-size:13px!important;margin-top:4px}
+  .pbtn{margin:0!important;min-height:48px;padding:0 18px!important;display:flex!important;align-items:center;font-size:16px!important;border-radius:12px!important}.pk{display:none}
+  .seg-note,.deal-note{font-size:14px!important;line-height:1.5}
+  /* descuento QR: pasos en lista compacta */
+  .qri{padding:22px 16px!important}.qri-top{margin-bottom:20px!important}.qri-head p{font-size:16px!important}.qri-badge{display:none!important}
+  .gc-logo{width:118px!important}
+  .qri-steps{gap:0!important}
+  .qri-steps li{display:grid!important;grid-template-columns:42px 1fr;gap:2px 14px!important;padding:14px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+  .qri-steps li::before{position:static!important;grid-row:1/3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--celeste-osc);color:#fff!important;font-size:17px!important}
+  .qri-ic{display:none!important}.qri-steps b{font-size:16.5px!important}.qri-steps li > span:last-child{font-size:15px!important}
+  .qri-req{margin-top:8px!important}.qri-req > div{font-size:15px!important}.qri-link{padding-block:10px;font-size:15px!important}
+  /* locales: tarjetas que se deslizan */
+  #locales .sec-head{margin-bottom:14px}
+  .carr{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:15px;font-weight:700}.carr-t{flex:1;font-weight:400;color:var(--muted);font-size:14.5px}
+  .carr button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--celeste-osc);font:600 26px/1 var(--f-sans);padding:0 0 4px;flex:none}.carr button:disabled{color:#b9bec4}
+  .carr + .locales{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;align-items:stretch}
+  .carr + .locales::-webkit-scrollbar{display:none}
+  .carr + .locales .local{flex:0 0 88%;scroll-snap-align:start}
+  .local{padding:18px!important;gap:8px!important;align-content:start}.local.a-in{opacity:1!important;transform:none!important}
+  .local > div{display:flex;flex-direction:column}
+  .local .big{justify-self:start;min-width:34px;height:28px;padding:0 9px;border-radius:99px;display:grid;place-items:center;background:#d81f30;color:#fff!important;font-size:14px!important;line-height:1!important}
+  .local h3{font-size:23px!important;margin-bottom:12px!important}
+  .local dl{grid-template-columns:1fr!important;gap:0!important;font-size:16px!important}.local dt{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;padding:0!important}.local dd{margin-bottom:8px!important}
+  .local dd a{display:inline-block;padding-block:4px}
+  .local .maps{margin-top:auto;justify-content:center;min-height:50px;padding-inline:10px;white-space:nowrap;font-size:15.5px!important;border-radius:12px!important}
+  .local .mapa{margin-top:12px;aspect-ratio:auto;height:190px;flex:none}
+  /* reparto, seguridad y pie */
+  .zonas-grid .btn{min-height:52px;width:100%;justify-content:center;font-size:16px}
+  .safety{gap:28px!important}.safety-list li{grid-template-columns:34px 1fr!important;gap:10px!important;padding:16px 0!important}.safety-list .n{font-size:26px!important}
+  .emergency{padding:22px 18px!important}.emergency .nums{display:flex;flex-direction:column;gap:10px}.emergency .nums a{min-height:52px;justify-content:center;font-size:16.5px!important}
+  .foot h4{font-size:13.5px!important;letter-spacing:.04em!important}
+  .foot > div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.foot > div:last-child h4{grid-column:1/-1}.foot > div:last-child a{padding-block:11px;margin:0!important}
+  .foot a.emg{min-height:46px;font-size:16px}.foot a.big{padding-block:6px}
+  .foot-bottom a{display:inline-block;padding-block:10px}
+  /* barra fija de abajo: aparece cuando ya no se ve el botón de la portada */
+  .mbar{transition:opacity .25s,visibility .25s}.mbar.fuera{opacity:0!important;visibility:hidden;pointer-events:none}
+  .mbar > *{min-height:52px;padding:0 14px!important;font-size:16.5px!important}.mb-order{flex:1.7!important}.mb-tel{background:#fff;color:var(--ink);border:1px solid #c9ccd1!important}
+}
+@media (max-width:350px){.pcard{grid-template-columns:50px minmax(0,1fr)!important}.pbtn{grid-column:1/-1;justify-content:center}.pk{display:inline;white-space:pre}.hero-ctas .btn{font-size:15px;padding-inline:8px!important}.logo .wm{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -935,7 +1009,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
               <?php endif; ?>
               </div>
             <?php endforeach; ?></div>
-            <a class="pbtn js-order" <?= $pedirAttr ?> data-kg="<?= e($kg) ?>">Pedir <?= e($kg) ?> kg</a>
+            <a class="pbtn js-order" <?= $pedirAttr ?> data-kg="<?= e($kg) ?>" aria-label="Pedir <?= e($kg) ?> kg">Pedir<span class="pk"> <?= e($kg) ?> kg</span></a>
           </article>
 <?php endforeach; ?>
         </div>
@@ -953,7 +1027,9 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
           <div class="qri-head">
           <span class="qri-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>Descuento QR</span>
           <h2>¿Cómo funciona el descuento QR?</h2>
-          <p>Es el programa <b>Gas Contigo</b> de Gasco: ahorra <b>hasta $4.000</b> retirando tu cilindro en nuestro local.</p>
+          <?php $dq = gj_descuentos_qr($c); $enLocal = count($LOC) > 1 ? 'en cualquiera de nuestros locales' : 'en nuestro local'; ?>
+          <p>Es el programa <b>Gas Contigo</b> de Gasco: <?php if ($dq): ?>ahorra <b><?= count(array_unique($dq)) > 1 ? 'hasta ' : '' ?><?= e(gj_clp(max($dq))) ?></b> retirando tu cilindro <?= $enLocal ?>.<?php else: ?>paga menos retirando tu cilindro <?= $enLocal ?>.<?php endif; ?></p>
+          <?php if ($dq): ?><ul class="qri-hoy" aria-label="Descuento QR de hoy por cilindro"><?php foreach ($dq as $k => $v): ?><li><?= e($k) ?> kg <b>−<?= e(gj_clp($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
         </div>
           <img class="gc-logo" src="img/gascontigo.webp" alt="Gas Contigo de Gasco" width="305" height="202" loading="lazy">
         </div>
@@ -980,7 +1056,8 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
         <h2>Dónde estamos</h2>
         <p>Pasa a buscar tu cilindro y paga menos que a domicilio.</p>
       </div>
-      <div class="locales">
+      <?php if (count($LOC) > 1): ?><div class="carr" id="carr"><span id="carrN" aria-live="polite">1 de <?= count($LOC) ?></span><span class="carr-t">Desliza para ver todos</span><button type="button" aria-label="Local anterior">‹</button><button type="button" aria-label="Local siguiente">›</button></div><?php endif; ?>
+      <div class="locales" id="listaLocales">
         <article class="local reveal"><span class="big">01</span><div><?php if ($fl = gj_foto_url($c, 'local')): ?><img class="local-foto" src="<?= e($fl) ?>" alt="Fachada de <?= e($L['nombre']) ?>" loading="lazy"><?php endif; ?><h3><?= e($L['nombre']) ?></h3>
           <dl><dt>Dirección</dt><dd><a class="addr" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e($L['direccion']) ?><?= $L['comuna'] ? ', ' . e($L['comuna']) : '' ?></a></dd><dt>Horario</dt><dd><?= e($horaLarga) ?></dd><dt>Teléfono</dt><dd><a class="tn js-num" href="<?= e(gj_tel_href($tel)) ?>"><?= e($tel) ?></a></dd></dl><?= gj_extras_html($c, 'tels') ?>
           <a class="maps" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar en Google Maps</a>
@@ -1070,7 +1147,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
     </div>
     <div>
       <h4>Encuéntranos</h4>
-      <a href="#locales">Nuestro local</a>
+      <a href="#locales"><?= count($LOC) > 1 ? 'Nuestros locales' : 'Nuestro local' ?></a>
       <a href="#descuentos">Precios</a>
 <?php if ($desc): ?>      <a href="#como-qr">Descuento QR</a>
 <?php endif; ?>      <a href="#reparto">Zonas de reparto</a>
@@ -1087,6 +1164,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
   <span>Hacer pedido</span>
 </a>
 <nav class="mbar" aria-label="Pedir gas">
+  <a class="mb-tel js-tel" href="<?= e(gj_tel_href($tel)) ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
   <a class="mb-order js-order" <?= $pedirAttr ?>>Hacer pedido</a>
 </nav>
 <div class="ir" id="irPedido" aria-hidden="true"><div class="ir-in"><img class="mark" src="img/logo-blanco.svg" width="118" height="72" alt="">
@@ -1343,6 +1421,21 @@ function gjEstado(){
     l.forEach(([a]) => { a.classList.toggle("on", a === act); a === act ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
     if (act !== ult) { ult = act; if (m.scrollWidth > m.clientWidth) m.scrollTo({ left: act ? act.offsetLeft - (m.clientWidth - act.offsetWidth) / 2 : 0, behavior: "smooth" }); } };
   addEventListener("scroll", () => { if (!t) t = requestAnimationFrame(ver); }, { passive: true }); ver();
+})();
+</script>
+<script>
+/* Celular: barra de abajo y tarjetas de locales deslizables */
+(function(){
+  const bar = document.querySelector(".mbar"), cta = document.querySelector(".hero-ctas");
+  if (bar && cta && window.IntersectionObserver) new IntersectionObserver(e => bar.classList.toggle("fuera", e[e.length - 1].isIntersecting)).observe(cta);
+  const c = document.getElementById("carr"), l = document.getElementById("listaLocales"); if (!c || !l) return;
+  const t = [...l.children], [ant, sig] = c.querySelectorAll("button"), n = document.getElementById("carrN"); let i = 0;
+  const ver = () => { const fin = l.scrollLeft + l.clientWidth >= l.scrollWidth - 4, x0 = t[0].offsetLeft;
+    i = fin && l.scrollLeft > 4 ? t.length - 1 : t.reduce((m, e, k) => Math.abs(e.offsetLeft - x0 - l.scrollLeft) < Math.abs(t[m].offsetLeft - x0 - l.scrollLeft) ? k : m, 0);
+    const x = (i + 1) + " de " + t.length; if (n.textContent !== x) n.textContent = x; ant.disabled = i === 0; sig.disabled = i === t.length - 1; };
+  const ir = k => l.scrollTo({ left: t[k].offsetLeft - t[0].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  ant.onclick = () => ir(Math.max(0, i - 1)); sig.onclick = () => ir(Math.min(t.length - 1, i + 1));
+  l.addEventListener("scroll", () => requestAnimationFrame(ver), { passive: true }); ver();
 })();
 </script>
 </body>

@@ -85,7 +85,7 @@
       });
       // tampoco debajo del título ni de los botones
       var bx = caja.getBoundingClientRect(), izq = v.x - v.w / 2, arr = v.y - h / 2;
-      caja.querySelectorAll(".rm-ti,.rm-ct,.rm-zm").forEach(function (c) {
+      [].concat(Array.from(caja.querySelectorAll(".rm-ti,.rm-ct,.rm-zm")), Array.from(caja.parentNode.querySelectorAll(".price-tag"))).forEach(function (c) {
         var r = c.getBoundingClientRect(); ocup.push([izq + (r.left - bx.left - 4) * e, arr + (r.top - bx.top - 4) * e, izq + (r.right - bx.left + 4) * e, arr + (r.bottom - bx.top + 4) * e]);
       });
       if (foco !== null) { var f = gP.querySelector('[data-k="' + foco + '"]'); if (f) f.focus({ preventScroll: true }); }

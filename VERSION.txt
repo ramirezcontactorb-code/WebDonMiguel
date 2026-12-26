@@ -1,6 +1,8 @@
-Versión 5 (26-12-2026)
+Versión 7 (26-12-2026)
 
 Cambios:
+v7  Diseño para celular: precios en lista, locales deslizables, letras y botones más grandes.
+v6  El ahorro del descuento QR se calcula con los precios actuales de MrMatriz.
 v5  Menú nuevo de dos pisos con franja celeste, también en celular.
 v4  Número de versión en el panel y en este archivo.
 v3  Cuadro de Google Maps en todas las sucursales.

@@ -252,6 +252,12 @@ function gj_precio_info(array $c, string $kg, string $modo): array {
     if ($desc && $q !== null) return ['normal' => $n, 'qr' => $q, 'final' => $q];
     return ['normal' => $n ?? $q, 'qr' => null, 'final' => $n ?? $q];
 }
+/** Descuento QR vigente por cilindro: precio normal menos precio con QR. Ej: ['11' => 2000, '15' => 3000]. Sin ambos precios, no aparece. */
+function gj_descuentos_qr(array $c, string $modo = 'local'): array {
+    $r = [];
+    foreach (GJ_KG as $kg) { $p = gj_precio_info($c, $kg, $modo); if ($p['qr'] !== null && $p['normal'] !== null && $p['normal'] > $p['qr']) $r[$kg] = (int)$p['normal'] - (int)$p['qr']; }
+    return $r;
+}
 function gj_precio(array $c, string $kg, string $modo): ?int { $f = gj_precio_info($c, $kg, $modo)['final']; return $f === null ? null : (int)$f; }
 
 /* ---------- Datos públicos para la página ---------- */
