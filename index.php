@@ -990,6 +990,16 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .hero .stage .price-tag{left:12px!important;bottom:12px}
 }
 @media (max-width:560px){.hero .hero-copy{gap:18px!important}.hero .lead{font-size:16px}.hero h1{font-size:clamp(28px,8.7vw,36px)!important}.hero .stage .price-tag b{font-size:24px!important}}
+/* La portada completa cabe en la primera pantalla: el alto se ajusta a cada equipo (y el título, con encajar()) */
+@media (min-width:981px){
+  .hero .hero-grid{min-height:clamp(440px,calc(100svh - var(--cab,126px)),780px)}
+  .hero .hero-copy{padding-block:26px!important;padding-right:112px;gap:clamp(12px,2.2vh,22px)!important}
+  .hero .stage{position:relative;height:auto}.hero .hero-foto{position:absolute!important;inset:0;min-height:0!important;height:auto}
+  .hero .hero-marca{padding:7px 13px}.hero .hero-marca img{height:34px}
+  .hero h1{font-size:clamp(34px,min(3.5vw,8vh),58px)!important}
+  .hero .lead{font-size:clamp(15.5px,2.3vh,17.5px);line-height:1.5;max-width:34em}
+  .hero .hero-ctas{margin:0}
+}
 </style>
 </head>
 <body>
@@ -1052,6 +1062,24 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
     </div>
   </div>
 </section>
+<script>
+/* Achica el título lo justo para que la portada (computador) o el botón de pedir (celular) se vean sin bajar */
+(function(){
+  const h = document.querySelector(".hero"), g = h.querySelector(".hero-grid"), t = h.querySelector("h1"), c = h.querySelector(".hero-ctas"); let w = 0;
+  function encajar(){
+    const pc = innerWidth > 980, cab = h.offsetTop;
+    document.documentElement.style.setProperty("--cab", cab + "px");
+    t.style.removeProperty("font-size");
+    let f = parseFloat(getComputedStyle(t).fontSize); const min = pc ? 28 : 24;
+    const sobra = () => pc ? g.offsetHeight - Math.max(440, innerHeight - cab) : c.getBoundingClientRect().bottom - h.getBoundingClientRect().top + cab + 14 - innerHeight;
+    while (sobra() > 0 && f > min) { f -= 1; t.style.setProperty("font-size", f + "px", "important"); }
+    w = innerWidth;
+  }
+  encajar();
+  addEventListener("resize", () => { if (innerWidth > 980 || innerWidth !== w) encajar(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(encajar);
+})();
+</script>
 
 <main>
   <section class="band" id="descuentos">

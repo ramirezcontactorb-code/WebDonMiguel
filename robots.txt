@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /inc/
 
-Sitemap: https://gasjr.cl/sitemap.xml
+Sitemap: https://gasdonmiguel.cl/sitemap.xml
