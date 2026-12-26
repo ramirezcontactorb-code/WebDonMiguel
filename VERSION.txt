@@ -1,6 +1,8 @@
-Versión 21 (26-12-2026)
+Versión 23 (26-12-2026)
 
 Cambios:
+v23 Sucursales nuevas: mapa grande de Google con la lista flotando; al tocar una cambia el mapa. Botón Llamar en vez de repetir el número.
+v22 Apartados compactos: cada uno se ve completo en la pantalla. Locales con flechas.
 v21 El humo se apaga suave y el mapa abre directo en los locales, también en celular.
 v20 Las ruedas del camión queman asfalto: humo, chispas y marcas.
 v19 La portada completa se ve sin bajar, en cualquier pantalla. Dominio gasdonmiguel.cl para Google.

@@ -1018,6 +1018,138 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .hero .lead{font-size:clamp(15.5px,2.3vh,17.5px);line-height:1.5;max-width:34em}
   .hero .hero-ctas{margin:0}
 }
+/* ===== Compacto: cada apartado cabe completo en una pantalla ===== */
+.con{display:none}@media (max-width:560px){.con{display:inline}}.mas > summary{list-style:none}.mas > summary::-webkit-details-marker{display:none}
+.carr{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}.carr.todos{display:none}
+.carr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--celeste-osc);font:600 25px/1 var(--f-sans);padding:0 0 4px;flex:none;cursor:pointer}.carr button:disabled{color:#b9bec4;cursor:default}.carr button:focus-visible{outline:2px solid var(--celeste-osc);outline-offset:2px}
+.carr + .locales{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}.carr + .locales::-webkit-scrollbar{display:none}
+.carr + .locales .local{scroll-snap-align:start}.local.a-in{opacity:1!important;transform:none!important}
+@media (min-width:561px){
+  .mas > summary{pointer-events:none}.qri .mas > summary{display:none}
+  html{scroll-padding-top:122px}
+  .perks .wrap > div{padding-block:16px!important}
+  section.band,section.band#descuentos,section.band#locales,section.band.zonas,section.band#seguridad{padding-block:14px!important}
+  /* precios */
+  .prices{padding:20px 28px 16px!important}
+  .prices-head{margin-bottom:14px!important;gap:20px!important;align-items:center!important}.prices-head h2{font-size:32px!important;margin:0 0 4px!important}.prices-head p{font-size:14.5px!important;line-height:1.4!important;max-width:44em!important;margin:0!important}
+  .pcard{padding:12px 14px 14px!important;gap:6px!important}
+  .pimg{height:116px!important;min-height:0!important;margin:0!important;padding:0!important}.pimg > div{width:auto!important;height:100%;display:flex;align-items:flex-end;justify-content:center}.pimg img{width:auto!important;height:auto!important;max-height:114px!important;max-width:100%!important}
+  .pamt{font-size:32px!important}.pbtn{padding-block:12px!important;margin-top:auto!important}
+  .pcard .ahorro{margin-top:3px!important}.pnormal{margin-top:2px!important}
+  .seg-note{margin:12px 0 0!important;font-size:13.5px!important}.deal-note{margin:8px 0 0!important;font-size:13px!important}
+  /* descuento QR */
+  .qri{padding:20px 26px!important}.qri-top{margin-bottom:14px!important}.qri-head h2{font-size:30px!important;margin:8px 0 4px!important}.qri-head p{font-size:15px!important;margin:0!important;max-width:none!important}.qri-hoy{margin-top:8px!important}
+  .gc-logo{width:150px!important;height:auto!important}
+  .qri-steps{gap:10px!important}.qri-steps li{padding:14px!important;gap:5px!important}.qri-ic{width:36px!important;height:36px!important}.qri-ic svg{width:20px;height:20px}
+  .qri-steps li::before{top:12px!important;right:14px!important;font-size:26px!important}
+  .qri-req{margin-top:10px!important;gap:10px!important}.qri-req > div{padding:11px 14px!important;font-size:13.5px!important;line-height:1.45!important}.qri-link{margin-top:10px!important;display:inline-block}
+  /* locales */
+  #locales .sec-head{margin-bottom:12px!important;gap:2px!important}#locales .sec-head h2{font-size:32px!important;margin:0!important}#locales .sec-head p{font-size:15px!important;margin:0!important}
+  .carr{margin:-58px 0 14px;justify-content:flex-end;min-height:44px}.carr-t{display:none}
+  .carr + .locales .local{flex:0 0 calc((100% - 12px)/2)}
+  .local{padding:16px 18px!important;gap:10px!important;grid-template-columns:auto 1fr!important}
+  .local h3{font-size:20px!important;margin:0 0 8px!important}
+  .local dl{gap:3px 10px!important;font-size:14px!important;margin:0 0 10px!important;line-height:1.4}.local dt{font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
+  .local .maps{margin:0!important;padding:10px 16px!important;font-size:14px!important}
+  .local .mapa{margin-top:10px!important;aspect-ratio:auto!important;height:clamp(130px,calc(100svh - 500px),250px)!important}
+  .local-foto{max-height:110px!important;object-fit:cover}
+  /* reparto */
+  .zonas-grid > .sec-head{padding:22px 0 22px 30px!important}.zonas-foto{min-height:300px!important;max-height:420px}.zonas .sec-head h2{font-size:32px!important}.zonas .sec-head p{font-size:15.5px!important}
+  /* seguridad */
+  .safety{gap:36px!important;align-items:center!important}.safety .sec-head h2{font-size:32px!important}.safety .sec-head > p{font-size:15px!important}
+  .emergency{padding:16px 20px!important;margin-top:12px!important}.emergency .q{font-size:20px!important}.emergency p{font-size:14.5px!important;line-height:1.5!important;margin-block:6px 10px!important}.emergency .nums a{padding-block:11px!important}
+  .safety-list li{padding:13px 0!important}.safety-list .n{font-size:26px!important}
+  .foot{padding-block:30px 22px!important}
+}
+@media (min-width:981px){.carr + .locales .local{flex:0 0 calc((100% - 24px)/3)}}
+@media (min-width:981px) and (max-height:650px){
+  .pimg{height:78px!important}.pimg img{max-height:76px!important}.prices{padding:14px 24px 12px!important}.prices-head{margin-bottom:10px!important}.deal-note{display:none}
+  .qri-badge,.qri-ic{display:none!important}.gc-logo{width:112px!important}.qri{padding:14px 22px!important}.qri-head h2{font-size:26px!important;margin-top:0!important}
+  .safety-list li{padding:9px 0!important}.emergency{padding:12px 18px!important}.zonas-foto{max-height:380px}
+}
+@media (max-width:560px){
+  html{scroll-padding-top:104px}
+  section.band,section.band#descuentos,section.band#locales,section.band.zonas,section.band#seguridad{padding-block:12px!important}
+  .perks .wrap{padding-block:4px}.perks div{padding-block:9px!important}
+  /* precios */
+  .prices{padding:14px 12px 12px!important}.prices-head{gap:8px!important;margin-bottom:8px!important}.prices-head h2{font-size:26px!important;margin:0 0 2px!important}
+  .prices-head p{font-size:0!important;line-height:0!important;margin:0!important}.prices-head p .canje{display:block;font-size:14px!important;line-height:1.3!important;margin:0!important}.prices .qr-link{display:none}
+  .seg button{min-height:44px}
+  .pgrid{gap:6px!important}.pcard{padding:6px 10px 6px 8px!important;grid-template-columns:52px minmax(0,1fr) auto;gap:10px!important}
+  .pimg{height:62px!important}.pimg img{max-height:62px!important;max-width:52px!important}
+  .pinfo{gap:0!important}.pkg{font-size:14px!important;line-height:1.2}.tag-inline{padding:1px 6px!important}.pamt{font-size:25px!important;line-height:1.08!important}.plbl{line-height:1.2;margin:0!important}
+  .pcard .pmodo.conqr .offer-qr{font-size:13px!important;line-height:1.2!important;white-space:nowrap}.pnormal{font-size:13px!important;line-height:1.2!important;margin:0!important}.pcard .ahorro{display:none!important}
+  .pbtn{min-height:46px}.seg-note{margin:10px 2px 0!important;font-size:13.5px!important;line-height:1.4!important}.deal-note{margin-top:8px!important;font-size:13px!important}
+  /* descuento QR */
+  .qri{padding:14px 14px 6px!important}.qri-top{margin-bottom:8px!important;position:relative;display:block!important}.gc-logo{position:absolute;right:0;top:0;width:78px!important;height:auto!important;margin:0!important}
+  .qri-head h2{font-size:23px!important;line-height:1.12!important;padding-right:88px;margin:0 0 6px!important}.qri-head p{font-size:14.5px!important;line-height:1.38!important;margin:0!important}.qri-hoy{margin-top:7px!important;gap:6px!important}.qri-hoy li{padding:4px 11px!important;font-size:14px!important}
+  .qri-steps li{padding:7px 0!important;grid-template-columns:30px 1fr!important;gap:0 11px!important}.qri-steps li::before{width:28px!important;height:28px!important;font-size:14.5px!important}.qri-steps b{font-size:15.5px!important;line-height:1.25!important}.qri-steps li > span:last-child{font-size:14px!important;line-height:1.32!important}
+  .mas > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer}.mas > summary::after{content:"+";font:600 23px/1 var(--f-sans);color:var(--celeste-osc);flex:none}.mas[open] > summary::after{content:"−"}
+  .mas > summary:focus-visible{outline:2px solid var(--celeste-osc);outline-offset:2px}
+  .qri .mas{border-top:1px solid var(--line)}.qri .mas > summary{font-weight:700;font-size:15px}.qri-req{margin:2px 0 0!important}
+  /* locales */
+  #locales .sec-head{margin:0!important}#locales .sec-head h2{font-size:26px!important;margin:0!important;line-height:44px}#locales .sec-head p,.carr-t{display:none!important}
+  .carr{margin:-44px 0 10px!important;justify-content:flex-end}.carr button{width:44px;height:44px}
+  .local{padding:12px 14px 14px!important;gap:0!important;position:relative}.local .big{position:absolute;left:14px;top:13px}.local h3{font-size:20px!important;line-height:28px;margin:0 0 6px 46px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .local dl{grid-template-columns:74px 1fr!important;font-size:15px!important;line-height:1.35!important;margin:0 0 8px!important}.local dt{line-height:1.55!important}.local dd{margin:0 0 3px!important}.local dd a{padding-block:2px!important}
+  .local .maps{min-height:46px!important;margin-top:auto!important}.local .mapa{margin-top:10px!important;height:150px!important}.local-foto{max-height:90px;object-fit:cover}
+  /* reparto */
+  .zonas-foto{min-height:0!important;height:128px!important}.zonas-grid{gap:0!important}.zonas-grid > .sec-head{padding:14px 14px 16px!important;gap:8px!important}.zonas .sec-head h2{font-size:25px!important;margin:0!important}.zonas .sec-head p{font-size:15px!important;line-height:1.4!important;margin:0!important}
+  .zonas-cta{gap:6px!important;margin:0!important}.zonas-grid .btn{min-height:48px!important}.zonas-datos{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin:2px 0 0!important}.zonas-datos li{font-size:14px!important;padding-left:9px!important}
+  /* seguridad */
+  .safety{gap:6px!important}.safety .sec-head{gap:6px!important;margin:0!important}.safety .sec-head h2{font-size:25px!important;margin:0!important}.safety .sec-head > p{display:none}
+  .emergency{padding:12px 14px!important;margin:0!important}.emergency .q{font-size:18px!important}.emergency p{font-size:14.5px!important;line-height:1.4!important;margin:4px 0 9px!important}
+  .emergency .nums{flex-direction:row!important;gap:8px!important}.emergency .nums a{min-height:48px!important;font-size:14.5px!important;line-height:1.2;padding:6px 12px!important;flex:1 1 0}.emergency .nums a.hot{flex-grow:1.5}
+  .safety-list li{padding:0!important;grid-template-columns:24px 1fr!important;align-items:start}.safety-list .n{font-size:18px!important;line-height:44px!important;font-weight:700}.safety-list summary b{font-size:15.5px!important}.safety-list details > span{display:block;padding-bottom:12px;font-size:15px}
+  /* pie */
+  .foot{padding-block:20px 12px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important}.foot > div:first-child,.foot > div:last-child{grid-column:1/-1}.foot > div:first-child > p,.foot .social-note{margin:4px 0!important}
+  .foot h4{margin-bottom:6px!important}.foot a.big{font-size:18px!important;white-space:nowrap}.foot hr{margin-block:8px!important}.foot .hours dd{font-size:17px!important;margin-bottom:6px!important}.foot > div:last-child a{padding-block:10px!important}
+  .foot-bottom .wrap{gap:0!important;padding-block:8px!important}
+}
+/* ajustes finos del compacto */
+@media (min-width:561px){
+  .pimg{height:98px!important}.pimg img{max-height:96px!important}.pcard .qr-cinta{display:none!important}
+  .prices{padding:16px 26px 14px!important}.prices-head h2{font-size:30px!important}.prices-head{margin-bottom:12px!important}
+}
+@media (min-width:981px) and (max-width:1200px){.qri-ic,.qri-badge{display:none!important}.gc-logo{width:112px!important}.qri{padding:16px 20px!important}.qri-head h2{margin-top:0!important}.prices .seg-note{margin-top:8px!important}}
+@media (min-width:981px) and (max-height:650px){.pimg{height:60px!important}.pimg img{max-height:58px!important}.pcard{padding:8px 12px 10px!important;gap:3px!important}.pamt{font-size:28px!important}.prices-head h2{font-size:26px!important}.prices .seg-note{display:none}}
+@media (max-width:560px){
+  .prices{display:flex!important;flex-direction:column}.prices-head,.ph-copy{display:contents!important}
+  .prices h2{order:1}.prices .seg{order:2;margin-bottom:8px}.pgrid{order:3}.prices .ph-copy > p{order:4;margin:10px 2px 0!important;font-size:0!important;line-height:0!important}.prices .seg-note{order:5;margin-top:6px!important}
+  .prices .ph-copy > p .canje{display:block;font-size:14px!important;line-height:1.35!important}.prices .eyebrow{display:none!important}
+  .prices .ph-copy > h2{font-size:25px!important;margin:0 2px 8px!important}
+  .pcard{grid-template-columns:48px minmax(0,1fr) auto!important}.pbtn{grid-column:auto!important;padding-inline:16px!important}.pk{display:none!important}
+  .uso{display:none}
+  .zonas-foto{width:100%!important;aspect-ratio:auto!important}.zonas-foto img{width:100%!important;height:128px!important;object-fit:cover}
+  .foot a.emg{white-space:nowrap;padding-inline:13px!important;font-size:15px!important}
+}
+@media (max-width:560px){.qri-head p{display:none}.qri-steps li{padding:5px 0!important}.qri-head h2{margin-bottom:10px!important}}
+@media (min-width:561px) and (max-width:980px){.pimg{height:62px!important}.pimg img{max-height:60px!important}.pcard{gap:3px!important;padding-block:8px 10px!important}}
+/* ===== Sucursales: mapa grande con la lista flotando ===== */
+/* el mapa parte justo detrás del borde de la tarjeta, para no tapar los botones ni el logo de Google */
+.suc{position:relative;border-radius:18px;overflow:hidden;background:#e8eaed;height:clamp(360px,calc(100svh - 236px),560px)}
+.suc [hidden]{display:none!important}
+.suc-mapa{position:absolute;inset:0 0 0 358px}.suc-mapa iframe{display:block;width:100%;height:100%;border:0}
+.suc-fl{position:absolute;z-index:1;left:14px;top:14px;bottom:14px;width:352px;background:#fff;border-radius:14px;box-shadow:0 8px 30px #1b3a4a3d;display:flex;flex-direction:column;overflow:hidden}
+.suc-li{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:6px 8px}
+.suc-li button{flex:1 0 auto;min-height:40px;font:inherit;text-align:left;background:none;color:var(--ink);border:0;border-radius:9px;padding:2px 10px;display:grid;grid-template-columns:36px minmax(0,1fr);align-content:center;align-items:center;cursor:pointer;transition:background .2s}
+.suc-li u{grid-row:1/3;text-decoration:none;width:26px;height:26px;border-radius:50%;background:#0077a8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;transition:background .2s}.suc-li b{font-size:16px;line-height:1.2;font-weight:700}.suc-li span{font-size:13.5px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suc-li button:hover{background:#eef8fd}.suc-li button[aria-selected=true]{background:#fdecee}.suc-li button[aria-selected=true] u{background:#d81f30}.suc-li button:focus-visible{outline:3px solid var(--celeste);outline-offset:-3px}
+.suc-pie{border-top:1px solid var(--line);padding:9px 16px 13px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.suc-pie > img{width:76px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.suc-tx{flex:1 1 calc(100% - 88px);min-width:0;font-size:14px;line-height:1.4}.suc-dir{display:none}.suc-tx p{margin:0;color:#4b4f54}.suc-tx p span{display:block}
+.suc-ir{flex:1.5 1 0;padding:0 14px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#d81f30;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.suc-ir:hover{background:#b91828}.suc-ll{flex-grow:1;background:#fff;color:#0077a8;box-shadow:inset 0 0 0 2px #0077a8}.suc-ll:hover{background:#eef8fd}.suc-ir:focus-visible{outline:3px solid #26282c;outline-offset:2px}
+@media (min-width:761px) and (max-height:690px){
+  .suc-fl{left:8px;top:8px;bottom:8px;width:358px}.suc-li{padding:4px 6px}.suc-li button{min-height:28px;grid-template-columns:32px auto minmax(0,1fr);gap:0 8px;padding-block:0}.suc-li u{grid-row:auto;width:23px;height:23px;font-size:13px}.suc-li b{font-size:15px}.suc-li span{font-size:13px;text-align:right}
+  .suc-pie{padding:6px 12px 9px;gap:6px 8px}.suc-pie > img{display:none}.suc-tx{font-size:13px;line-height:1.35}.suc-ir{min-height:40px;font-size:15px}
+}
+@media (max-width:760px){
+  .suc{height:auto;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+  .suc-mapa{position:static;order:-1;height:clamp(112px,calc(100svh - 548px),260px)}
+  .suc-fl{position:relative;inset:auto;width:auto;box-shadow:none;border-radius:0;overflow:visible}
+  .suc-li{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:5px;overflow:visible}
+  .suc-li button{min-height:44px;padding:3px 0 3px 5px;grid-template-columns:26px minmax(0,1fr)}.suc-li u{width:21px;height:21px;font-size:12.5px}.suc-li b{font-size:14.5px;letter-spacing:-.02em;white-space:nowrap}.suc-li span{font-size:12.5px;letter-spacing:-.025em}
+  .suc-pie{padding:7px 10px 10px;gap:6px 12px}.suc-dir{display:block;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none}#locales .sec-head h2{line-height:36px}
+}
 </style>
 </head>
 <body>
@@ -1123,7 +1255,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
             <?php foreach (['domicilio', 'local'] as $modoP): $pi = gj_precio_info($c, $kg, $modoP); ?>
               <div class="pmodo<?= $pi['qr'] !== null ? ' conqr' : '' ?>" data-modo="<?= $modoP ?>"<?= $modoP === 'local' ? ' hidden' : '' ?>><?php if ($pi['qr'] !== null): ?><span class="qr-cinta">Descuento QR</span><?php endif; ?>
               <?php if ($pi['final'] === null): ?><span class="pamt consult">Consultar</span><span class="plbl">precio del día</span>
-              <?php elseif ($pi['qr'] !== null): ?><span class="pamt"><small>$</small><?= e($fmt($pi['qr'])) ?></span><span class="offer-qr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><?= e($textoQr) ?></span><?php if ($pi['normal'] !== null && $pi['normal'] > $pi['qr']): ?><span class="pnormal">Precio normal <s><?= e(gj_clp($pi['normal'])) ?></s></span><span class="ahorro">Ahorras <?= e(gj_clp($pi['normal'] - $pi['qr'])) ?></span><?php endif; ?>
+              <?php elseif ($pi['qr'] !== null): ?><span class="pamt"><small>$</small><?= e($fmt($pi['qr'])) ?></span><span class="offer-qr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><?= preg_replace('~^con el uso de ~iu', '<span class="uso">$0</span><span class="con">Con </span>', e($textoQr)) ?></span><?php if ($pi['normal'] !== null && $pi['normal'] > $pi['qr']): ?><span class="pnormal">Precio normal <s><?= e(gj_clp($pi['normal'])) ?></s></span><span class="ahorro">Ahorras <?= e(gj_clp($pi['normal'] - $pi['qr'])) ?></span><?php endif; ?>
               <?php else: ?><span class="pamt"><small>$</small><?= e($fmt($pi['final'])) ?></span><span class="plbl">por cilindro</span>
               <?php endif; ?>
               </div>
@@ -1158,11 +1290,12 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
           <li><span class="qri-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="6" width="10" height="15" rx="4"/><path d="M9 3h6v3H9zM12 11c-1.5 1.6-2 2.5-2 3.5a2 2 0 0 0 4 0c0-1-.5-1.9-2-3.5z"/></svg></span><b>Elige la carga</b><span>Selecciona el cilindro que quieres comprar.</span></li>
           <li><span class="qri-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 9h4M10 12h4"/><path d="M11 18h2"/></svg></span><b>Recibe tu código</b><span>Te llega un código al teléfono. Muéstralo al retirar en el local y pagas con descuento.</span></li>
         </ol>
+        <details class="mas" open><summary>Primera vez: trae tu celular y carnet</summary>
         <div class="qri-req">
           <div><b>La primera vez trae tu celular y tu carnet.</b> Te pediremos tu RUT y número de documento para habilitar el descuento. Este registro se hace <b>una sola vez</b>.</div>
           <div class="qri-mes"><b>Un descuento al mes por persona.</b> Monto, vigencia y stock según el distribuidor.</div>
         </div>
-        <a class="qri-link" href="https://digital.gasco.cl/gascontigo/" target="_blank" rel="noopener">Más información en Gas Contigo (Gasco) →</a>
+        <a class="qri-link" href="https://digital.gasco.cl/gascontigo/" target="_blank" rel="noopener">Más información en Gas Contigo (Gasco) →</a></details>
       </div>
     </div>
   </section>
@@ -1175,22 +1308,36 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
         <h2>Dónde estamos</h2>
         <p>Pasa a buscar tu cilindro y paga menos que a domicilio.</p>
       </div>
-      <?php if (count($LOC) > 1): ?><div class="carr" id="carr"><span id="carrN" aria-live="polite">1 de <?= count($LOC) ?></span><span class="carr-t">Desliza para ver todos</span><button type="button" aria-label="Local anterior">‹</button><button type="button" aria-label="Local siguiente">›</button></div><?php endif; ?>
+      <?php if (count($LOC) > 1): ?>
+      <div class="suc reveal" id="suc">
+        <div class="suc-fl">
+        <div class="suc-li" role="tablist" aria-label="Elige una sucursal">
+          <?php foreach ($LOC as $n => $x): ?><button type="button" role="tab" id="suc-b<?= $n ?>" aria-controls="suc-p<?= $n ?>" aria-selected="<?= $n ? 'false' : 'true' ?>"<?= $n ? ' tabindex="-1"' : '' ?>><u><?= $n + 1 ?></u><b><?= e($x['comuna'] ?: $x['nombre']) ?></b><span><?= e($x['direccion']) ?></span></button>
+          <?php endforeach; ?>
+        </div>
+        <?php foreach ($LOC as $n => $x): $mu = gj_maps_url($x['direccion'], $x['comuna']); $fs = $n ? ($x['foto'] ?? '') : 'local'; $fu = $fs !== '' ? gj_foto_url($c, $fs) : null; ?>
+          <div class="suc-pie" role="tabpanel" id="suc-p<?= $n ?>" aria-labelledby="suc-b<?= $n ?>"<?= $n ? ' hidden' : '' ?>>
+            <?php if ($fu): ?><img src="<?= e($fu) ?>" alt="Fachada de <?= e($x['nombre']) ?>" loading="lazy"><?php endif; ?>
+            <div class="suc-tx"><a class="suc-dir" href="<?= e($mu) ?>" target="_blank" rel="noopener"><?= e($x['direccion']) ?><?= $x['comuna'] ? ', ' . e($x['comuna']) : '' ?></a>
+              <p><?php foreach ($hFilas as [$fd, $fh]): ?><span><?= e($fd) ?> <?= e($fh) ?></span> <?php endforeach; ?></p></div>
+            <a class="suc-ir" href="<?= e($mu) ?>" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="suc-ir suc-ll js-tel" href="<?= e(gj_tel_href($tel)) ?>">Llamar</a>
+          </div>
+        <?php endforeach; ?>
+        </div>
+        <?php foreach ($LOC as $n => $x): ?><div class="suc-mapa"<?= $n ? ' hidden' : '' ?>><iframe title="Mapa de <?= e($x['nombre']) ?>, <?= e($x['direccion']) ?>" src="<?= e(gj_maps_embed($x['direccion'], $x['comuna'])) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <?php endforeach; ?>
+      </div>
+      <?php else: ?>
       <div class="locales" id="listaLocales">
         <article class="local reveal"><span class="big">01</span><div><?php if ($fl = gj_foto_url($c, 'local')): ?><img class="local-foto" src="<?= e($fl) ?>" alt="Fachada de <?= e($L['nombre']) ?>" loading="lazy"><?php endif; ?><h3><?= e($L['nombre']) ?></h3>
           <dl><dt>Dirección</dt><dd><a class="addr" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e($L['direccion']) ?><?= $L['comuna'] ? ', ' . e($L['comuna']) : '' ?></a></dd><dt>Horario</dt><dd><?= e($horaLarga) ?></dd><dt>Teléfono</dt><dd><a class="tn js-num" href="<?= e(gj_tel_href($tel)) ?>"><?= e($tel) ?></a></dd></dl><?= gj_extras_html($c, 'tels') ?>
           <a class="maps" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar en Google Maps</a>
           <div class="mapa"><iframe title="Mapa de <?= e($L['nombre']) ?>, <?= e($L['direccion']) ?>" src="<?= e(gj_maps_embed($L['direccion'], $L['comuna'])) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></article>
-        <?php foreach (array_slice($LOC, 1) as $n => $x): $m2 = gj_maps_url($x['direccion'], $x['comuna']); ?>
-        <article class="local reveal"><span class="big"><?= sprintf('%02d', $n + 2) ?></span><div><?php if ($fl2 = ($x['foto'] !== '' ? gj_foto_url($c, $x['foto']) : null)): ?><img class="local-foto" src="<?= e($fl2) ?>" alt="Fachada de <?= e($x['nombre']) ?>" loading="lazy"><?php endif; ?><h3><?= e($x['nombre']) ?></h3>
-          <dl><dt>Dirección</dt><dd><a class="addr" href="<?= e($m2) ?>" target="_blank" rel="noopener"><?= e($x['direccion']) ?><?= $x['comuna'] ? ', ' . e($x['comuna']) : '' ?></a></dd><dt>Horario</dt><dd><?= e($horaLarga) ?></dd><dt>Teléfono</dt><dd><a class="tn js-num" href="<?= e(gj_tel_href($tel)) ?>"><?= e($tel) ?></a></dd></dl><?= gj_extras_html($c, 'tels') ?>
-          <a class="maps" href="<?= e($m2) ?>" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar en Google Maps</a>
-          <div class="mapa"><iframe title="Mapa de <?= e($x['nombre']) ?>, <?= e($x['direccion']) ?>" src="<?= e(gj_maps_embed($x['direccion'], $x['comuna'])) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></article>
-        <?php endforeach; if (count($LOC) < 2): ?>
         <article class="local soon reveal"><span class="big">02</span><div><span class="soon-tag">Próximamente</span><h3><?= e($L2['titulo_pronto']) ?></h3>
           <p><?= e($L2['texto_pronto']) ?></p></div></article>
-        <?php endif; ?>
       </div>
+      <?php endif; ?>
     </div>
   </section>
 
@@ -1226,10 +1373,10 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
         </div>
       </div>
       <ul class="safety-list reveal">
-        <li><span class="n">1</span><div><b>Revisa el sello</b><span>Recibe solo cilindros con el sello de seguridad intacto.</span></div></li>
-        <li><span class="n">2</span><div><b>Siempre de pie</b><span>Mantén el cilindro vertical y en un lugar ventilado.</span></div></li>
-        <li><span class="n">3</span><div><b>Cuida el regulador</b><span>Cambia la manguera y el regulador si están gastados. Recuerda que los reguladores tienen fecha de vencimiento: revísala y cámbialo a tiempo.</span></div></li>
-        <li><span class="n">4</span><div><b>Prueba con agua y jabón</b><span>Si salen burbujas en la conexión, hay una fuga. Nunca uses fuego.</span></div></li>
+        <li><span class="n">1</span><details class="mas" open><summary><b>Revisa el sello</b></summary><span>Recibe solo cilindros con el sello de seguridad intacto.</span></details></li>
+        <li><span class="n">2</span><details class="mas" open><summary><b>Siempre de pie</b></summary><span>Mantén el cilindro vertical y en un lugar ventilado.</span></details></li>
+        <li><span class="n">3</span><details class="mas" open><summary><b>Cuida el regulador</b></summary><span>Cambia la manguera y el regulador si están gastados. Recuerda que los reguladores tienen fecha de vencimiento: revísala y cámbialo a tiempo.</span></details></li>
+        <li><span class="n">4</span><details class="mas" open><summary><b>Prueba con agua y jabón</b></summary><span>Si salen burbujas en la conexión, hay una fuga. Nunca uses fuego.</span></details></li>
       </ul>
     </div>
   </section>
@@ -1277,6 +1424,11 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
   <div class="foot-bottom"><div class="wrap"><span>© <?= date('Y') ?> Gas Don Miguel · Distribución de gas licuado</span><span><a href="privacidad.php">Política de privacidad</a> · Hecho en Chile</span></div></div>
 </footer>
+<script>
+/* En celular los detalles parten cerrados para que cada apartado quepa en la pantalla; en computador van siempre a la vista */
+(function(){ const m = matchMedia("(max-width:560px)"), f = () => document.querySelectorAll("details.mas").forEach(d => { d.open = !m.matches; d.querySelector("summary").tabIndex = m.matches ? 0 : -1; });
+  f(); m.addEventListener ? m.addEventListener("change", f) : m.addListener(f); })();
+</script>
 
 <a class="fab fab-call js-order" <?= $pedirAttr ?> aria-label="Hacer pedido">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -1507,7 +1659,7 @@ function gjEstado(){
   }
   // Aparición al bajar, en cascada
   document.documentElement.classList.add("js-anim");
-  const grupos = [".sec-head", ".prices-head", ".pcard", ".perks .wrap > div", ".local", ".zonas-grid", ".safety-list li", ".emergency", ".foot > div", ".deal-note"];
+  const grupos = [".sec-head", ".prices-head", ".pcard", ".perks .wrap > div", ".local", ".suc", ".zonas-grid", ".safety-list li", ".emergency", ".foot > div", ".deal-note"];
   const items = [];
   grupos.forEach(sel => document.querySelectorAll(sel).forEach(el => {
     if (el.closest(".hero-copy")) return;
@@ -1549,15 +1701,16 @@ function gjEstado(){
   if (bar && cta && window.IntersectionObserver) new IntersectionObserver(e => bar.classList.toggle("fuera", e[e.length - 1].isIntersecting)).observe(cta);
   // el botón flotante no tapa el mapa: aparece cuando la portada ya pasó
   const fab = document.querySelector(".fab-call"), mapa = document.querySelector(".hero");
-  if (fab && mapa && window.IntersectionObserver) new IntersectionObserver(e => fab.classList.toggle("fuera", e[e.length - 1].isIntersecting)).observe(mapa);
-  const c = document.getElementById("carr"), l = document.getElementById("listaLocales"); if (!c || !l) return;
-  const t = [...l.children], [ant, sig] = c.querySelectorAll("button"), n = document.getElementById("carrN"); let i = 0;
-  const ver = () => { const fin = l.scrollLeft + l.clientWidth >= l.scrollWidth - 4, x0 = t[0].offsetLeft;
-    i = fin && l.scrollLeft > 4 ? t.length - 1 : t.reduce((m, e, k) => Math.abs(e.offsetLeft - x0 - l.scrollLeft) < Math.abs(t[m].offsetLeft - x0 - l.scrollLeft) ? k : m, 0);
-    const x = (i + 1) + " de " + t.length; if (n.textContent !== x) n.textContent = x; ant.disabled = i === 0; sig.disabled = i === t.length - 1; };
-  const ir = k => l.scrollTo({ left: t[k].offsetLeft - t[0].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  ant.onclick = () => ir(Math.max(0, i - 1)); sig.onclick = () => ir(Math.min(t.length - 1, i + 1));
-  l.addEventListener("scroll", () => requestAnimationFrame(ver), { passive: true }); ver();
+  if (fab && mapa && window.IntersectionObserver) {
+    // tampoco tapa los controles del mapa de Google en las sucursales
+    const suc = document.getElementById("suc"), ve = new Map(), poner = () => fab.classList.toggle("fuera", [...ve.values()].some(Boolean));
+    new IntersectionObserver(e => { ve.set("p", e[e.length - 1].isIntersecting); poner(); }).observe(mapa);
+    if (suc) new IntersectionObserver(e => { ve.set("s", e[e.length - 1].intersectionRatio >= .5); poner(); }, { threshold: [0, .5] }).observe(suc);
+  }
+  // sucursales: al tocar una de la lista cambia el mapa
+  const bs = [...document.querySelectorAll("#suc [role=tab]")], ps = [...document.querySelectorAll("#suc [role=tabpanel]")], ms = [...document.querySelectorAll("#suc .suc-mapa")];
+  const elegir = (k, foco) => { bs.forEach((b, i) => { b.setAttribute("aria-selected", i === k); b.tabIndex = i === k ? 0 : -1; ps[i].hidden = ms[i].hidden = i !== k; }); if (foco) bs[k].focus(); };
+  bs.forEach((b, k) => { b.onclick = () => elegir(k); b.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); elegir((k + d + bs.length) % bs.length, true); } }; });
 })();
 </script>
 </body>
