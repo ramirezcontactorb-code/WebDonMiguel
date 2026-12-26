@@ -19,7 +19,7 @@
       var b = p.getBBox(), t = el("text", { "class": "rm-t" }, gT); t.textContent = c[0];
       return { n: c[0], c: c[1], p: p, t: t, w: b.width, a: b.width * b.height };
     }).sort(function (a, b) { return b.a - a.a; });
-    var pins = [], v = null, anim = 0, abierto = -1, volando = false;
+    var pins = [], v = null, anim = 0, abierto = -1, volando = false, suelto = false;
 
     function cargar(l) {
       pins = l.map(function (x, i) { var q = aXY(x.lat, x.lng); return { d: x, i: i, x: q[0], y: q[1] }; });
@@ -47,7 +47,7 @@
       var m = Math.max(x1 - x0, y1 - y0) * .3 + KM;
       var z = cabe(x0 - m, y0 - m, x1 + m, y1 + m, KM * (ls.length > 1 ? 9 : 24));
       if (!editar) { // deja libre arriba (título) y abajo (precio)
-        var W = caja.clientWidth || 1, H = caja.clientHeight || 1, ar = W < 340 ? 88 : 64, ab = 105;
+        var W = caja.clientWidth || 1, H = caja.clientHeight || 1, ar = W < 560 ? ct.offsetTop + ct.offsetHeight + 12 : 64, ab = 105;
         z.w = Math.max(z.w, (y1 - y0 + m) * W / Math.max(80, H - ar - ab)); z.w = Math.min(z.w, region().w * .9); z.y += (ab - ar) / 2 * z.w / W;
       }
       return z;
@@ -181,12 +181,12 @@
     var ct = html("div", "rm-ct", caja), bs = {};
     [["region", "Región"], ["locales", "Locales"]].forEach(function (b) {
       bs[b[0]] = html("button", "", ct, b[1]); bs[b[0]].type = "button";
-      bs[b[0]].addEventListener("click", function () { ficha(-1); volar(b[0] === "region" ? region() : locales()); });
+      bs[b[0]].addEventListener("click", function () { suelto = false; ficha(-1); volar(b[0] === "region" ? region() : locales()); });
     });
     var zm = html("div", "rm-zm", caja);
     [["+", "Acercar", .55], ["−", "Alejar", 1.8]].forEach(function (b) {
       var n = html("button", "", zm, b[0]); n.type = "button"; n.setAttribute("aria-label", b[1]);
-      n.addEventListener("click", function () { volar({ x: v.x, y: v.y, w: v.w * b[2] }); });
+      n.addEventListener("click", function () { suelto = true; volar({ x: v.x, y: v.y, w: v.w * b[2] }); });
     });
     function marcar(z) { var r = Math.abs(z.w - region().w) < 2; bs.region.setAttribute("aria-pressed", r); bs.locales.setAttribute("aria-pressed", Math.abs(z.w - lim(locales()).w) < 2 && !r); }
 
@@ -211,7 +211,7 @@
     svg.addEventListener("pointerdown", function (e) { movio = false; if (e.pointerType === "mouse" && e.button === 0) ar = { x: e.clientX, y: e.clientY, v: v }; });
     window.addEventListener("pointermove", function (e) {
       if (!ar) return; var dx = e.clientX - ar.x, dy = e.clientY - ar.y; if (!movio && Math.hypot(dx, dy) < 5) return;
-      movio = true; volando = false; cancelAnimationFrame(anim); var k = ar.v.w / caja.clientWidth; v = lim({ x: ar.v.x - dx * k, y: ar.v.y - dy * k, w: ar.v.w }); pintar();
+      movio = true; suelto = true; volando = false; cancelAnimationFrame(anim); var k = ar.v.w / caja.clientWidth; v = lim({ x: ar.v.x - dx * k, y: ar.v.y - dy * k, w: ar.v.w }); pintar();
     });
     window.addEventListener("pointerup", function () { ar = null; });
     svg.addEventListener("click", function (e) {
@@ -222,17 +222,12 @@
       pins[i].d.lat = q[0]; pins[i].d.lng = q[1]; cargar(pins.map(function (z) { return z.d; })); pintar(); editar.mover(i, q[0], q[1]);
     });
 
-    cargar(op.locales); v = region(); marcar(v); pintar();
-    if (window.ResizeObserver) new ResizeObserver(function () { var r = bs.region.getAttribute("aria-pressed") === "true"; if (r) v = region(); pintar(); }).observe(caja);
+    cargar(op.locales); v = op.inicio === "locales" ? lim(locales()) : region(); marcar(v); pintar();
+    if (window.ResizeObserver) new ResizeObserver(function () { // al cambiar el tamaño se reencuadra, salvo que la persona haya movido el mapa
+      if (!volando && !suelto) { if (bs.region.getAttribute("aria-pressed") === "true") v = region(); else if (!editar) v = lim(locales()); marcar(v); }
+      pintar();
+    }).observe(caja);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(pintar);
-    // portada: parte con toda la región y a los 2 segundos de verse el mapa se acerca a los locales
-    if (op.acercar && pins.length) {
-      var reloj = 0, parar = function () { clearTimeout(reloj); reloj = -1; if (io) io.disconnect(); };
-      var partir = function () { if (!reloj) reloj = setTimeout(function () { parar(); volar(locales(), 1400); }, op.acercar); };
-      var io = window.IntersectionObserver && new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) partir(); else if (reloj > 0) { clearTimeout(reloj); reloj = 0; } }, { threshold: .5 });
-      if (io) io.observe(caja); else partir();
-      ["pointerdown", "keydown"].forEach(function (t) { caja.addEventListener(t, parar, { once: true, capture: true }); });
-    }
     // los puntos se levantan uno tras otro (1, 2, 3...), descansan y vuelven a empezar
     if (!editar && !quieto && pins.length && gP.animate) {
       var turno = 0, seVe = !window.IntersectionObserver;
