@@ -850,7 +850,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 .top .logo .wm,.f-logo .wm{color:#01a0e1!important}
 .top{overflow:hidden;overflow:clip}.top .js-order{position:relative;z-index:2}
 .top .logo{position:relative}
-.humo,.pista{display:none}
+.humo,.viento{display:none}
 @media (prefers-reduced-motion:no-preference){
   .top .logo{animation:conducir 8s infinite;will-change:transform}
   .top .logo-color{transform-origin:35% 100%;animation:andar 8s infinite,brillo 8s infinite;background-image:linear-gradient(110deg,transparent 42%,#fffc 50%,transparent 58%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
@@ -864,8 +864,10 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
   .humo{display:block;position:absolute;left:100%;bottom:2px;width:0;height:0;opacity:0;pointer-events:none;animation:enmarcha 8s linear infinite}
   .humo i{position:absolute;left:4px;bottom:0;width:13px;height:13px;border-radius:50%;background:#b9dcea;animation:puf .55s ease-out infinite}
   .humo i:nth-child(2){animation-delay:-.18s;background:#d3e9f2}.humo i:nth-child(3){animation-delay:-.36s}
-  /* pista: rayas del camino que pasan por debajo */
-  .pista{display:block;position:absolute;left:-60px;bottom:-5px;width:calc(100% + 90px);height:2px;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,#9aa7ae 0 16px,transparent 16px 30px);-webkit-mask:linear-gradient(90deg,transparent,#000 20% 75%,transparent);mask:linear-gradient(90deg,transparent,#000 20% 75%,transparent);animation:enmarcha 8s linear infinite,camino .22s linear infinite}
+  /* viento: rayitas chicas que chocan con la cabina y pasan por encima */
+  .viento{display:block;position:absolute;--h:48px;top:calc(50% - var(--h)/2);left:calc(var(--h)*-.5417);height:var(--h);width:calc(var(--h)*1.25);overflow:visible;opacity:0;pointer-events:none;animation:enmarcha 8s linear infinite}
+  .viento path{fill:none;stroke:#01a0e1;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:var(--l) 100;animation:soplo .42s linear infinite}
+  .viento path:nth-child(even){stroke:#6fcdf2;animation-duration:.34s}
 }
 @keyframes conducir{0%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.2,.65,.3,1)}13%{transform:translateX(-10px);animation-timing-function:ease-in-out}16%{transform:translateX(3px)}18%,87%{transform:none;animation-timing-function:ease-in-out}91%{transform:translateX(12px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateX(-85vw)}}
 @keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-2.5px) rotate(1.6deg)}10.5%{transform:none}13%{transform:rotate(-6deg)}15.5%{transform:rotate(2.5deg)}17.5%{transform:rotate(-1deg)}19%,87%{transform:none}91%{transform:rotate(-2deg)}93%,100%{transform:rotate(6deg)}}
@@ -874,14 +876,25 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 @keyframes rapido{0%{opacity:1;transform:scaleX(1.2)}2%{transform:scaleX(.8)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.75)}8%{transform:scaleX(.95)}10.5%{opacity:.8;transform:scaleX(.45)}13%,91%{opacity:0;transform:scaleX(0)}93%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
 @keyframes enmarcha{0%,10%{opacity:1}15%,88%{opacity:0}90%,100%{opacity:1}}
 @keyframes puf{0%{transform:scale(.3);opacity:.95}100%{transform:translate(46px,-20px) scale(1.7);opacity:0}}
-@keyframes camino{to{background-position:30px 0}}
+@keyframes soplo{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:-100}}
+/* "Hacer pedido": saltito y brillo cada 4 segundos; se detiene al pasar el mouse o apretar */
+@media (prefers-reduced-motion:no-preference){
+  .top .js-order,.btn-primary.js-order,.mb-order,.fab-call{animation:saltito 4s ease-in-out 1.5s infinite;transform-origin:50% 100%}
+  .top .js-order::before,.btn-primary.js-order::before,.mb-order::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%);transform:translateX(-110%);animation:pasabrillo 4s ease-in-out 1.5s infinite}
+  .btn-primary.js-order span{animation:flecha 4s ease-in-out 1.5s infinite}
+  .js-order:hover,.js-order:active,.js-order:focus-visible{animation-play-state:paused!important}
+  .js-order:active{animation:none!important;transform:scale(.96)}
+}
+@keyframes saltito{0%{transform:none}3%{transform:scale(1.03,.93)}8%{transform:translateY(-7px) scale(.98,1.04)}13%{transform:scale(1.03,.95)}17%{transform:translateY(-3px)}21%,100%{transform:none}}
+@keyframes pasabrillo{0%,14%{transform:translateX(-110%)}34%,100%{transform:translateX(110%)}}
+@keyframes flecha{0%,20%,44%,100%{transform:none}26%,38%{transform:translateX(5px)}32%{transform:translateX(1px)}}
 .carr{display:none}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* ===== Celular ===== */
 @media (max-width:560px){
   body{font-size:16px}
   /* portada */
-  .logo .mark{width:66px;height:auto}.logo .wm{font-size:18px}
+  .top .viento{--h:40px}.logo .mark{width:66px;height:auto}.logo .wm{font-size:18px}
   .hero-grid{padding-block:20px 24px!important;gap:26px!important}
   .hero-copy{gap:16px!important}
   .hero h1{font-size:clamp(32px,9.6vw,42px)!important;line-height:1.06!important}
@@ -960,7 +973,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <?php endif; ?>
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span><span class="humo" aria-hidden="true"><i></i><i></i><i></i></span><span class="pista" aria-hidden="true"></span></a>
+    <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span><span class="humo" aria-hidden="true"><i></i><i></i><i></i></span><svg class="viento" viewBox="0 0 60 48" aria-hidden="true"><path pathLength="100" style="--l:38" d="M0 25C13 25 20 22 25 15S39 4 56 3"/><path pathLength="100" style="--l:30;animation-delay:-.2s" d="M5 16C15 16 19 13 24 8S37-1 50-2"/><path pathLength="100" style="--l:45;animation-delay:-.12s" d="M2 32H21"/><path pathLength="100" style="--l:45;animation-delay:-.27s" d="M7 39H21"/></svg></a>
     <a class="btn btn-dark js-order" <?= $pedirAttr ?> style="padding:12px 20px">Hacer pedido</a>
   </div>
     <nav class="menu" aria-label="Secciones">

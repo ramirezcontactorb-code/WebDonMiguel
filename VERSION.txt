@@ -1,6 +1,8 @@
-Versión 12 (26-12-2026)
+Versión 14 (26-12-2026)
 
 Cambios:
+v14 El botón "Hacer pedido" da un saltito y brilla cada 4 segundos.
+v13 Sin la pista; rayitas de viento delante de la cabina del camión.
 v12 Logo y nombre en celeste; el camión pasa más seguido, con humo, brillo y camino.
 v11 Líneas de velocidad detrás del camión del logo.
 v10 El camión del logo entra manejando de derecha a izquierda.
