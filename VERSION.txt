@@ -1,6 +1,7 @@
-Versión 32 (26-12-2026)
+Versión 33 (26-12-2026)
 
 Cambios:
+v33 Las ruedas del camión giran al llegar y al salir. Ya no queman llanta: sin humo negro, chispas ni marcas.
 v32 Los brillos que pasan por el logo, el cuadro de Gasco y los botones son más lentos, suaves y menos seguidos.
 v31 Imágenes para Google y WhatsApp solo con el logo, el rojo y los cilindros (sin foto del camión).
 v30 El logo de Gas Don Miguel sale en la imagen de Google y al mandar el link por WhatsApp.

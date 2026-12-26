@@ -869,7 +869,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 .top .logo .wm,.f-logo .wm{color:#01a0e1!important}
 .top{overflow:hidden;overflow:clip}.top .js-order{position:relative;z-index:2}
 .top .logo{position:relative}
-.humo,.viento,.quema,.marcas{display:none}.logo-caja{position:relative;display:flex;flex:none}
+.humo,.viento,.ruedas{display:none}.logo-caja{position:relative;display:flex;flex:none}
 @media (prefers-reduced-motion:no-preference){
   .top .logo{animation:conducir 10s infinite;will-change:transform}
   .top .logo-color{transform-origin:35% 100%;animation:andar 10s infinite,brillo 10s infinite;background-image:linear-gradient(110deg,transparent 38%,#fff8 50%,transparent 62%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
@@ -882,17 +882,6 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
   .humo{display:block;position:absolute;left:100%;bottom:2px;width:0;height:0;opacity:0;pointer-events:none;animation:enmarcha 10s linear infinite}
   .humo i{position:absolute;left:4px;bottom:0;width:13px;height:13px;border-radius:50%;background:#b9dcea;animation:puf .55s ease-out infinite}
   .humo i:nth-child(2){animation-delay:-.18s;background:#d3e9f2}.humo i:nth-child(3){animation-delay:-.36s}
-  /* ruedas quemando asfalto: al frenar y, más fuerte, antes de salir */
-  .quema{display:block;position:absolute;--h:48px;left:0;top:calc(50% - var(--h)/2);height:var(--h);width:calc(var(--h)*1.6458);overflow:visible;pointer-events:none}
-  .efe{animation:quemando 10s ease-in-out infinite}
-  .giro circle{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:3.4 5.8;animation:girar .16s linear infinite}
-  .giro{animation:rodar 10s linear infinite}
-  .hu{fill:#7f8a91;opacity:0;transform-box:fill-box;transform-origin:center;animation:quemar .68s ease-out infinite}
-  .hu:nth-of-type(even){fill:#a9b3b9}
-  .chi{stroke:#ff9d1c;stroke-width:1.4;stroke-linecap:round;fill:none;opacity:0;animation:chispa .33s linear infinite}
-  .marcas{display:block;position:absolute;--h:48px;left:0;top:calc(50% + var(--h)*.44);width:calc(var(--h)*1.6458);height:3px;pointer-events:none;opacity:0;animation:marcar 10s linear infinite}
-  .marcas::before,.marcas::after{content:"";position:absolute;top:0;left:19%;width:36%;height:3px;border-radius:3px;background:linear-gradient(90deg,#26282c,#26282cb0 55%,#26282c00);transform-origin:0 50%;animation:estirar 10s linear infinite}
-  .marcas::after{left:71%}
   /* viento: rayitas chicas que chocan con la cabina y pasan por encima */
   .viento{display:block;position:absolute;--h:48px;top:calc(50% - var(--h)/2);left:calc(var(--h)*-.5417);height:var(--h);width:calc(var(--h)*1.25);overflow:visible;opacity:0;pointer-events:none;animation:enmarcha 10s linear infinite}
   .viento path{fill:none;stroke:#01a0e1;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:var(--l) 100;animation:soplo .42s linear infinite}
@@ -905,13 +894,6 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 @keyframes rapido{0%{opacity:1;transform:scaleX(1.2)}2%{transform:scaleX(.8)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.75)}8%{transform:scaleX(.95)}10.5%{opacity:.8;transform:scaleX(.45)}13%,91%{opacity:0;transform:scaleX(0)}93%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
 @keyframes enmarcha{0%,10%{opacity:1}20%,86%{opacity:0}90%,100%{opacity:1}}
 @keyframes puf{0%{transform:scale(.3);opacity:.95}100%{transform:translate(46px,-20px) scale(1.7);opacity:0}}
-@keyframes girar{to{transform:rotate(-360deg)}}
-@keyframes rodar{0%,13%{opacity:1}20%,82%{opacity:0}84%,100%{opacity:1}}
-@keyframes quemando{0%,7%{opacity:0}10%,14%{opacity:1}18%{opacity:.55}26%,82%{opacity:0}85%,100%{opacity:1}}
-@keyframes quemar{0%{transform:scale(.35);opacity:0}15%{opacity:.75}100%{transform:translate(26px,-13px) scale(2.3);opacity:0}}
-@keyframes chispa{0%{transform:none;opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
-@keyframes marcar{0%{opacity:.45}6%,83%{opacity:0}86%,98%{opacity:.8}100%{opacity:.45}}
-@keyframes estirar{0%,6%{transform:none}7%,83%{transform:scaleX(.15)}91%,100%{transform:none}}
 @keyframes soplo{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:-100}}
 /* "Hacer pedido": saltito y brillo cada 4 segundos; se detiene al pasar el mouse o apretar */
 @media (prefers-reduced-motion:no-preference){
@@ -930,7 +912,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (max-width:560px){
   body{font-size:16px}
   /* portada */
-  .top .viento,.top .quema,.top .marcas{--h:40px}.logo .mark{width:66px;height:auto}.logo .wm{font-size:18px}
+  .top .viento{--h:40px}.logo .mark{width:66px;height:auto}.logo .wm{font-size:18px}
   .hero-grid{padding-block:20px 24px!important;gap:26px!important}
   .hero-copy{gap:16px!important}
   .hero h1{font-size:clamp(32px,9.6vw,42px)!important;line-height:1.06!important}
@@ -1239,6 +1221,16 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @keyframes mirado{0%,100%{translate:0 0;rotate:0deg}30%{translate:0 -5px;rotate:-3deg}65%{translate:0 -1px;rotate:3deg}}
 @keyframes latido{0%,100%{scale:1}50%{scale:1.05}}
 @media (max-width:560px){@keyframes turno{0%,19%,100%{translate:0 0;scale:1}5%{translate:0 -4px;scale:1.03}7%,12%{translate:0 -3px;scale:1.025}}}
+/* Ruedas: los rayos giran cuando el camión llega y cuando sale. Van dentro del logo, así siguen todos sus movimientos */
+@media (prefers-reduced-motion:no-preference){
+  .ruedas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  .giro{fill:none;stroke:#fff;stroke-width:17;stroke-linecap:round;animation:girar 10s infinite,rodar 10s linear infinite}.giro .eje{fill:#fff}
+  .q2 .giro{animation-name:girar2,rodar2}
+}
+@keyframes girar{0%{transform:none;animation-timing-function:cubic-bezier(.2,.65,.3,1)}13%{transform:rotate(-1440deg);animation-timing-function:ease-in-out}16%,87%{transform:rotate(-1405deg);animation-timing-function:ease-in-out}91%{transform:rotate(-1300deg);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:rotate(-2740deg)}}
+@keyframes girar2{0%{transform:none;animation-timing-function:cubic-bezier(.2,.65,.3,1)}13%{transform:rotate(-1440deg);animation-timing-function:ease-in-out}16%,34%{transform:rotate(-1405deg)}40%{transform:rotate(-1495deg)}43%{transform:rotate(-1335deg)}46%{transform:rotate(-1475deg)}49%{transform:rotate(-1335deg)}52%,87%{transform:rotate(-1405deg);animation-timing-function:ease-in-out}91%{transform:rotate(-1300deg);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:rotate(-2740deg)}}
+@keyframes rodar{0%,17%{opacity:1}22%,83%{opacity:0}87%,100%{opacity:1}}
+@keyframes rodar2{0%,17%{opacity:1}22%,33%{opacity:0}36%,53%{opacity:1}58%,83%{opacity:0}87%,100%{opacity:1}}
 </style>
 </head>
 <body>
@@ -1251,7 +1243,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <?php endif; ?>
 <header class="top" id="top">
   <div class="wrap nav">
-    <span class="logo-caja"><span class="marcas" aria-hidden="true"></span><a class="logo q1" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="cil" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M4 0h4v2h1v2H3V2h1z" fill="#8f1420"/><rect y="4" width="12" height="13" rx="3" fill="#d81f30"/><rect y="9" width="12" height="3" fill="#fff"/><rect x="1.5" y="16" width="9" height="2" fill="#8f1420"/></svg></span><span class="cil b" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M4 0h4v2h1v2H3V2h1z" fill="#8f1420"/><rect y="4" width="12" height="13" rx="3" fill="#d81f30"/><rect y="9" width="12" height="3" fill="#fff"/><rect x="1.5" y="16" width="9" height="2" fill="#8f1420"/></svg></span><span class="mark logo-color" aria-hidden="true"></span><span class="esc" aria-hidden="true"><b></b><b></b><b></b></span><span class="wm" aria-hidden="true"><i style="--i:0">G</i><i style="--i:1">a</i><i style="--i:2">s</i><i style="--i:3"> </i><i style="--i:4">D</i><i style="--i:5">o</i><i style="--i:6">n</i><i style="--i:7"> </i><i style="--i:8">M</i><i style="--i:9">i</i><i style="--i:10">g</i><i style="--i:11">u</i><i style="--i:12">e</i><i style="--i:13">l</i></span><span class="humo" aria-hidden="true"><i></i><i></i><i></i></span><svg class="viento" viewBox="0 0 60 48" aria-hidden="true"><path pathLength="100" style="--l:38" d="M0 25C13 25 20 22 25 15S39 4 56 3"/><path pathLength="100" style="--l:30;animation-delay:-.2s" d="M5 16C15 16 19 13 24 8S37-1 50-2"/><path pathLength="100" style="--l:45;animation-delay:-.12s" d="M2 32H21"/><path pathLength="100" style="--l:45;animation-delay:-.27s" d="M7 39H21"/></svg><svg class="quema" viewBox="0 0 79 48" aria-hidden="true"><g transform="translate(18 41)"><g class="giro"><circle r="4.4"/></g><g class="efe"><circle class="hu" r="4.2" cx="3" cy="4" style="animation-delay:-0s"/><circle class="hu" r="5" cx="3" cy="4" style="animation-delay:-0.17s"/><circle class="hu" r="3.6" cx="3" cy="4" style="animation-delay:-0.34s"/><circle class="hu" r="4.6" cx="3" cy="4" style="animation-delay:-0.51s"/><path class="chi" d="M3 5l5 -1" style="--x:20px;--y:-7px;animation-delay:-0s"/><path class="chi" d="M3 5l5 -2.5" style="--x:15px;--y:-13px;animation-delay:-0.11s"/><path class="chi" d="M3 5l5 0" style="--x:24px;--y:-2px;animation-delay:-0.2s"/></g></g><g transform="translate(59 41)"><g class="giro"><circle r="4.4"/></g><g class="efe"><circle class="hu" r="4.2" cx="3" cy="4" style="animation-delay:-0.08s"/><circle class="hu" r="5" cx="3" cy="4" style="animation-delay:-0.25s"/><circle class="hu" r="3.6" cx="3" cy="4" style="animation-delay:-0.42000000000000004s"/><circle class="hu" r="4.6" cx="3" cy="4" style="animation-delay:-0.59s"/><path class="chi" d="M3 5l5 -1" style="--x:20px;--y:-7px;animation-delay:-0.08s"/><path class="chi" d="M3 5l5 -2.5" style="--x:15px;--y:-13px;animation-delay:-0.19s"/><path class="chi" d="M3 5l5 0" style="--x:24px;--y:-2px;animation-delay:-0.28s"/></g></g></svg></a></span>
+    <span class="logo-caja"><a class="logo q1" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="cil" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M4 0h4v2h1v2H3V2h1z" fill="#8f1420"/><rect y="4" width="12" height="13" rx="3" fill="#d81f30"/><rect y="9" width="12" height="3" fill="#fff"/><rect x="1.5" y="16" width="9" height="2" fill="#8f1420"/></svg></span><span class="cil b" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M4 0h4v2h1v2H3V2h1z" fill="#8f1420"/><rect y="4" width="12" height="13" rx="3" fill="#d81f30"/><rect y="9" width="12" height="3" fill="#fff"/><rect x="1.5" y="16" width="9" height="2" fill="#8f1420"/></svg></span><span class="mark logo-color" aria-hidden="true"><svg class="ruedas" viewBox="24 23 1544 941"><g transform="translate(379 830)"><g class="giro"><circle r="80"/><circle class="eje" r="20"/><path d="M0 0L0 -80M0 0L76 -25M0 0L47 65M0 0L-47 65M0 0L-76 -25"/></g></g><g transform="translate(1186 832)"><g class="giro"><circle r="80"/><circle class="eje" r="20"/><path d="M0 0L0 -80M0 0L76 -25M0 0L47 65M0 0L-47 65M0 0L-76 -25"/></g></g></svg></span><span class="esc" aria-hidden="true"><b></b><b></b><b></b></span><span class="wm" aria-hidden="true"><i style="--i:0">G</i><i style="--i:1">a</i><i style="--i:2">s</i><i style="--i:3"> </i><i style="--i:4">D</i><i style="--i:5">o</i><i style="--i:6">n</i><i style="--i:7"> </i><i style="--i:8">M</i><i style="--i:9">i</i><i style="--i:10">g</i><i style="--i:11">u</i><i style="--i:12">e</i><i style="--i:13">l</i></span><span class="humo" aria-hidden="true"><i></i><i></i><i></i></span><svg class="viento" viewBox="0 0 60 48" aria-hidden="true"><path pathLength="100" style="--l:38" d="M0 25C13 25 20 22 25 15S39 4 56 3"/><path pathLength="100" style="--l:30;animation-delay:-.2s" d="M5 16C15 16 19 13 24 8S37-1 50-2"/><path pathLength="100" style="--l:45;animation-delay:-.12s" d="M2 32H21"/><path pathLength="100" style="--l:45;animation-delay:-.27s" d="M7 39H21"/></svg></a></span>
     <a class="btn btn-dark js-order" <?= $pedirAttr ?> style="padding:12px 20px">Hacer pedido</a>
   </div>
     <nav class="menu" aria-label="Secciones">
