@@ -212,9 +212,9 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=5" width="72" height="44" alt=""
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Panel Gas Don Miguel<?= $yo ? ' · ' . e($SECCIONES[$seccion][0] ?? '') : '' ?></title>
-<link rel="icon" href="/favicon.ico?v=6" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=6" type="image/svg+xml">
-<link rel="icon" href="/favicon-96.png?v=6" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico?v=8" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=8" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

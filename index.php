@@ -40,9 +40,28 @@ header('Cache-Control: no-cache, must-revalidate'); // los precios vienen de MrM
 <meta property="og:description" content="<?= e($c['seo']['descripcion']) ?>">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
-<link rel="icon" href="/favicon.ico?v=6" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=6" type="image/svg+xml">
-<link rel="icon" href="/favicon-96.png?v=6" type="image/png" sizes="96x96">
+<meta property="og:site_name" content="Gas Don Miguel">
+<meta property="og:url" content="https://gasdonmiguel.cl/">
+<meta property="og:image" content="https://gasdonmiguel.cl/img/logo-link.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo de Gas Don Miguel y cilindros de gas Gasco">
+<meta property="og:image" content="https://gasdonmiguel.cl/img/logo-google.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gasdonmiguel.cl/img/logo-link.jpg">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gasdonmiguel.cl/">
+<?php // Datos para Google: nombre del sitio, logo, imagen principal y sucursales (salen del panel)
+$u = 'https://gasdonmiguel.cl/'; $img = $u . 'img/logo-google.jpg';
+$grafo = [
+  ['@type' => 'WebSite', '@id' => $u . '#sitio', 'name' => 'Gas Don Miguel', 'alternateName' => ['Don Miguel', 'gasdonmiguel.cl'], 'url' => $u, 'inLanguage' => 'es-CL', 'publisher' => ['@id' => $u . '#empresa']],
+  ['@type' => 'Organization', '@id' => $u . '#empresa', 'name' => 'Gas Don Miguel', 'url' => $u, 'logo' => $u . 'favicon-512.png', 'image' => $img, 'telephone' => $tel] + ($redes ? ['sameAs' => array_values($redes)] : []),
+  ['@type' => 'WebPage', '@id' => $u . '#pagina', 'url' => $u, 'name' => $c['seo']['titulo'], 'description' => $c['seo']['descripcion'], 'isPartOf' => ['@id' => $u . '#sitio'], 'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $img, 'width' => 1200, 'height' => 1200]],
+];
+foreach ($LOC as $n => $x) $grafo[] = ['@type' => 'LocalBusiness', '@id' => $u . '#local' . ($n + 1), 'name' => 'Gas Don Miguel' . ($x['comuna'] ? ' ' . $x['comuna'] : ''), 'url' => $u . '#locales', 'image' => $img, 'telephone' => $tel, 'parentOrganization' => ['@id' => $u . '#empresa'], 'address' => ['@type' => 'PostalAddress', 'streetAddress' => $x['direccion'], 'addressLocality' => $x['comuna'], 'addressRegion' => 'Región Metropolitana', 'addressCountry' => 'CL']];
+?>
+<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $grafo], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<link rel="icon" href="/favicon.ico?v=8" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=8" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -853,7 +872,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 .humo,.viento,.quema,.marcas{display:none}.logo-caja{position:relative;display:flex;flex:none}
 @media (prefers-reduced-motion:no-preference){
   .top .logo{animation:conducir 10s infinite;will-change:transform}
-  .top .logo-color{transform-origin:35% 100%;animation:andar 10s infinite,brillo 10s infinite;background-image:linear-gradient(110deg,transparent 42%,#fffc 50%,transparent 58%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
+  .top .logo-color{transform-origin:35% 100%;animation:andar 10s infinite,brillo 10s infinite;background-image:linear-gradient(110deg,transparent 38%,#fff8 50%,transparent 62%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
   .top .wm{display:inline-block;transform-origin:0 100%;animation:nombre 10s infinite}
   /* líneas de velocidad */
   .top .logo::before,.top .logo::after{content:"";position:absolute;left:calc(100% + 8px);top:50%;height:36px;margin-top:-18px;opacity:0;pointer-events:none;transform-origin:0 50%;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#000 20%,transparent);mask:linear-gradient(90deg,#000 20%,transparent)}
@@ -882,7 +901,7 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 @keyframes conducir{0%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.2,.65,.3,1)}13%{transform:translateX(-10px);animation-timing-function:ease-in-out}16%{transform:translateX(3px)}18%,87%{transform:none;animation-timing-function:ease-in-out}91%{transform:translateX(12px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateX(-85vw)}}
 @keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-2.5px) rotate(1.6deg)}10.5%{transform:none}13%{transform:rotate(-6deg)}15.5%{transform:rotate(2.5deg)}17.5%{transform:rotate(-1deg)}19%,83%{transform:none}84%,86%,88%{transform:translateY(-1px) rotate(-1.2deg)}85%,87%,89%{transform:translateY(.6px) rotate(.4deg)}91%{transform:rotate(-2deg)}93%,100%{transform:rotate(6deg)}}
 @keyframes nombre{0%,9%{transform:skewX(5deg)}13%{transform:skewX(-4deg)}16%{transform:skewX(1.5deg)}19%,88%{transform:none}91%{transform:skewX(-2deg)}94%,100%{transform:skewX(6deg)}}
-@keyframes brillo{0%,22%{background-position:100% 0}36%,100%{background-position:0 0}}
+@keyframes brillo{0%,20%{background-position:100% 0}52%,100%{background-position:0 0}}
 @keyframes rapido{0%{opacity:1;transform:scaleX(1.2)}2%{transform:scaleX(.8)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.75)}8%{transform:scaleX(.95)}10.5%{opacity:.8;transform:scaleX(.45)}13%,91%{opacity:0;transform:scaleX(0)}93%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
 @keyframes enmarcha{0%,10%{opacity:1}20%,86%{opacity:0}90%,100%{opacity:1}}
 @keyframes puf{0%{transform:scale(.3);opacity:.95}100%{transform:translate(46px,-20px) scale(1.7);opacity:0}}
@@ -897,13 +916,13 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 /* "Hacer pedido": saltito y brillo cada 4 segundos; se detiene al pasar el mouse o apretar */
 @media (prefers-reduced-motion:no-preference){
   .top .js-order,.btn-primary.js-order,.mb-order,.fab-call{animation:saltito 4s ease-in-out 1.5s infinite;transform-origin:50% 100%}
-  .top .js-order::before,.btn-primary.js-order::before,.mb-order::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%);transform:translateX(-110%);animation:pasabrillo 4s ease-in-out 1.5s infinite}
+  .top .js-order::before,.btn-primary.js-order::before,.mb-order::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,#ffffff42 50%,transparent 72%);transform:translateX(-110%);animation:pasabrillo 9s ease-in-out 1.5s infinite}
   .btn-primary.js-order span{animation:flecha 4s ease-in-out 1.5s infinite}
   .js-order:hover,.js-order:active,.js-order:focus-visible{animation-play-state:paused!important}
   .js-order:active{animation:none!important;transform:scale(.96)}
 }
 @keyframes saltito{0%{transform:none}3%{transform:scale(1.03,.93)}8%{transform:translateY(-7px) scale(.98,1.04)}13%{transform:scale(1.03,.95)}17%{transform:translateY(-3px)}21%,100%{transform:none}}
-@keyframes pasabrillo{0%,14%{transform:translateX(-110%)}34%,100%{transform:translateX(110%)}}
+@keyframes pasabrillo{0%,10%{transform:translateX(-110%)}40%,100%{transform:translateX(110%)}}
 @keyframes flecha{0%,20%,44%,100%{transform:none}26%,38%{transform:translateX(5px)}32%{transform:translateX(1px)}}
 .carr{display:none}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -1164,7 +1183,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .cil{--y:-5px;left:0;top:50%;width:10px;height:15px;margin-top:-23px;opacity:0;z-index:0;animation:carga 10s linear infinite}.cil.b{animation-name:carga2}.cil svg{display:block;width:100%;height:100%}
 }
 @media (max-width:560px){.esc{left:61px;top:calc(50% + 8px)}.cil{--y:-3px;margin-top:-20px;width:9px;height:13px}}
-@keyframes luz{0%,20%,31%,100%{color:#01a0e1}25.5%{color:#46bdf0}}
+@keyframes luz{0%,26%,50%,100%{color:#01a0e1}38%{color:#38b6ee}}
 @keyframes tiembla{0%,100%{translate:0 0}25%{translate:.5px -1.4px}50%{translate:-.4px .3px}75%{translate:.3px -1px}}
 @keyframes acelera{0%,34%,46%,62%,74%,100%{rotate:0deg}36%,64%{rotate:4deg}38%,66%{rotate:-1.5deg}40%,68%{rotate:3.5deg}43%,71%{rotate:-1deg}}
 @keyframes solo{0%,18%{opacity:0}21%,84%{opacity:1}88%,100%{opacity:0}}
@@ -1178,11 +1197,11 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* Portada: el cuadro de Gasco da un saltito, le pasa un brillo y el logo late */
 @media (prefers-reduced-motion:no-preference){
   .hero .hero-marca{position:relative;overflow:hidden;transform-origin:50% 100%;animation:heroIn .9s var(--ease) both,marcasalta 6s ease-in-out 1.2s infinite}
-  .hero .hero-marca::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 34%,#01a0e13d 44%,#ffffffd9 50%,#01a0e13d 56%,transparent 66%);transform:translateX(-110%);animation:marcabrillo 6s ease-in-out 1.2s infinite}
+  .hero .hero-marca::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,#01a0e124 43%,#ffffff99 50%,#01a0e124 57%,transparent 72%);transform:translateX(-110%);animation:marcabrillo 12s ease-in-out 1.2s infinite}
   .hero .hero-marca img{animation:marcalate 6s ease-in-out 1.2s infinite}
 }
 @keyframes marcasalta{0%,14%,100%{translate:0 0;scale:1}2%{translate:0 0;scale:1.03 .92}5.5%{translate:0 -9px;scale:.985 1.04}9%{translate:0 0;scale:1.03 .93}11.5%{translate:0 -3px;scale:1}}
-@keyframes marcabrillo{0%,13%{transform:translateX(-110%)}32%,100%{transform:translateX(110%)}}
+@keyframes marcabrillo{0%,8%{transform:translateX(-110%)}32%,100%{transform:translateX(110%)}}
 @keyframes marcalate{0%,52%,68%,100%{scale:1;rotate:0deg}55%{scale:1.09;rotate:-2deg}58%{scale:1;rotate:0deg}61%{scale:1.09;rotate:2deg}64%{scale:1;rotate:0deg}}
 /* Precios y pasos del QR: se levantan de a uno, por turnos. Con el mouse encima se para el turno y se mueve solo el que se mira */
 @media (prefers-reduced-motion:no-preference){

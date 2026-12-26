@@ -1,6 +1,11 @@
-Versión 27 (26-12-2026)
+Versión 32 (26-12-2026)
 
 Cambios:
+v32 Los brillos que pasan por el logo, el cuadro de Gasco y los botones son más lentos, suaves y menos seguidos.
+v31 Imágenes para Google y WhatsApp solo con el logo, el rojo y los cilindros (sin foto del camión).
+v30 El logo de Gas Don Miguel sale en la imagen de Google y al mandar el link por WhatsApp.
+v29 El ícono chico vuelve a ser el logo original y la imagen para Google lleva la foto del camión con los cilindros.
+v28 Google: ícono nuevo, imagen con el camión y los cilindros, y nombre del sitio y sucursales para el buscador.
 v27 Los cilindros, los pasos del QR y "Cómo llegar" se mueven por turnos y al pasar el mouse. Las letras del logo quedan más quietas y la vuelta es más lenta.
 v26 El cuadro de Gasco de la portada salta, brilla y late.
 v25 El camión del logo ya no enciende las luces.

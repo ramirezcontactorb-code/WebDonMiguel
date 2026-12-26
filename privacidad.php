@@ -12,9 +12,9 @@ $actualizada = is_file(GASJR_DATA . '/config.php') ? date('d-m-Y', filemtime(__F
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Política de privacidad · Gas Don Miguel</title>
 <meta name="description" content="Cómo Gas Don Miguel usa y protege los datos de sus clientes.">
-<link rel="icon" href="/favicon.ico?v=6" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=6" type="image/svg+xml">
-<link rel="icon" href="/favicon-96.png?v=6" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico?v=8" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=8" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

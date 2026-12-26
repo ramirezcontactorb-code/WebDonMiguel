@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gasdonmiguel.cl/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://gasdonmiguel.cl/</loc><image:image><image:loc>https://gasdonmiguel.cl/img/logo-google.jpg</image:loc></image:image><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://gasdonmiguel.cl/privacidad.php</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
