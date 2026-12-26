@@ -19,7 +19,7 @@
       var b = p.getBBox(), t = el("text", { "class": "rm-t" }, gT); t.textContent = c[0];
       return { n: c[0], c: c[1], p: p, t: t, w: b.width, a: b.width * b.height };
     }).sort(function (a, b) { return b.a - a.a; });
-    var pins = [], v = null, anim = 0, abierto = -1;
+    var pins = [], v = null, anim = 0, abierto = -1, volando = false;
 
     function cargar(l) {
       pins = l.map(function (x, i) { var q = aXY(x.lat, x.lng); return { d: x, i: i, x: q[0], y: q[1] }; });
@@ -75,9 +75,11 @@
       var ocup = gr.slice().sort(function (a, b) { return a.y - b.y; }).map(function (g) {
         var q = g.q, x = g.x * e, y = g.y * e, k = e * z, sel = q.i === (editar ? editar.sel() : abierto);
         var n = el("g", { "class": "rm-pin" + (sel ? " sel" : ""), transform: "translate(" + x + " " + y + ") scale(" + k + ")", tabindex: 0, role: "button", "data-k": q.i, "aria-label": q.d.n + ", " + q.d.d }, gP);
-        el("path", { d: "M0 0C-4-7-14-13-14-23a14 14 0 0 1 28 0C14-13 4-7 0 0z", "class": "rm-gota" }, n);
-        el("circle", { cx: 0, cy: -23, r: 9.5, "class": "rm-ojo" }, n);
-        el("text", { x: 0, y: -18.8, "class": "rm-num" }, n).textContent = q.i + 1;
+        if (!editar) el("ellipse", { cx: 0, cy: 0, rx: 5.5, ry: 2, "class": "rm-sombra" }, n);
+        var dentro = el("g", { "class": "rm-salto" }, n);
+        el("path", { d: "M0 0C-4-7-14-13-14-23a14 14 0 0 1 28 0C14-13 4-7 0 0z", "class": "rm-gota" }, dentro);
+        el("circle", { cx: 0, cy: -23, r: 9.5, "class": "rm-ojo" }, dentro);
+        el("text", { x: 0, y: -18.8, "class": "rm-num" }, dentro).textContent = q.i + 1;
         var ir = function (ev) { ev.stopPropagation(); if (editar) editar.elegir(q.i); else ficha(q.i); };
         n.addEventListener("click", ir);
         n.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ir(ev); } });
@@ -110,12 +112,12 @@
     function volar(z, dur) {
       cancelAnimationFrame(anim); z = lim(z); marcar(z);
       if (quieto || !v) { v = z; pintar(); return; }
-      var a = v, t0 = performance.now(), D = dur || 650;
+      volando = true; var a = v, t0 = performance.now(), D = dur || 650;
       (function paso(t) {
         var k = Math.min(1, Math.max(0, (t - t0) / D)); k = 1 - Math.pow(1 - k, 3);
         var w = a.w * Math.pow(z.w / a.w, k), f = Math.abs(z.w - a.w) < 1 ? k : (w - a.w) / (z.w - a.w);
         v = { w: w, x: a.x + (z.x - a.x) * f, y: a.y + (z.y - a.y) * f }; pintar();
-        if (k < 1) anim = requestAnimationFrame(paso); else { v = z; pintar(); }
+        if (k < 1) anim = requestAnimationFrame(paso); else { v = z; volando = false; pintar(); }
       })(t0);
     }
 
@@ -153,7 +155,7 @@
     svg.addEventListener("pointerdown", function (e) { movio = false; if (e.pointerType === "mouse" && e.button === 0) ar = { x: e.clientX, y: e.clientY, v: v }; });
     window.addEventListener("pointermove", function (e) {
       if (!ar) return; var dx = e.clientX - ar.x, dy = e.clientY - ar.y; if (!movio && Math.hypot(dx, dy) < 5) return;
-      movio = true; cancelAnimationFrame(anim); var k = ar.v.w / caja.clientWidth; v = lim({ x: ar.v.x - dx * k, y: ar.v.y - dy * k, w: ar.v.w }); pintar();
+      movio = true; volando = false; cancelAnimationFrame(anim); var k = ar.v.w / caja.clientWidth; v = lim({ x: ar.v.x - dx * k, y: ar.v.y - dy * k, w: ar.v.w }); pintar();
     });
     window.addEventListener("pointerup", function () { ar = null; });
     svg.addEventListener("click", function (e) {
@@ -174,6 +176,27 @@
       var io = window.IntersectionObserver && new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) partir(); else if (reloj > 0) { clearTimeout(reloj); reloj = 0; } }, { threshold: .5 });
       if (io) io.observe(caja); else partir();
       ["pointerdown", "keydown"].forEach(function (t) { caja.addEventListener(t, parar, { once: true, capture: true }); });
+    }
+    // los puntos se levantan uno tras otro (1, 2, 3...), descansan y vuelven a empezar
+    if (!editar && !quieto && pins.length && gP.animate) {
+      var turno = 0, seVe = !window.IntersectionObserver;
+      if (window.IntersectionObserver) new IntersectionObserver(function (es) { seVe = es[es.length - 1].isIntersecting; }, { threshold: .25 }).observe(caja);
+      var saltar = function () {
+        var espera = 330;
+        if (volando) turno = 0;
+        else if (seVe && !document.hidden) {
+          var p = gP.querySelector('[data-k="' + turno + '"]');
+          if (p) {
+            p.querySelector(".rm-salto").animate([
+              { transform: "translateY(0)", easing: "cubic-bezier(.2,.7,.3,1)" }, { transform: "translateY(-15px)", offset: .38, easing: "cubic-bezier(.6,0,.8,.4)" },
+              { transform: "translateY(0)", offset: .7, easing: "ease-out" }, { transform: "translateY(-4px)", offset: .84, easing: "ease-in" }, { transform: "translateY(0)" }], { duration: 760 });
+            p.querySelector(".rm-sombra").animate([{ opacity: .35 }, { opacity: .14, offset: .38 }, { opacity: .35, offset: .7 }, { opacity: .35 }], { duration: 760 });
+          }
+          turno++; if (turno >= pins.length) { turno = 0; espera = 2000; }
+        }
+        setTimeout(saltar, espera);
+      };
+      setTimeout(saltar, 500);
     }
     return { pintar: pintar, locales: function () { volar(locales()); }, centrar: function (i) { if (pins[i]) volar({ x: pins[i].x, y: pins[i].y, w: Math.min(v.w, KM * 14) }); } };
   };

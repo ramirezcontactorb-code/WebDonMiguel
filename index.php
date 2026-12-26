@@ -818,7 +818,7 @@ section.band#seguridad{padding-top:56px}
 .rm-c{fill:#c3e8f8;stroke:#fff;transition:fill .2s}.rm-c:hover{fill:#a9def5}.rm-c.on{fill:#01a0e1}
 .rm-t{fill:#1f4b5e;text-anchor:middle;font-weight:600;pointer-events:none}.rm-t{paint-order:stroke;stroke:#c3e8f8;stroke-width:.22em;stroke-linejoin:round}.rm-t.on{fill:#fff;stroke:#0077a8;font-weight:700}
 .rm-pin{cursor:pointer;outline:0}.rm-gota{fill:#ed2939;stroke:#fff;stroke-width:2}.rm-ojo{fill:#fff}.rm-num{fill:#c81e2d;font-size:12px;font-weight:800;text-anchor:middle}
-.rm-guia{stroke:#b81524;pointer-events:none}.rm-guia-p{fill:#b81524;stroke:#fff;pointer-events:none}
+.rm-guia{stroke:#b81524;pointer-events:none}.rm-sombra{fill:#26282c;opacity:.35;pointer-events:none}.rm-guia-p{fill:#b81524;stroke:#fff;pointer-events:none}
 .rm-pin:hover .rm-gota,.rm-pin.sel .rm-gota{fill:#b81524}.rm-pin:focus-visible .rm-gota{stroke:#26282c;stroke-width:3}
 .rm-ct,.rm-zm{position:absolute;z-index:2;display:flex;background:#fff;border-radius:10px;box-shadow:0 6px 18px -8px #26282c80;overflow:hidden}
 .rm-ct{top:14px;right:14px}.rm-zm{right:14px;bottom:14px;flex-direction:column}
@@ -844,6 +844,22 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 @media (max-width:760px){html{scroll-padding-top:122px}.menu{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;font-size:14px}.menu::-webkit-scrollbar{display:none}.menu a{padding:12px 15px;flex:none}}
 @media (max-width:560px){.top .nav{padding-block:9px}.top.scrolled .nav{padding-block:5px}}
 .qri-hoy{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}.qri-hoy li{padding:7px 13px;border-radius:99px;background:#eaf7fd;color:var(--ink);font-size:14.5px;font-weight:600}.qri-hoy b{color:#c81e2d;margin-left:3px}
+/* Logo y nombre: van cambiando de negro a azul, celeste y rojo */
+.logo-color{display:block;flex:none;width:79px;aspect-ratio:79/48;background:currentColor;-webkit-mask:url(img/logo.svg?v=4) center/contain no-repeat;mask:url(img/logo.svg?v=4) center/contain no-repeat}
+.f-logo .logo-color{display:block;color:inherit;width:95px;height:auto;border-radius:0;background:currentColor}
+.top .logo,.f-logo{color:#111}.top .logo .wm,.f-logo .wm{color:inherit!important}
+@keyframes colores{0%,20%{color:#111}25%,45%{color:#0b4ea2}50%,70%{color:#01a0e1}75%,95%{color:#ed2939}100%{color:#111}}
+/* ...y el camión entra manejando de derecha a izquierda, frena, y al terminar los colores se va y vuelve a entrar */
+@keyframes conducir{0%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.16,.6,.3,1)}14%{transform:translateX(-7px);animation-timing-function:ease-in-out}16%,93%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateX(-80vw)}}
+@keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-1.5px) rotate(.8deg)}12.5%{transform:none}14%{transform:rotate(-3.5deg)}16%,93%{transform:none}94%{transform:rotate(3deg)}97%,100%{transform:none}}
+/* líneas de velocidad: van detrás del camión y el nombre, solo mientras se mueve */
+.top .logo{position:relative}
+.top .logo::before,.top .logo::after{content:"";position:absolute;left:calc(100% + 10px);top:50%;height:34px;margin-top:-17px;opacity:0;pointer-events:none;transform-origin:0 50%;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#000 25%,transparent);mask:linear-gradient(90deg,#000 25%,transparent)}
+.top .logo::before{width:150px;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:70% 3px,100% 3px,55% 3px;background-position:0 3px,0 50%,0 31px}
+.top .logo::after{width:110px;left:calc(100% + 26px);background-image:linear-gradient(#01a0e1,#01a0e1),linear-gradient(#ed2939,#ed2939);background-size:100% 2px,75% 2px;background-position:0 10px,0 24px}
+@keyframes rapido{0%{opacity:1;transform:scaleX(1.25)}2%{transform:scaleX(.85)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.8)}8%{transform:scaleX(.9)}11%{opacity:.7;transform:scaleX(.45)}13.5%,93.5%{opacity:0;transform:scaleX(0)}95%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
+.top{overflow:hidden;overflow:clip}.top .js-order{position:relative;z-index:2}
+@media (prefers-reduced-motion:no-preference){.f-logo{animation:colores 16s linear infinite}.top .logo{animation:colores 16s linear infinite,conducir 16s infinite;will-change:transform}.top .logo-color{transform-origin:35% 100%;animation:andar 16s infinite}.top .logo::before{animation:rapido 16s linear infinite}.top .logo::after{animation:rapido 16s linear -.09s infinite}}
 .carr{display:none}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* ===== Celular ===== */
@@ -929,7 +945,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <?php endif; ?>
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><img class="mark" src="img/logo.svg?v=4" width="79" height="48" alt=""><span class="wm">Gas Don Miguel</span></a>
+    <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span></a>
     <a class="btn btn-dark js-order" <?= $pedirAttr ?> style="padding:12px 20px">Hacer pedido</a>
   </div>
     <nav class="menu" aria-label="Secciones">
@@ -1120,7 +1136,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <footer id="contacto">
   <div class="wrap foot">
     <div>
-      <div class="f-logo"><img class="mark" src="img/logo.svg?v=4" width="95" height="58" alt=""><span class="wm">Gas Don Miguel</span></div>
+      <div class="f-logo"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span></div>
       <p>Tu gas de barrio, con despacho a domicilio.</p>
       <div class="gx-sello"><img class="gx-logo-foot" src="<?= e(gj_foto_url($c, 'gasco_logo') ?? 'img/gasco-logo.webp') ?>" alt="Gasco" width="700" height="212"><span>Vendemos gas Gasco</span></div>
       <?php if ($redes): ?><div class="social" aria-label="Redes sociales">

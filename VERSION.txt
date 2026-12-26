@@ -1,6 +1,10 @@
-Versión 7 (26-12-2026)
+Versión 11 (26-12-2026)
 
 Cambios:
+v11 Líneas de velocidad detrás del camión del logo.
+v10 El camión del logo entra manejando de derecha a izquierda.
+v9  El logo y el nombre cambian de color: negro, azul, celeste y rojo.
+v8  Los puntos rojos del mapa se levantan uno tras otro.
 v7  Diseño para celular: precios en lista, locales deslizables, letras y botones más grandes.
 v6  El ahorro del descuento QR se calcula con los precios actuales de MrMatriz.
 v5  Menú nuevo de dos pisos con franja celeste, también en celular.
