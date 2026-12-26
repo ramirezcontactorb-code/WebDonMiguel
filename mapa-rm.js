@@ -48,7 +48,7 @@
       var z = cabe(x0 - m, y0 - m, x1 + m, y1 + m, KM * (ls.length > 1 ? 9 : 24));
       if (!editar) { // deja libre arriba (título) y abajo (precio)
         var W = caja.clientWidth || 1, H = caja.clientHeight || 1, ar = W < 340 ? 88 : 64, ab = 105;
-        z.w = Math.max(z.w, (y1 - y0 + m) * W / Math.max(80, H - ar - ab)); z.y += (ab - ar) / 2 * z.w / W;
+        z.w = Math.max(z.w, (y1 - y0 + m) * W / Math.max(80, H - ar - ab)); z.w = Math.min(z.w, region().w * .9); z.y += (ab - ar) / 2 * z.w / W;
       }
       return z;
     }
@@ -92,6 +92,7 @@
         n.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ir(ev); } });
         return [x - 16 * k, y - 39 * k, x + 16 * k, y + 2 * k];
       });
+      ocup.pins = ocup.slice();
       // tampoco debajo del título ni de los botones
       var bx = caja.getBoundingClientRect(), izq = v.x - v.w / 2, arr = v.y - h / 2;
       [].concat(Array.from(caja.querySelectorAll(".rm-ti,.rm-ct,.rm-zm")), Array.from(caja.parentNode.querySelectorAll(".price-tag"))).forEach(function (c) {
@@ -102,7 +103,7 @@
       var px = W < 420 ? 10 : 11.5;
       gE.textContent = "";
       // primero las comunas con local: su nombre va siempre, adentro si cabe o al lado con una línea
-      var cerca = !editar && v.w < region().w * .6; // de lejos, sin etiquetas
+      var cerca = !editar && v.w < region().w * .95; // de lejos, sin etiquetas
       if (cerca) com.slice().reverse().forEach(function (c) { if (c.on) nombrar(c, ocup, e, px + 1, [izq, arr, izq + v.w, arr + h]); });
       com.forEach(function (c) {
         if (c.on && cerca) return;
@@ -121,8 +122,8 @@
       c.t.style.display = "none"; c.t.classList.add("on");
       var ve = c.dentro.filter(function (q) { return q[0] > vis[0] && q[0] < vis[2] && q[1] > vis[1] && q[1] < vis[3]; });
       if (volando || !ve.length) return;
-      c.t.style.display = ""; c.t.setAttribute("font-size", px * e); c.t.classList.remove("fuera");
-      var tw = c.t.getComputedTextLength() || c.n.length * px * .58 * e, mx = tw / 2 + 2 * e, my = px * .62 * e, mejor = null;
+      c.t.style.display = ""; c.t.setAttribute("font-size", px * e); c.t.classList.add("fuera");
+      var tw = c.t.getComputedTextLength() || c.n.length * px * .58 * e, mx = tw / 2 + 7 * e, my = px * .95 * e, mejor = null;
       var libre = function (x, y, a, b) {
         return x - a > vis[0] && x + a < vis[2] && y - b > vis[1] && y + b < vis[3] && !ocup.some(function (o) { return x - a < o[2] && x + a > o[0] && y - b < o[3] && y + b > o[1]; });
       };
@@ -131,10 +132,13 @@
         var d = Math.hypot(q[0] - c.c[0], q[1] - c.c[1]);
         if ((!mejor || d < mejor.d) && libre(q[0], q[1], mx, my) && en(c, q[0] - mx * .9, q[1]) && en(c, q[0] + mx * .9, q[1])) mejor = { x: q[0], y: q[1], d: d };
       });
-      if (!mejor) { // no cabe adentro: etiqueta al lado
-        mx = tw / 2 + 7 * e; my = px * .95 * e;
+      // si no cabe adentro va al lado; como último recurso puede tapar un punto, pero nunca falta
+      var pts = ocup.pins, total = ocup;
+      for (var vez = 0; vez < 2 && !mejor; vez++) {
+        if (vez) ocup = total.filter(function (o) { return pts.indexOf(o) < 0; });
         var otras = com.filter(function (k) { return k.on && k !== c; });
-        for (var r = 0; r <= 190; r += 7) for (var g = 0; g < 24; g++) {
+        for (var r = 0; r <= (vez ? 420 : 300); r += 7) for (var g = 0; g < 24; g++) {
+          if (mejor && r * e * .15 > mejor.d) break;
           var x = c.c[0] + Math.cos(g * Math.PI / 12) * r * e, y = c.c[1] + Math.sin(g * Math.PI / 12) * r * e;
           if (!libre(x, y, mx + 2 * e, my + 2 * e)) continue;
           var d = 1e9, a = null;
@@ -142,20 +146,17 @@
           var costo = d + r * e * .15;
           if (!mejor || costo < mejor.d) otras.forEach(function (k) { [-1, -.5, 0, .5, 1].forEach(function (s) { [-1, 1].forEach(function (u) { if (en(k, x + s * mx, y + u * my)) costo += 14 * e; }); }); });
           if (d > 0) for (var t = .1; t < 1; t += .2) { var lx = x + (a[0] - x) * t, ly = y + (a[1] - y) * t; if (ocup.some(function (o) { return lx > o[0] && lx < o[2] && ly > o[1] && ly < o[3]; })) costo += 12 * e; }
-          if (!mejor || costo < mejor.d) mejor = { x: x, y: y, d: costo, a: d > 0 ? a : null, f: true };
+          if (!mejor || costo < mejor.d) mejor = { x: x, y: y, d: costo, a: d > 0 ? a : null };
         }
       }
       if (!mejor) { c.t.style.display = "none"; return; }
-      if (mejor.f) {
-        c.t.classList.add("fuera");
-        if (mejor.a) {
-          el("line", { x1: mejor.x, y1: mejor.y, x2: mejor.a[0], y2: mejor.a[1], "class": "rm-lin", "stroke-width": 1.5 * e }, gE);
-          el("circle", { cx: mejor.a[0], cy: mejor.a[1], r: 2.8 * e, "class": "rm-lin-p", "stroke-width": e }, gE);
-        }
-        el("rect", { x: mejor.x - mx, y: mejor.y - my, width: mx * 2, height: my * 2, rx: 5 * e, "class": "rm-et", "stroke-width": e }, gE);
+      if (mejor.a) {
+        el("line", { x1: mejor.x, y1: mejor.y, x2: mejor.a[0], y2: mejor.a[1], "class": "rm-lin", "stroke-width": 1.5 * e }, gE);
+        el("circle", { cx: mejor.a[0], cy: mejor.a[1], r: 2.8 * e, "class": "rm-lin-p", "stroke-width": e }, gE);
       }
+      el("rect", { x: mejor.x - mx, y: mejor.y - my, width: mx * 2, height: my * 2, rx: 5 * e, "class": "rm-et", "stroke-width": e }, gE);
       c.t.setAttribute("x", mejor.x); c.t.setAttribute("y", mejor.y + px * .35 * e);
-      ocup.push([mejor.x - mx, mejor.y - my, mejor.x + mx, mejor.y + my]);
+      total.push([mejor.x - mx, mejor.y - my, mejor.x + mx, mejor.y + my]);
     }
     function lim(z) {
       var r = region(); z.w = Math.min(r.w, Math.max(KM * 1.5, z.w));

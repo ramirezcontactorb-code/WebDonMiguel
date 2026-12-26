@@ -1,6 +1,7 @@
-Versión 16 (26-12-2026)
+Versión 17 (26-12-2026)
 
 Cambios:
+v17 Todas las comunas con local llevan su etiqueta en el mapa.
 v16 Las etiquetas de comunas del mapa salen solo con el zoom puesto.
 v15 En el mapa siempre se lee el nombre de las comunas donde hay local.
 v14 El botón "Hacer pedido" da un saltito y brilla cada 4 segundos.
