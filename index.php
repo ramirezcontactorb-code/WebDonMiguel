@@ -826,7 +826,7 @@ section.band#seguridad{padding-top:56px}
 .rm-c{fill:#c3e8f8;stroke:#fff;transition:fill .2s}.rm-c:hover{fill:#a9def5}.rm-c.on{fill:#01a0e1}
 .rm-t{fill:#1f4b5e;text-anchor:middle;font-weight:600;pointer-events:none}.rm-t{paint-order:stroke;stroke:#c3e8f8;stroke-width:.22em;stroke-linejoin:round}.rm-t.on{fill:#fff;stroke:#0077a8;font-weight:700}
 .rm-pin{cursor:pointer;outline:0}.rm-gota{fill:#ed2939;stroke:#fff;stroke-width:2}.rm-ojo{fill:#fff}.rm-num{fill:#c81e2d;font-size:12px;font-weight:800;text-anchor:middle}
-.rm-pin.grupo .rm-ojo{fill:#ed2939}.rm-pin.grupo .rm-num{fill:#fff;font-size:13px}
+.rm-guia{stroke:#b81524;pointer-events:none}.rm-guia-p{fill:#b81524;stroke:#fff;pointer-events:none}
 .rm-pin:hover .rm-gota,.rm-pin.sel .rm-gota{fill:#b81524}.rm-pin:focus-visible .rm-gota{stroke:#26282c;stroke-width:3}
 .rm-ct,.rm-zm{position:absolute;z-index:2;display:flex;background:#fff;border-radius:10px;box-shadow:0 6px 18px -8px #26282c80;overflow:hidden}
 .rm-ct{top:14px;right:14px}.rm-zm{right:14px;bottom:14px;flex-direction:column}
@@ -1328,6 +1328,6 @@ function gjEstado(){
 })();
 </script>
 <script src="mapa-rm.js?v=<?= @filemtime(__DIR__ . '/mapa-rm.js') ?: 1 ?>"></script>
-<script>MapaRM(document.getElementById("mapaRM"), { locales: <?= json_encode(gj_locales_mapa($c), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?> });</script>
+<script>MapaRM(document.getElementById("mapaRM"), { acercar: 2000, locales: <?= json_encode(gj_locales_mapa($c), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?> });</script>
 </body>
 </html>
