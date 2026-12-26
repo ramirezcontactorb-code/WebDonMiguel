@@ -40,10 +40,10 @@ header('Cache-Control: no-cache, must-revalidate'); // los precios vienen de MrM
 <meta property="og:description" content="<?= e($c['seo']['descripcion']) ?>">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
-<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-<link rel="icon" href="/favicon-96.png?v=5" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<link rel="icon" href="/favicon.ico?v=6" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=6" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=6" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -844,22 +844,37 @@ html{scroll-padding-top:138px}#como-qr{scroll-margin-top:0}
 @media (max-width:760px){html{scroll-padding-top:122px}.menu{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;font-size:14px}.menu::-webkit-scrollbar{display:none}.menu a{padding:12px 15px;flex:none}}
 @media (max-width:560px){.top .nav{padding-block:9px}.top.scrolled .nav{padding-block:5px}}
 .qri-hoy{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}.qri-hoy li{padding:7px 13px;border-radius:99px;background:#eaf7fd;color:var(--ink);font-size:14.5px;font-weight:600}.qri-hoy b{color:#c81e2d;margin-left:3px}
-/* Logo y nombre: van cambiando de negro a azul, celeste y rojo */
-.logo-color{display:block;flex:none;width:79px;aspect-ratio:79/48;background:currentColor;-webkit-mask:url(img/logo.svg?v=4) center/contain no-repeat;mask:url(img/logo.svg?v=4) center/contain no-repeat}
-.f-logo .logo-color{display:block;color:inherit;width:95px;height:auto;border-radius:0;background:currentColor}
-.top .logo,.f-logo{color:#111}.top .logo .wm,.f-logo .wm{color:inherit!important}
-@keyframes colores{0%,20%{color:#111}25%,45%{color:#0b4ea2}50%,70%{color:#01a0e1}75%,95%{color:#ed2939}100%{color:#111}}
-/* ...y el camión entra manejando de derecha a izquierda, frena, y al terminar los colores se va y vuelve a entrar */
-@keyframes conducir{0%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.16,.6,.3,1)}14%{transform:translateX(-7px);animation-timing-function:ease-in-out}16%,93%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateX(-80vw)}}
-@keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-1.5px) rotate(.8deg)}12.5%{transform:none}14%{transform:rotate(-3.5deg)}16%,93%{transform:none}94%{transform:rotate(3deg)}97%,100%{transform:none}}
-/* líneas de velocidad: van detrás del camión y el nombre, solo mientras se mueve */
-.top .logo{position:relative}
-.top .logo::before,.top .logo::after{content:"";position:absolute;left:calc(100% + 10px);top:50%;height:34px;margin-top:-17px;opacity:0;pointer-events:none;transform-origin:0 50%;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#000 25%,transparent);mask:linear-gradient(90deg,#000 25%,transparent)}
-.top .logo::before{width:150px;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:70% 3px,100% 3px,55% 3px;background-position:0 3px,0 50%,0 31px}
-.top .logo::after{width:110px;left:calc(100% + 26px);background-image:linear-gradient(#01a0e1,#01a0e1),linear-gradient(#ed2939,#ed2939);background-size:100% 2px,75% 2px;background-position:0 10px,0 24px}
-@keyframes rapido{0%{opacity:1;transform:scaleX(1.25)}2%{transform:scaleX(.85)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.8)}8%{transform:scaleX(.9)}11%{opacity:.7;transform:scaleX(.45)}13.5%,93.5%{opacity:0;transform:scaleX(0)}95%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
+/* Logo y nombre en celeste. El camión entra manejando, frena y cada 8 segundos da otra vuelta */
+.logo-color{display:block;flex:none;width:79px;aspect-ratio:79/48;background-color:#01a0e1;-webkit-mask:url(img/logo.svg?v=5) center/contain no-repeat;mask:url(img/logo.svg?v=5) center/contain no-repeat}
+.f-logo .logo-color{display:block;width:95px;height:auto;border-radius:0;background:#01a0e1}
+.top .logo .wm,.f-logo .wm{color:#01a0e1!important}
 .top{overflow:hidden;overflow:clip}.top .js-order{position:relative;z-index:2}
-@media (prefers-reduced-motion:no-preference){.f-logo{animation:colores 16s linear infinite}.top .logo{animation:colores 16s linear infinite,conducir 16s infinite;will-change:transform}.top .logo-color{transform-origin:35% 100%;animation:andar 16s infinite}.top .logo::before{animation:rapido 16s linear infinite}.top .logo::after{animation:rapido 16s linear -.09s infinite}}
+.top .logo{position:relative}
+.humo,.pista{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .top .logo{animation:conducir 8s infinite;will-change:transform}
+  .top .logo-color{transform-origin:35% 100%;animation:andar 8s infinite,brillo 8s infinite;background-image:linear-gradient(110deg,transparent 42%,#fffc 50%,transparent 58%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat}
+  .top .wm{display:inline-block;transform-origin:0 100%;animation:nombre 8s infinite}
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){.top .logo .wm{color:transparent!important;background:linear-gradient(110deg,#01a0e1 42%,#a8e3fb 50%,#01a0e1 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:nombre 8s infinite,brillo 8s .12s infinite}}
+  /* líneas de velocidad */
+  .top .logo::before,.top .logo::after{content:"";position:absolute;left:calc(100% + 8px);top:50%;height:36px;margin-top:-18px;opacity:0;pointer-events:none;transform-origin:0 50%;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#000 20%,transparent);mask:linear-gradient(90deg,#000 20%,transparent)}
+  .top .logo::before{width:210px;background-image:linear-gradient(#01a0e1,#01a0e1),linear-gradient(#01a0e1,#01a0e1),linear-gradient(#01a0e1,#01a0e1);background-size:65% 3px,100% 3px,50% 3px;background-position:0 2px,0 50%,0 33px;animation:rapido 8s linear infinite}
+  .top .logo::after{width:150px;left:calc(100% + 26px);background-image:linear-gradient(#6fcdf2,#6fcdf2),linear-gradient(#ed2939,#ed2939);background-size:100% 2px,70% 2px;background-position:0 10px,0 25px;animation:rapido 8s linear -.07s infinite}
+  /* humo */
+  .humo{display:block;position:absolute;left:100%;bottom:2px;width:0;height:0;opacity:0;pointer-events:none;animation:enmarcha 8s linear infinite}
+  .humo i{position:absolute;left:4px;bottom:0;width:13px;height:13px;border-radius:50%;background:#b9dcea;animation:puf .55s ease-out infinite}
+  .humo i:nth-child(2){animation-delay:-.18s;background:#d3e9f2}.humo i:nth-child(3){animation-delay:-.36s}
+  /* pista: rayas del camino que pasan por debajo */
+  .pista{display:block;position:absolute;left:-60px;bottom:-5px;width:calc(100% + 90px);height:2px;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,#9aa7ae 0 16px,transparent 16px 30px);-webkit-mask:linear-gradient(90deg,transparent,#000 20% 75%,transparent);mask:linear-gradient(90deg,transparent,#000 20% 75%,transparent);animation:enmarcha 8s linear infinite,camino .22s linear infinite}
+}
+@keyframes conducir{0%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.2,.65,.3,1)}13%{transform:translateX(-10px);animation-timing-function:ease-in-out}16%{transform:translateX(3px)}18%,87%{transform:none;animation-timing-function:ease-in-out}91%{transform:translateX(12px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateX(-85vw)}}
+@keyframes andar{0%,3%,6%,9%{transform:none}1.5%,4.5%,7.5%{transform:translateY(-2.5px) rotate(1.6deg)}10.5%{transform:none}13%{transform:rotate(-6deg)}15.5%{transform:rotate(2.5deg)}17.5%{transform:rotate(-1deg)}19%,87%{transform:none}91%{transform:rotate(-2deg)}93%,100%{transform:rotate(6deg)}}
+@keyframes nombre{0%,9%{transform:skewX(9deg)}13%{transform:skewX(-10deg)}15.5%{transform:skewX(4deg)}18%,87%{transform:none}91%{transform:skewX(-4deg)}94%,100%{transform:skewX(12deg)}}
+@keyframes brillo{0%,22%{background-position:100% 0}36%,100%{background-position:0 0}}
+@keyframes rapido{0%{opacity:1;transform:scaleX(1.2)}2%{transform:scaleX(.8)}4%{transform:scaleX(1.15)}6%{opacity:1;transform:scaleX(.75)}8%{transform:scaleX(.95)}10.5%{opacity:.8;transform:scaleX(.45)}13%,91%{opacity:0;transform:scaleX(0)}93%{opacity:1;transform:scaleX(.6)}100%{opacity:1;transform:scaleX(1.3)}}
+@keyframes enmarcha{0%,10%{opacity:1}15%,88%{opacity:0}90%,100%{opacity:1}}
+@keyframes puf{0%{transform:scale(.3);opacity:.95}100%{transform:translate(46px,-20px) scale(1.7);opacity:0}}
+@keyframes camino{to{background-position:30px 0}}
 .carr{display:none}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* ===== Celular ===== */
@@ -945,7 +960,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <?php endif; ?>
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span></a>
+    <a class="logo" href="#inicio" aria-label="Gas Don Miguel, inicio"><span class="mark logo-color" aria-hidden="true"></span><span class="wm">Gas Don Miguel</span><span class="humo" aria-hidden="true"><i></i><i></i><i></i></span><span class="pista" aria-hidden="true"></span></a>
     <a class="btn btn-dark js-order" <?= $pedirAttr ?> style="padding:12px 20px">Hacer pedido</a>
   </div>
     <nav class="menu" aria-label="Secciones">

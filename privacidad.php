@@ -12,10 +12,10 @@ $actualizada = is_file(GASJR_DATA . '/config.php') ? date('d-m-Y', filemtime(__F
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Política de privacidad · Gas Don Miguel</title>
 <meta name="description" content="Cómo Gas Don Miguel usa y protege los datos de sus clientes.">
-<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-<link rel="icon" href="/favicon-96.png?v=5" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<link rel="icon" href="/favicon.ico?v=6" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=6" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=6" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -25,7 +25,7 @@ $actualizada = is_file(GASJR_DATA . '/config.php') ? date('d-m-Y', filemtime(__F
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-right,0px)) 72px max(20px,env(safe-area-inset-left,0px))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:40px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#111;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#01a0e1;text-decoration:none}
 .brand span{white-space:nowrap;line-height:1.2}
 @media (max-width:480px){.brand{font-size:17px;gap:8px}.brand .mark{width:56px;height:34px}.back{font-size:13px;text-align:right;line-height:1.3}}
 .back{font-size:14px;font-weight:600;color:var(--brand);text-decoration:none}
@@ -42,7 +42,7 @@ a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 <body>
 <main class="wrap">
   <div class="top">
-    <a class="brand" href="./"><img class="mark" src="img/logo.svg?v=4" width="69" height="42" alt=""><span>Gas Don Miguel</span></a>
+    <a class="brand" href="./"><img class="mark" src="img/logo.svg?v=5" width="69" height="42" alt=""><span>Gas Don Miguel</span></a>
     <a class="back" href="./">← Volver a la página</a>
   </div>
 
