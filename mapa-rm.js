@@ -98,6 +98,8 @@
       [].concat(Array.from(caja.querySelectorAll(".rm-ti,.rm-ct,.rm-zm")), Array.from(caja.parentNode.querySelectorAll(".price-tag"))).forEach(function (c) {
         var r = c.getBoundingClientRect(); ocup.push([izq + (r.left - bx.left - 4) * e, arr + (r.top - bx.top - 4) * e, izq + (r.right - bx.left + 4) * e, arr + (r.bottom - bx.top + 4) * e]);
       });
+      // corte diagonal de la portada: tapa el borde izquierdo del mapa en pantallas anchas
+      if (op.corte && innerWidth > 980) for (var u = 0; u < 4; u++) ocup.push([izq, arr + h * u / 4, izq + (op.corte * (4 - u) / 4 + 4) * e, arr + h * (u + 1) / 4]);
       if (foco !== null) { var f = gP.querySelector('[data-k="' + foco + '"]'); if (f) f.focus({ preventScroll: true }); }
       // nombres de comunas: solo los que caben y no chocan
       var px = W < 420 ? 10 : 11.5;

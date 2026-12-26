@@ -962,6 +962,34 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
 @media (max-width:350px){
   .rm-ct button{padding-left:9px!important;padding-right:9px!important;font-size:12.5px!important}.rm-ti b,.rm-ti strong{font-size:14.5px!important}.rm-ti span,.rm-ti small{display:none!important}.pcard{grid-template-columns:50px minmax(0,1fr)!important}.pbtn{grid-column:1/-1;justify-content:center}.pk{display:inline;white-space:pre}.hero-ctas .btn{font-size:15px;padding-inline:8px!important}.logo .wm{font-size:16px!important}}
+/* ===== Portada: cartel rojo a la izquierda y mapa hasta el borde ===== */
+.hero{background:#c3e8f8}
+.hero .hero-grid{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;gap:0!important;grid-template-columns:54% 46%!important;align-items:stretch!important}
+.hero .hero-copy{background:#d81f30;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 90px) 100%,0 100%);padding:48px 130px 48px max(24px,calc((100vw - 1140px)/2));justify-content:center;position:relative;z-index:3;margin-right:-90px;gap:22px!important}
+.hero .hero-marca{background:#fff;color:#26282c;border-radius:10px;padding:8px 14px;align-self:flex-start}
+.hero h1,.hero h1 .fr{color:#fff;text-transform:uppercase;letter-spacing:-.03em!important;text-wrap:balance}
+.hero h1{font-size:clamp(34px,4.3vw,60px)!important;font-weight:800!important;line-height:1.07!important}
+.hero h1 .fr{align-self:end}
+.hero h1 em{color:#fff!important;white-space:normal!important}.hero h1 em::after{display:none!important}
+.hero .lead{color:#fff;font-size:17.5px}
+.hero .hero-meta,.hero .hero-meta b,.hero .hero-meta .estado{color:#fff!important}
+.hero .hero-ctas .btn-primary{background:#fff!important;color:#d81f30}.hero .hero-ctas .btn-primary:hover{background:#ffe9eb!important}
+.hero .hero-ctas .btn-soft{background:transparent;color:#fff;border-color:#ffffffb0}.hero .hero-ctas .btn-soft:hover{border-color:#fff;background:#ffffff1f}
+.hero .hero-ctas .btn:focus-visible{outline-color:#fff}
+.hero .hero-ctas .btn-primary::before{background:linear-gradient(110deg,transparent 35%,#ed293930 50%,transparent 65%)}
+.hero .stage{max-width:none!important;padding:0!important;margin:0}
+.hero .hero-foto{height:100%;min-height:610px;width:100%;max-height:none!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
+.hero .rm-ti{left:auto;right:16px;top:64px;text-align:right}
+.hero .stage .price-tag{left:96px!important;bottom:24px;transform:none;background:#0077a8;border:0!important;color:#fff;border-radius:12px;padding:16px 22px}.hero .price-tag small,.hero .price-tag span{color:#fff}.hero .stage .price-tag b{color:#fff!important;font-size:32px}
+.fab-call{transition:opacity .25s,visibility .25s}.fab-call.fuera{opacity:0;visibility:hidden;animation:none!important}
+@media (max-width:980px){
+  .hero .hero-grid{grid-template-columns:1fr!important}
+  .hero .hero-copy{margin:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%);padding:24px 20px 58px}
+  .hero .stage{margin-top:-34px}.hero .hero-foto{min-height:400px;height:400px}
+  .hero .rm-ti{left:14px;right:auto;top:48px;text-align:left}.hero .rm-ct{top:44px}
+  .hero .stage .price-tag{left:12px!important;bottom:12px}
+}
+@media (max-width:560px){.hero .hero-copy{gap:18px!important}.hero .lead{font-size:16px}.hero h1{font-size:clamp(28px,8.7vw,36px)!important}.hero .stage .price-tag b{font-size:24px!important}}
 </style>
 </head>
 <body>
@@ -1454,7 +1482,7 @@ function gjEstado(){
 })();
 </script>
 <script src="mapa-rm.js?v=<?= @filemtime(__DIR__ . '/mapa-rm.js') ?: 1 ?>"></script>
-<script>MapaRM(document.getElementById("mapaRM"), { acercar: 2000, locales: <?= json_encode(gj_locales_mapa($c), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?> });</script>
+<script>MapaRM(document.getElementById("mapaRM"), { acercar: 2000, corte: 90, locales: <?= json_encode(gj_locales_mapa($c), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?> });</script>
 <script>
 /* Menú: marca la sección que se está viendo */
 (function(){
@@ -1473,6 +1501,9 @@ function gjEstado(){
 (function(){
   const bar = document.querySelector(".mbar"), cta = document.querySelector(".hero-ctas");
   if (bar && cta && window.IntersectionObserver) new IntersectionObserver(e => bar.classList.toggle("fuera", e[e.length - 1].isIntersecting)).observe(cta);
+  // el botón flotante no tapa el mapa: aparece cuando la portada ya pasó
+  const fab = document.querySelector(".fab-call"), mapa = document.querySelector(".hero");
+  if (fab && mapa && window.IntersectionObserver) new IntersectionObserver(e => fab.classList.toggle("fuera", e[e.length - 1].isIntersecting)).observe(mapa);
   const c = document.getElementById("carr"), l = document.getElementById("listaLocales"); if (!c || !l) return;
   const t = [...l.children], [ant, sig] = c.querySelectorAll("button"), n = document.getElementById("carrN"); let i = 0;
   const ver = () => { const fin = l.scrollLeft + l.clientWidth >= l.scrollWidth - 4, x0 = t[0].offsetLeft;
