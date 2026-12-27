@@ -214,6 +214,18 @@ function gj_horario_filas(array $c): array {
     $h = $c['horario'];
     return [[$h['semana_dias'], $h['semana_horas']], [$h['domingo_dias'], $h['domingo_horas']]];
 }
+/** ¿Este local está marcado en el panel como «Cerrado los domingos»? */
+function gj_cierra_domingo(array $c, array $x): bool { return in_array(gj_pos_clave((string)$x['direccion'], (string)($x['comuna'] ?? '')), (array)($c['cerrado_domingo'] ?? []), true); }
+/** Horario de un local: el general, pero con el domingo cerrado si así se marcó en el panel. */
+function gj_horario_local(array $c, array $x): array {
+    $f = gj_horario_filas($c);
+    if (!gj_cierra_domingo($c, $x)) return $f;
+    [$dias, $horas] = array_pop($f);
+    $f[] = ['Domingo', 'Cerrado'];
+    $otros = trim(preg_replace('/^\s*domingos?\s*(?:,|y|e)?\s*/iu', '', $dias));   // «Domingos y festivos»: los festivos siguen con su horario
+    if ($otros !== '' && $horas !== '') $f[] = [mb_strtoupper(mb_substr($otros, 0, 1)) . mb_substr($otros, 1), $horas];
+    return $f;
+}
 /** Cierre por feriado activo en MrMatriz: ['motivo', 'msg', 'abre'] o null. */
 function gj_cierre(array $c): ?array {
     $z = $c['horario_mm']['cierre'] ?? null;

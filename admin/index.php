@@ -78,12 +78,13 @@ if ($yo && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 @set_time_limit(120);
                 $antes = $c; $serv = true; $pos = array_map(fn($x) => is_string($x) ? $x : '', (array)($_POST['pos'] ?? []));
                 $c['local'] = gj_posicion(['nombre' => post('nombre', 60) ?: 'Gas Don Miguel', 'direccion' => post('direccion', 120), 'comuna' => post('comuna', 60)], $antes['local'], $pos['l1'] ?? '', $serv);
-                $ex = [];
+                $ex = []; $exK = [];
                 foreach (array_slice((array)($_POST['lx_dir'] ?? []), 0, 30, true) as $i => $dir) {
                     $t = fn($k, $m) => mb_substr(trim(is_string($_POST[$k][$i] ?? null) ? $_POST[$k][$i] : ''), 0, $m);
                     $n = ['nombre' => $t('lx_nombre', 60), 'direccion' => $t('lx_dir', 120), 'comuna' => $t('lx_com', 60)];
                     if ($n['direccion'] === '') { if ($n['nombre'] !== '') $err[] = 'Falta la dirección de “' . $n['nombre'] . '”.'; continue; }
                     $ex[] = gj_posicion(['nombre' => $n['nombre'] ?: 'Gas Don Miguel'] + $n, $antes['locales_extra'][$i] ?? [], $pos['x' . $i] ?? '', $serv);
+                    $exK['x' . $i] = end($ex);
                 }
                 $c['locales_extra'] = $ex;
                 if (!empty($c['_locales_mm'])) {   // puntos movidos a mano de los locales del QR 2
@@ -95,6 +96,13 @@ if ($yo && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 $c['local2'] = gj_posicion(['activo' => isset($_POST['l2_activo']), 'nombre' => post('l2_nombre', 60), 'direccion' => post('l2_direccion', 120), 'comuna' => post('l2_comuna', 60),
                                 'titulo_pronto' => post('l2_titulo', 80), 'texto_pronto' => post('l2_texto', 240)], $antes['local2'], $pos['l2'] ?? '', $serv);
                 if ($c['local2']['activo'] && $c['local2']['direccion'] === '') { $err[] = 'Para mostrar el segundo local necesitas escribir su dirección.'; break; }
+                // «Cerrado los domingos» por local. Si cambió la dirección, la marca sigue al local
+                $dom = (array)($c['cerrado_domingo'] ?? []); $si = array_keys((array)($_POST['dom'] ?? [])); $vis = array_map('strval', (array)($_POST['dom_v'] ?? []));
+                foreach (gj_locales($antes) as $x) { if (!in_array($x['k'], $vis, true)) continue;
+                    $nv = str_starts_with($x['k'], 'q') ? $x : ($x['k'] === 'l1' ? $c['local'] : ($x['k'] === 'l2' ? $c['local2'] : ($exK[$x['k']] ?? null)));
+                    $dom = array_diff($dom, [gj_pos_clave($x['direccion'], $x['comuna'])]);
+                    if ($nv && in_array($x['k'], $si, true)) $dom[] = gj_pos_clave($nv['direccion'], $nv['comuna']); }
+                $c['cerrado_domingo'] = array_values(array_unique($dom));
                 $fer = [];
                 foreach (preg_split('/[\r\n,;]+/', (string)($_POST['feriados'] ?? '')) as $l) {
                     $l = trim($l); if ($l === '') continue;
@@ -354,6 +362,12 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=5" width="72" height="44" alt=""
       <div class="mp-l" role="radiogroup" aria-label="Local que quieres mover"><?php foreach ($LM as $i => $x): ?><label><input type="radio" name="mp_sel" value="<?= $i ?>" <?= $i ? '' : 'checked' ?>><span><b><?= $i + 1 ?></b><?= e($x['nombre']) ?><small><?= e($x['direccion']) ?></small><?php if ($x['aprox']): ?><em>Ubicación aproximada</em><?php endif; ?></span></label><input type="hidden" name="pos[<?= e($x['k']) ?>]" id="pos-<?= $i ?>" value=""><?php endforeach; ?></div>
       <div class="mapa-rm" id="mapaPanel"></div>
       <p class="mp-ok" id="mpOk" role="status" hidden>Punto movido. Falta guardar los cambios.</p>
+    </section>
+    <?php $gen = gj_horario_filas($c); $genD = end($gen); ?>
+    <section class="card" id="domingos"><div class="card-h"><h2>Domingos por local</h2></div>
+      <p class="muted small">Todos los locales usan el horario general: <b><?= e(implode(' · ', array_map(fn($f) => implode(' ', $f), $gen))) ?></b>. Activa el botón solo en los locales que no abren el domingo.</p>
+      <?php if (mb_strtolower(trim($genD[1])) === 'cerrado'): ?><p class="mm-aviso">El horario general ya dice que el domingo está cerrado, así que todos aparecen cerrados ese día.</p><?php endif; ?>
+      <ul class="dom-l"><?php foreach (gj_locales($c) as $i => $x): ?><li><span><b><?= $i + 1 ?></b> <?= e($x['comuna'] ?: $x['nombre']) ?><small><?= e($x['direccion']) ?></small></span><input type="hidden" name="dom_v[]" value="<?= e($x['k']) ?>"><label class="switch"><input type="checkbox" name="dom[<?= e($x['k']) ?>]" value="1" aria-label="Cerrado los domingos: <?= e($x['nombre'] . ', ' . $x['direccion']) ?>" <?= gj_cierra_domingo($c, $x) ? 'checked' : '' ?>><span></span><b>Cerrado los domingos</b></label></li><?php endforeach; ?></ul>
     </section>
     <section class="card"><div class="card-h"><h2>Horario de atención</h2></div>
       <?php if (!empty($c['horario_mm'])): ?><p class="mm-aviso"><b>El horario de la página viene de MrMatriz:</b> <?= e(implode(' · ', array_map(fn($f) => implode(' ', $f), gj_horario_filas($c)))) ?>. Se cambia en MrMatriz → Pedido online, igual que el «Cerrado por feriado». Lo de abajo se usa solo si MrMatriz no responde.</p><?php endif; ?>

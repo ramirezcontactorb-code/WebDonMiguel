@@ -14,6 +14,7 @@ return [
     'lat' => -33.4740, 'lng' => -70.6996, 'pos_de' => 'Luis Infante Cerda 6258|Estación Central',   // punto en el mapa de portada
   ],
   'locales_extra' => [],   // del tercer local en adelante: [['nombre' => '', 'direccion' => '', 'comuna' => '', 'lat' => null, 'lng' => null, 'pos_de' => ''], ...]
+  'cerrado_domingo' => [],   // locales que no abren el domingo (se marcan en el panel): ['dirección|comuna', ...]
   'local2' => [
     'activo'    => false,
     'nombre'    => 'Gas Don Miguel 2',

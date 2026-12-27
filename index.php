@@ -1136,7 +1136,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .suc-li u{grid-row:1/3;text-decoration:none;width:26px;height:26px;border-radius:50%;background:#0077a8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;transition:background .2s}.suc-li b{font-size:16px;line-height:1.2;font-weight:700}.suc-li span{font-size:13.5px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .suc-li button:hover{background:#eef8fd}.suc-li button[aria-selected=true]{background:#fdecee}.suc-li button[aria-selected=true] u{background:#d81f30}.suc-li button:focus-visible{outline:3px solid var(--celeste);outline-offset:-3px}
 .suc-pie{border-top:1px solid var(--line);padding:9px 16px 13px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.suc-pie > img{width:76px;height:64px;object-fit:cover;border-radius:8px;flex:none}
-.suc-tx{flex:1 1 calc(100% - 88px);min-width:0;font-size:14px;line-height:1.4}.suc-dir{display:none}.suc-tx p{margin:0;color:#4b4f54}.suc-tx p span{display:block}
+.suc-tx{flex:1 1 calc(100% - 88px);min-width:0;font-size:14px;line-height:1.4}.suc-dir{display:none}.suc-tx p{margin:0;color:#4b4f54}.suc-tx p span{display:block}.suc-tx p .cerr{color:#c41b2b;font-weight:700}
 .suc-ir{flex:1.5 1 0;padding:0 14px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#d81f30;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.suc-ir:hover{background:#b91828}.suc-ll{flex-grow:1;background:#fff;color:#0077a8;box-shadow:inset 0 0 0 2px #0077a8}.suc-ll:hover{background:#eef8fd}.suc-ir:focus-visible{outline:3px solid #26282c;outline-offset:2px}
 @media (min-width:761px) and (max-height:690px){
   .suc-fl{left:8px;top:8px;bottom:8px;width:358px}.suc-li{padding:4px 6px}.suc-li button{min-height:28px;grid-template-columns:32px auto minmax(0,1fr);gap:0 8px;padding-block:0}.suc-li u{grid-row:auto;width:23px;height:23px;font-size:13px}.suc-li b{font-size:15px}.suc-li span{font-size:13px;text-align:right}
@@ -1400,7 +1400,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
           <div class="suc-pie" role="tabpanel" id="suc-p<?= $n ?>" aria-labelledby="suc-b<?= $n ?>"<?= $n ? ' hidden' : '' ?>>
             <?php if ($fu): ?><img src="<?= e($fu) ?>" alt="Fachada de <?= e($x['nombre']) ?>" loading="lazy"><?php endif; ?>
             <div class="suc-tx"><a class="suc-dir" href="<?= e($mu) ?>" target="_blank" rel="noopener"><?= e($x['direccion']) ?><?= $x['comuna'] ? ', ' . e($x['comuna']) : '' ?></a>
-              <p><?php foreach ($hFilas as [$fd, $fh]): ?><span><?= e($fd) ?> <?= e($fh) ?></span> <?php endforeach; ?></p></div>
+              <p><?php foreach (gj_horario_local($c, $x) as [$fd, $fh]): ?><span<?= $fh === 'Cerrado' ? ' class="cerr"' : '' ?>><?= e($fd) ?> <?= e(lcfirst($fh)) ?></span> <?php endforeach; ?></p></div>
             <a class="suc-ir" href="<?= e($mu) ?>" target="_blank" rel="noopener">Cómo llegar</a>
             <a class="suc-ir suc-ll js-tel" href="<?= e(gj_tel_href($tel)) ?>">Llamar</a>
           </div>
@@ -1412,7 +1412,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
       <?php else: ?>
       <div class="locales" id="listaLocales">
         <article class="local reveal"><span class="big">01</span><div><?php if (($L['foto'] ?? '') !== '' && ($fl = gj_foto_url($c, $L['foto']))): ?><img class="local-foto" src="<?= e($fl) ?>" alt="Fachada de <?= e($L['nombre']) ?>" loading="lazy"><?php endif; ?><h3><?= e($L['nombre']) ?></h3>
-          <dl><dt>Dirección</dt><dd><a class="addr" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e($L['direccion']) ?><?= $L['comuna'] ? ', ' . e($L['comuna']) : '' ?></a></dd><dt>Horario</dt><dd><?= e($horaLarga) ?></dd><dt>Teléfono</dt><dd><a class="tn js-num" href="<?= e(gj_tel_href($tel)) ?>"><?= e($tel) ?></a></dd></dl><?= gj_extras_html($c, 'tels') ?>
+          <dl><dt>Dirección</dt><dd><a class="addr" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e($L['direccion']) ?><?= $L['comuna'] ? ', ' . e($L['comuna']) : '' ?></a></dd><dt>Horario</dt><dd><?= e(implode(' · ', array_map(fn($f) => implode(' ', $f), gj_horario_local($c, $L)))) ?></dd><dt>Teléfono</dt><dd><a class="tn js-num" href="<?= e(gj_tel_href($tel)) ?>"><?= e($tel) ?></a></dd></dl><?= gj_extras_html($c, 'tels') ?>
           <a class="maps" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar en Google Maps</a>
           <div class="mapa"><iframe title="Mapa de <?= e($L['nombre']) ?>, <?= e($L['direccion']) ?>" src="<?= e(gj_maps_embed($L['direccion'], $L['comuna'], $L['gm'] ?? '')) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></article>
         <article class="local soon reveal"><span class="big">02</span><div><span class="soon-tag">Próximamente</span><h3><?= e($L2['titulo_pronto']) ?></h3>
