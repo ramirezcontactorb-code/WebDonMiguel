@@ -86,6 +86,12 @@ if ($yo && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     $ex[] = gj_posicion(['nombre' => $n['nombre'] ?: 'Gas Don Miguel'] + $n, $antes['locales_extra'][$i] ?? [], $pos['x' . $i] ?? '', $serv);
                 }
                 $c['locales_extra'] = $ex;
+                if (!empty($c['_locales_mm'])) {   // puntos movidos a mano de los locales del QR 2
+                    $pts = gj_mm_puntos(); $mov = false;
+                    foreach (gj_mm_locales($antes) as $x) { $m = array_map('trim', explode(',', $pos[$x['k']] ?? ''));
+                        if (count($m) === 2 && gj_en_rm($m[0], $m[1])) { $pts[gj_pos_clave($x['direccion'], $x['comuna'])] = ['lat' => round((float)$m[0], 5), 'lng' => round((float)$m[1], 5), 'mano' => 1, 't' => time()]; $mov = true; } }
+                    if ($mov) gj_mm_puntos($pts);
+                }
                 $c['local2'] = gj_posicion(['activo' => isset($_POST['l2_activo']), 'nombre' => post('l2_nombre', 60), 'direccion' => post('l2_direccion', 120), 'comuna' => post('l2_comuna', 60),
                                 'titulo_pronto' => post('l2_titulo', 80), 'texto_pronto' => post('l2_texto', 240)], $antes['local2'], $pos['l2'] ?? '', $serv);
                 if ($c['local2']['activo'] && $c['local2']['direccion'] === '') { $err[] = 'Para mostrar el segundo local necesitas escribir su dirección.'; break; }
@@ -98,7 +104,7 @@ if ($yo && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($err) break;
                 sort($fer);
                 $c['horario'] = ['semana_dias' => post('h_sd', 40), 'semana_horas' => post('h_sh', 40), 'domingo_dias' => post('h_dd', 40), 'domingo_horas' => post('h_dh', 40), 'feriados' => array_values(array_unique($fer))];
-                gj_save_config($c, $quien, 'Actualizó locales y horario'); $ap = array_column(array_filter(gj_locales($c), fn($x) => $x['aprox']), 'nombre');
+                gj_save_config($c, $quien, 'Actualizó locales y horario'); $ap = array_column(array_filter(gj_locales($c), fn($x) => $x['aprox'] && empty($x['fuera'])), 'nombre');
                 if ($ap) flash('Guardado. No pudimos ubicar bien en el mapa: ' . implode(', ', $ap) . '. Quedó al centro de su comuna. Márcalo a mano en «Mapa de la portada».', 'warn');
                 else flash('Locales y horario guardados.');
                 ir('locales');
@@ -133,13 +139,14 @@ if ($yo && $_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'mrmatriz':
                 $url = post('mm_url', 200);
                 if ($url !== '' && (preg_match('~[\s<>"]~', $url) || gj_mm_api(['mrmatriz' => ['url' => $url]]) === '')) { $err[] = 'La dirección de MrMatriz no es válida. Ejemplo: https://midominio.cl'; break; }
-                $c['mrmatriz'] = ['activo' => isset($_POST['mm_activo']) && $url !== '', 'url' => $url, 'precios' => true];
+                $c['mrmatriz'] = ['activo' => isset($_POST['mm_activo']) && $url !== '', 'url' => $url, 'precios' => true, 'qr' => post('mm_qr', 1) === '1' ? '1' : '2', 'locales' => isset($_POST['mm_locales'])];
                 gj_save_config($c, $quien, $c['mrmatriz']['activo'] ? 'Activó la conexión con MrMatriz' : 'Actualizó la conexión con MrMatriz');
                 @unlink(GASJR_DATA . '/mrmatriz-info.json');
                 if ($url !== '') { $i = gj_mm_info($c, true);
                     if (empty($i['ok'])) flash('Guardado, pero MrMatriz no respondió: ' . $i['error'], 'error');
                     elseif (!$i['on']) flash('Guardado. Ojo: en MrMatriz el «Pedido online» está apagado; actívalo en Configuraciones → Pedido online o rechazará los pedidos.', 'error');
-                    else flash('Conexión guardada y probada. Los botones «Hacer pedido» ya llevan a la página del QR.');
+                    elseif (gj_mm_qr($c) === '2' && empty($i['q2'])) flash('Guardado. Ojo: MrMatriz respondió con los datos del QR 1. Activa «Usar el QR 2» en MrMatriz → Configuraciones → Pedido online → QR 2.', 'warn');
+                    else { @set_time_limit(120); gj_mm_ubicar(gj_config(true), 20); flash('Conexión guardada y probada. Los botones «Hacer pedido» ya llevan a la página del QR ' . gj_mm_qr($c) . '.'); }
                 } else flash('Conexión guardada.');
                 ir('mrmatriz');
             case 'foto_subir':
@@ -273,7 +280,7 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=5" width="72" height="44" alt=""
   </header>
   <?php if ($flash): ?><p class="msg <?= e($flash[1]) ?>" role="status"><?= e($flash[0]) ?></p><?php endif; ?>
 
-<?php switch ($seccion): case 'inicio': $pu = gj_pedir_url($c); $mmBase = $pu !== '' ? preg_replace('~/pedir/\?o=link$~', '/', $pu) : ''; ?>
+<?php switch ($seccion): case 'inicio': $pu = gj_pedir_url($c); $mmBase = $pu !== '' ? preg_replace('~/pedir/\?.*$~', '/', $pu) : ''; ?>
   <div class="grid2">
     <section class="card">
       <div class="card-h"><h2>Pedidos</h2><span class="pill <?= $pu ? 'on' : 'off' ?>"><?= $pu ? 'En MrMatriz' : 'Sin conectar' ?></span></div>
@@ -333,6 +340,7 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=5" width="72" height="44" alt=""
   </form>
 <?php break; case 'locales': $L = $c['local']; $L2 = $c['local2']; $H = $c['horario']; ?>
   <form class="stack" method="post"><?= gj_csrf_field() ?><input type="hidden" name="accion" value="locales">
+    <?php if (!empty($c['_locales_mm'])): ?><p class="mm-aviso"><b>La página muestra los <?= count($c['_locales_mm']) ?> locales del QR 2 de MrMatriz.</b> Se agregan, cambian o quitan en MrMatriz → Pedido online → QR 2. Los que están escritos aquí abajo quedan de respaldo. Para usar los de aquí, apaga «Mostrar los locales del QR 2» en <a href="?s=mrmatriz">Conexión MrMatriz</a>.</p><?php endif; ?>
     <section class="card"><div class="card-h"><h2>Local principal</h2><a href="<?= e(gj_maps_url($L['direccion'], $L['comuna'])) ?>" target="_blank" rel="noopener">Ver en Google Maps →</a></div>
       <div class="cols">
         <?= campo('Nombre', 'nombre', $L['nombre'], 'maxlength="60"') ?>
@@ -342,7 +350,7 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=5" width="72" height="44" alt=""
     </section>
     <section class="card"><div class="card-h"><h2>Mapa de la portada</h2></div>
       <p class="muted small">Cada local que guardes aquí aparece solo en el mapa de la Región Metropolitana. Al guardar se busca la dirección en OpenStreetMap. Si un punto no quedó bien, elige el local, acércate y toca el lugar correcto en el mapa. Después guarda.</p>
-      <?php $LM = gj_locales($c); ?>
+      <?php $LM = array_values(array_filter(gj_locales($c), fn($x) => empty($x['fuera']))); ?>
       <div class="mp-l" role="radiogroup" aria-label="Local que quieres mover"><?php foreach ($LM as $i => $x): ?><label><input type="radio" name="mp_sel" value="<?= $i ?>" <?= $i ? '' : 'checked' ?>><span><b><?= $i + 1 ?></b><?= e($x['nombre']) ?><small><?= e($x['direccion']) ?></small><?php if ($x['aprox']): ?><em>Ubicación aproximada</em><?php endif; ?></span></label><input type="hidden" name="pos[<?= e($x['k']) ?>]" id="pos-<?= $i ?>" value=""><?php endforeach; ?></div>
       <div class="mapa-rm" id="mapaPanel"></div>
       <p class="mp-ok" id="mpOk" role="status" hidden>Punto movido. Falta guardar los cambios.</p>
@@ -450,12 +458,14 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=5" width="72" height="44" alt=""
     <div class="gprev"><small>Vista previa</small><b><?= e($S['titulo']) ?></b><span><?= e($S['descripcion']) ?></span></div>
     <div class="actions"><button class="btn" type="submit">Guardar</button></div>
   </form>
-<?php break; case 'mrmatriz': $M = $c['mrmatriz'] + ['activo' => false, 'url' => '', 'precios' => true]; $info = $M['url'] !== '' ? gj_mm_info($c, true) : null; ?>
+<?php break; case 'mrmatriz': $M = $c['mrmatriz'] + ['activo' => false, 'url' => '', 'precios' => true, 'locales' => true]; $info = $M['url'] !== '' ? gj_mm_info($c, true) : null; ?>
   <form class="card" method="post"><?= gj_csrf_field() ?><input type="hidden" name="accion" value="mrmatriz">
     <div class="card-h"><h2>Conexión con MrMatriz</h2><span class="pill <?= gj_mm_activo($c) ? 'on' : 'off' ?>"><?= gj_mm_activo($c) ? 'Conectado' : 'Apagado' ?></span></div>
     <p class="muted">Los botones «Hacer pedido» de la página llevan a la página del QR de MrMatriz («Pide tu gas»). Ahí el cliente pide a domicilio o retiro en local y ve el estado de su pedido. Los pedidos llegan a MrMatriz como «Link directo».</p>
     <?= campo('Dirección de MrMatriz', 'mm_url', $M['url'], 'maxlength="200" placeholder="https://tu-mrmatriz.cl" inputmode="url"', 'La misma dirección con que entras a MrMatriz. Sirve también el link de la página «Pide tu gas» (…/pedir/).') ?>
     <label class="switch"><input type="checkbox" name="mm_activo" id="mm_activo" <?= !empty($M['activo']) ? 'checked' : '' ?>><span></span><b>Conectar con MrMatriz</b></label>
+    <label class="f"><span>QR que usa la página</span><select name="mm_qr" id="mm_qr"><option value="2" <?= gj_mm_qr($c) === '2' ? 'selected' : '' ?>>QR 2</option><option value="1" <?= gj_mm_qr($c) === '1' ? 'selected' : '' ?>>QR 1</option></select><small>De ese QR salen los precios y a ese QR llegan los pedidos.</small></label>
+    <label class="switch"><input type="checkbox" name="mm_locales" id="mm_locales" <?= !empty($M['locales']) ? 'checked' : '' ?>><span></span><b>Mostrar los locales del QR 2</b></label>
     <p class="mm-aviso"><b>Los precios de la página vienen del QR de MrMatriz.</b> Se cambian solo en MrMatriz (Precio Domicilio, Venta Local y Descuento QR) y en 1 minuto se ven en toda la página: portada, tarjetas de precios y asistente.</p>
     <div class="actions"><button class="btn" type="submit">Guardar y probar</button></div>
   </form>
@@ -467,6 +477,9 @@ $MARK = '<img class="mk" src="../img/logo.svg?v=5" width="72" height="44" alt=""
       <ul class="mm-list">
         <li><b>Sistema:</b> <?= e($info['nombre'] ?: 'MrMatriz') ?> <small class="muted">(<?= e($info['api']) ?>)</small></li>
         <?php if (!empty($info['falla'])): ?><li><span class="mm err">Última consulta falló: <?= e($info['falla']) ?>. Se usan los datos del <?= e(date('d/m H:i', strtotime($info['t']))) ?>.</span></li><?php endif; ?>
+        <li><b>QR en uso:</b> <?php if (gj_mm_qr($c) === '1'): ?>QR 1<?php elseif (!empty($info['q2'])): ?><span class="mm ok">QR 2</span><?php else: ?><span class="mm err">MrMatriz responde con los datos del QR 1: activa «Usar el QR 2» en MrMatriz → Configuraciones → Pedido online → QR 2</span><?php endif; ?></li>
+        <?php if (gj_mm_qr($c) === '2'): $lq = $info['locales'] ?? []; ?><li><b>Locales:</b> <?php if (!empty($c['_locales_mm'])): ?><?= count($lq) ?> del QR 2<br><small class="muted"><?= e(implode(' · ', array_map(fn($x) => trim($x['nombre'] . ($x['dir'] !== '' ? ': ' . $x['dir'] : ''), ': '), $lq))) ?></small><?php elseif (!empty($info['q2loc'])): ?>El QR 2 tiene <?= count($lq) ?>, pero la página usa los de este panel<?php elseif (!$lq): ?>MrMatriz no entrega locales (activa «Retiro en local»). La página usa los de este panel<?php else: ?>El QR 2 no tiene locales propios. La página usa los de este panel<?php endif; ?></li><?php endif; ?>
+        <?php if (($info['fono'] ?? '') !== '' && substr(gj_wa_digits($info['fono']), -8) !== substr(gj_wa_digits($c['contacto']['telefono']), -8)): ?><li><b>Teléfono:</b> <span class="mm err">El QR dice <?= e($info['fono']) ?> y esta página <?= e($c['contacto']['telefono']) ?></span><br><small class="muted">Si no es a propósito, cámbialo en <a href="?s=contacto">Contacto</a>.</small></li><?php endif; ?>
         <li><b>Precios del QR:</b>
           <table class="mm-tab"><tr><th></th><?php foreach (GJ_KG as $kg): ?><th><?= $kg ?> kg</th><?php endforeach; ?></tr>
           <?php foreach (['formatos' => 'Domicilio', 'retiro' => 'Retiro en local'] as $lk => $lt): ?><tr><th><?= $lt ?></th><?php foreach (GJ_KG as $kg): $x = gj_mm_kg($info[$lk] ?? [], $kg); ?><td><?= $x ? e(gj_clp($x[0])) . ($x[1] !== null ? '<br><small>QR ' . e(gj_clp($x[1])) . '</small>' : '') : '—' ?></td><?php endforeach; ?></tr><?php endforeach; ?>

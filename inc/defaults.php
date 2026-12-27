@@ -63,7 +63,7 @@ return [
   ]],
   'pedidos' => ['registrar' => true, 'meses_guardado' => 12],
   // Conexión con MrMatriz (sistema de pedidos y reparto): los pedidos a domicilio se envían allá
-  'mrmatriz' => ['activo' => false, 'url' => '', 'precios' => true],
+  'mrmatriz' => ['activo' => false, 'url' => '', 'precios' => true, 'qr' => '2', 'locales' => true]   /* qr: cuál de los 2 QR de MrMatriz usa la página; locales: mostrar los del QR 2 */,
   'fotos'   => [],   // fotos subidas desde el panel (se guardan en gasjr-data/fotos)
   'seo' => [
     'titulo' => 'Gas Don Miguel · Gas licuado a domicilio',

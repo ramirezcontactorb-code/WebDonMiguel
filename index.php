@@ -8,8 +8,8 @@ $hFilas = gj_horario_filas($c);              // con MrMatriz conectado, el horar
 $horaCorta = implode(' ', $hFilas[0]);
 $horaLarga = implode(' · ', array_map(fn($f) => implode(' ', $f), $hFilas));
 $cierre = gj_cierre($c);                      // «Cerrado por feriado» activado en MrMatriz
-$L = $c['local']; $L2 = $c['local2']; $LOC = gj_locales($c);
-$mapsUrl = gj_maps_url($L['direccion'], $L['comuna']);
+$LOC = gj_locales($c); $L = $LOC[0]; $L2 = $c['local2'];
+$mapsUrl = gj_maps_url($L['direccion'], $L['comuna'], $L['gm'] ?? '');
 $items = $c['precios']['items'];
 $mp = (string)$c['precios']['mas_pedido'];
 $fmt = fn($v) => $v === null || $v === '' ? null : number_format((int)$v, 0, ',', '.');
@@ -56,7 +56,7 @@ $grafo = [
   ['@type' => 'Organization', '@id' => $u . '#empresa', 'name' => 'Gas Don Miguel', 'url' => $u, 'logo' => $u . 'favicon-512.png', 'image' => $img, 'telephone' => $tel] + ($redes ? ['sameAs' => array_values($redes)] : []),
   ['@type' => 'WebPage', '@id' => $u . '#pagina', 'url' => $u, 'name' => $c['seo']['titulo'], 'description' => $c['seo']['descripcion'], 'isPartOf' => ['@id' => $u . '#sitio'], 'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $img, 'width' => 1200, 'height' => 1200]],
 ];
-foreach ($LOC as $n => $x) $grafo[] = ['@type' => 'LocalBusiness', '@id' => $u . '#local' . ($n + 1), 'name' => 'Gas Don Miguel' . ($x['comuna'] ? ' ' . $x['comuna'] : ''), 'url' => $u . '#locales', 'image' => $img, 'telephone' => $tel, 'parentOrganization' => ['@id' => $u . '#empresa'], 'address' => ['@type' => 'PostalAddress', 'streetAddress' => $x['direccion'], 'addressLocality' => $x['comuna'], 'addressRegion' => 'Región Metropolitana', 'addressCountry' => 'CL']];
+foreach ($LOC as $n => $x) $grafo[] = ['@type' => 'LocalBusiness', '@id' => $u . '#local' . ($n + 1), 'name' => 'Gas Don Miguel' . ($x['comuna'] ? ' ' . $x['comuna'] : ''), 'url' => $u . '#locales', 'image' => $img, 'telephone' => $tel, 'parentOrganization' => ['@id' => $u . '#empresa'], 'address' => ['@type' => 'PostalAddress', 'streetAddress' => $x['direccion'], 'addressLocality' => $x['comuna']] + (empty($x['fuera']) ? ['addressRegion' => 'Región Metropolitana'] : []) + ['addressCountry' => 'CL']];
 ?>
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $grafo], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="icon" href="/favicon.ico?v=8" sizes="48x48">
@@ -1396,7 +1396,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
           <?php foreach ($LOC as $n => $x): ?><button type="button" role="tab" id="suc-b<?= $n ?>" aria-controls="suc-p<?= $n ?>" aria-selected="<?= $n ? 'false' : 'true' ?>"<?= $n ? ' tabindex="-1"' : '' ?>><u><?= $n + 1 ?></u><b><?= e($x['comuna'] ?: $x['nombre']) ?></b><span><?= e($x['direccion']) ?></span></button>
           <?php endforeach; ?>
         </div>
-        <?php foreach ($LOC as $n => $x): $mu = gj_maps_url($x['direccion'], $x['comuna']); $fs = $n ? ($x['foto'] ?? '') : 'local'; $fu = $fs !== '' ? gj_foto_url($c, $fs) : null; ?>
+        <?php foreach ($LOC as $n => $x): $mu = gj_maps_url($x['direccion'], $x['comuna'], $x['gm'] ?? ''); $fs = $x['foto'] ?? ''; $fu = $fs !== '' ? gj_foto_url($c, $fs) : null; ?>
           <div class="suc-pie" role="tabpanel" id="suc-p<?= $n ?>" aria-labelledby="suc-b<?= $n ?>"<?= $n ? ' hidden' : '' ?>>
             <?php if ($fu): ?><img src="<?= e($fu) ?>" alt="Fachada de <?= e($x['nombre']) ?>" loading="lazy"><?php endif; ?>
             <div class="suc-tx"><a class="suc-dir" href="<?= e($mu) ?>" target="_blank" rel="noopener"><?= e($x['direccion']) ?><?= $x['comuna'] ? ', ' . e($x['comuna']) : '' ?></a>
@@ -1406,15 +1406,15 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
           </div>
         <?php endforeach; ?>
         </div>
-        <?php foreach ($LOC as $n => $x): ?><div class="suc-mapa"<?= $n ? ' hidden' : '' ?>><iframe title="Mapa de <?= e($x['nombre']) ?>, <?= e($x['direccion']) ?>" src="<?= e(gj_maps_embed($x['direccion'], $x['comuna'])) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <?php foreach ($LOC as $n => $x): ?><div class="suc-mapa"<?= $n ? ' hidden' : '' ?>><iframe title="Mapa de <?= e($x['nombre']) ?>, <?= e($x['direccion']) ?>" src="<?= e(gj_maps_embed($x['direccion'], $x['comuna'], $x['gm'] ?? '')) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
         <?php endforeach; ?>
       </div>
       <?php else: ?>
       <div class="locales" id="listaLocales">
-        <article class="local reveal"><span class="big">01</span><div><?php if ($fl = gj_foto_url($c, 'local')): ?><img class="local-foto" src="<?= e($fl) ?>" alt="Fachada de <?= e($L['nombre']) ?>" loading="lazy"><?php endif; ?><h3><?= e($L['nombre']) ?></h3>
+        <article class="local reveal"><span class="big">01</span><div><?php if (($L['foto'] ?? '') !== '' && ($fl = gj_foto_url($c, $L['foto']))): ?><img class="local-foto" src="<?= e($fl) ?>" alt="Fachada de <?= e($L['nombre']) ?>" loading="lazy"><?php endif; ?><h3><?= e($L['nombre']) ?></h3>
           <dl><dt>Dirección</dt><dd><a class="addr" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><?= e($L['direccion']) ?><?= $L['comuna'] ? ', ' . e($L['comuna']) : '' ?></a></dd><dt>Horario</dt><dd><?= e($horaLarga) ?></dd><dt>Teléfono</dt><dd><a class="tn js-num" href="<?= e(gj_tel_href($tel)) ?>"><?= e($tel) ?></a></dd></dl><?= gj_extras_html($c, 'tels') ?>
           <a class="maps" href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar en Google Maps</a>
-          <div class="mapa"><iframe title="Mapa de <?= e($L['nombre']) ?>, <?= e($L['direccion']) ?>" src="<?= e(gj_maps_embed($L['direccion'], $L['comuna'])) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></article>
+          <div class="mapa"><iframe title="Mapa de <?= e($L['nombre']) ?>, <?= e($L['direccion']) ?>" src="<?= e(gj_maps_embed($L['direccion'], $L['comuna'], $L['gm'] ?? '')) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></article>
         <article class="local soon reveal"><span class="big">02</span><div><span class="soon-tag">Próximamente</span><h3><?= e($L2['titulo_pronto']) ?></h3>
           <p><?= e($L2['texto_pronto']) ?></p></div></article>
       </div>
@@ -1799,3 +1799,8 @@ function gjEstado(){
 </script>
 </body>
 </html>
+<?php // Locales nuevos del QR 2 sin punto en el mapa: se buscan después de entregar la página
+if (!empty($c['_locales_mm'])) {
+    if (function_exists('litespeed_finish_request')) litespeed_finish_request(); elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    try { gj_mm_ubicar($c, 1); } catch (Throwable $ex) {}
+}

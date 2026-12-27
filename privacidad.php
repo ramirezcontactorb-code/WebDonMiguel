@@ -3,7 +3,7 @@
 declare(strict_types=1);
 require __DIR__ . '/inc/bootstrap.php';
 try { $c = gj_config(); } catch (Throwable $ex) { $c = gj_merge(gj_defaults(), []); }
-$L = $c['local']; $tel = $c['contacto']['telefono'];
+$L = gj_locales($c)[0]; $tel = $c['contacto']['telefono'];
 $actualizada = is_file(GASJR_DATA . '/config.php') ? date('d-m-Y', filemtime(__FILE__)) : date('d-m-Y');
 ?><!doctype html>
 <html lang="es">
@@ -52,7 +52,7 @@ a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   <div class="box">En simple: usamos tus datos <b>solo para entregarte tu pedido</b>. No los vendemos ni los compartimos con terceros para publicidad.</div>
 
   <h2>1. Quiénes somos</h2>
-  <p><b><?= e($L['nombre']) ?></b>, distribuidora de gas licuado ubicada en <?= e($L['direccion']) ?><?= $L['comuna'] ? ', ' . e($L['comuna']) : '' ?>. Contacto: <?= e($tel) ?> (teléfono y WhatsApp). Somos responsables de los datos que nos entregas a través de este sitio.</p>
+  <p><b><?= e($c['local']['nombre']) ?></b>, distribuidora de gas licuado ubicada en <?= e($L['direccion']) ?><?= $L['comuna'] ? ', ' . e($L['comuna']) : '' ?>. Contacto: <?= e($tel) ?> (teléfono y WhatsApp). Somos responsables de los datos que nos entregas a través de este sitio.</p>
 
   <h2>2. Qué datos recogemos</h2>
   <p>Los pedidos se hacen en nuestra página de pedidos en línea (la misma del código QR de los cilindros), que es parte de nuestro sistema de reparto. Ahí recogemos:</p>
@@ -77,7 +77,7 @@ a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   <p>Guardamos los datos del pedido solo el tiempo necesario para la entrega, la boleta y nuestras obligaciones legales. Puedes pedirnos que los eliminemos cuando quieras.</p>
 
   <h2>5. Con quién los compartimos</h2>
-  <p>Solo con el personal de <?= e($L['nombre']) ?> que gestiona y reparte los pedidos. El sistema de reparto asigna tu pedido a un camión y le muestra al chofer la dirección y el teléfono. El sitio está alojado en Hostinger, que actúa como proveedor de almacenamiento. No compartimos tus datos con otras empresas, salvo que la ley nos obligue.</p>
+  <p>Solo con el personal de <?= e($c['local']['nombre']) ?> que gestiona y reparte los pedidos. El sistema de reparto asigna tu pedido a un camión y le muestra al chofer la dirección y el teléfono. El sitio está alojado en Hostinger, que actúa como proveedor de almacenamiento. No compartimos tus datos con otras empresas, salvo que la ley nos obligue.</p>
 
   <h2>6. Datos guardados en tu teléfono</h2>
   <p>La página de pedidos puede recordar tus datos en tu propio navegador (almacenamiento local) para que tu próximo pedido sea más rápido, y para mostrarte el estado del pedido que hiciste. Lo puedes borrar cuando quieras limpiando los datos del navegador. No usamos cookies de publicidad ni de seguimiento.</p>

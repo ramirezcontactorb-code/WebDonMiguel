@@ -81,7 +81,7 @@ function gj_config(bool $fresh = false): array {
 }
 
 function gj_save_config(array $c, string $quien, string $que): void {
-    unset($c['_precios_mm'], $c['horario_mm']);
+    unset($c['_precios_mm'], $c['horario_mm'], $c['_locales_mm']);
     $f = GASJR_DATA . '/config.php';
     gj_ensure_data();
     if (is_file($f)) {
@@ -282,7 +282,7 @@ function gj_public(array $c): array {
         'pagos'     => array_values($c['pagos']['medios']),
         'notas'     => [
             'domicilio' => 'Precio a domicilio en ' . $c['reparto']['resumen'] . '. Pide por WhatsApp, llamada o con el asistente.',
-            'local'     => count($locales) > 1 ? 'Precio especial retirando en cualquiera de nuestros locales.' : 'Precio especial retirando en nuestro local, ' . $c['local']['direccion'] . '.',
+            'local'     => count($locales) > 1 ? 'Precio especial retirando en cualquiera de nuestros locales.' : 'Precio especial retirando en nuestro local, ' . ($locales[0]['d'] ?? $c['local']['direccion']) . '.',
         ],
         'transferencia' => ($t['activo'] && $t['numero']) ? array_intersect_key($t, array_flip(['banco', 'tipo', 'numero', 'titular', 'rut', 'email'])) : null,
         'registrar' => (bool)$c['pedidos']['registrar'],
@@ -305,9 +305,17 @@ function gj_centro_comuna(string $comuna): array {
 }
 /** Todos los locales que se muestran, con su punto en el mapa. 'aprox' = no se encontró la dirección: va al centro de la comuna. */
 function gj_locales(array $c): array {
+    if (!empty($c['_locales_mm'])) return gj_locales_ubicar(gj_mm_locales($c));   // los del QR 2 de MrMatriz
+    return gj_locales_ubicar(gj_locales_panel($c));
+}
+/** Locales escritos en este panel. */
+function gj_locales_panel(array $c): array {
     $l = [['k' => 'l1', 'foto' => 'local'] + $c['local']];
     if ($c['local2']['activo'] && trim($c['local2']['direccion']) !== '') $l[] = ['k' => 'l2', 'foto' => 'local2'] + $c['local2'];
     foreach (array_values($c['locales_extra'] ?? []) as $i => $x) if (trim($x['direccion'] ?? '') !== '') $l[] = ['k' => 'x' . $i, 'foto' => ''] + $x;
+    return $l;
+}
+function gj_locales_ubicar(array $l): array {
     $vistos = [];
     foreach ($l as &$x) {
         $x['nombre'] = trim($x['nombre'] ?? '') ?: 'Local'; $x['comuna'] = trim($x['comuna'] ?? '');
@@ -322,7 +330,8 @@ function gj_locales(array $c): array {
 }
 /** Lo que usa mapa-rm.js. */
 function gj_locales_mapa(array $c): array {
-    return array_map(fn($x) => ['k' => $x['k'], 'n' => $x['nombre'], 'd' => $x['direccion'], 'c' => $x['comuna'], 'lat' => round((float)$x['lat'], 5), 'lng' => round((float)$x['lng'], 5), 'u' => gj_maps_url($x['direccion'], $x['comuna'])], gj_locales($c));
+    $l = array_values(array_filter(gj_locales($c), fn($x) => empty($x['fuera'])));   // el mapa es solo de la Región Metropolitana
+    return array_map(fn($x) => ['k' => $x['k'], 'n' => $x['nombre'], 'd' => $x['direccion'], 'c' => $x['comuna'], 'lat' => round((float)$x['lat'], 5), 'lng' => round((float)$x['lng'], 5), 'u' => gj_maps_url($x['direccion'], $x['comuna'], $x['gm'] ?? '')], $l);
 }
 /** Busca una dirección en OpenStreetMap (Nominatim). Devuelve [lat, lng], [] si no la encontró, o null si el servicio no respondió. */
 function gj_geocodificar(string $dir, string $comuna): ?array {
@@ -348,10 +357,13 @@ function gj_posicion(array $nuevo, array $viejo, string $marcado, bool &$servici
     }
     return $nuevo + $sin;
 }
-function gj_maps_url(string $dir, string $comuna): string {
+/** $gm = coordenadas «lat,lng» de MrMatriz, para locales sin dirección o sin comuna. */
+function gj_maps_url(string $dir, string $comuna, string $gm = ''): string {
+    if ($gm !== '') return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($gm);
     return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(trim($dir . ', ' . ($comuna ?: 'Santiago') . ', Chile'));
 }
-function gj_maps_embed(string $dir, string $comuna): string {
+function gj_maps_embed(string $dir, string $comuna, string $gm = ''): string {
+    if ($gm !== '') return 'https://www.google.com/maps?q=' . rawurlencode($gm) . '&output=embed';
     return 'https://www.google.com/maps?q=' . rawurlencode(trim($dir . ', ' . ($comuna ?: 'Santiago') . ', Chile')) . '&output=embed';
 }
 
@@ -462,18 +474,84 @@ function gj_http_json(string $metodo, string $url, ?array $body = null, int $tim
     $txt = mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags($raw))), 0, 90);
     return [$code, null, "Respuesta no válida (código $code)" . ($txt !== '' ? ": $txt" : '') . '. Revisa que la dirección sea la de MrMatriz.'];
 }
+/** Cuál QR de MrMatriz usa la página: '2' (desde MrMatriz v398) o '1'. */
+function gj_mm_qr(array $c): string { return ($c['mrmatriz']['qr'] ?? '2') === '1' ? '1' : '2'; }
+/** Locales de retiro que entrega pw_info. */
+function gj_mm_leer_locales(array $j): array {
+    $r = $j['retiro'] ?? null; if (!is_array($r)) return [];
+    $o = [];
+    foreach (is_array($r['locales'] ?? null) && $r['locales'] ? $r['locales'] : [$r] as $x) {
+        if (!is_array($x)) continue;
+        $g = $x['geo'] ?? null; $g = is_array($g) && count($g) === 2 && is_numeric($g[0]) && is_numeric($g[1]) ? [round((float)$g[0], 6), round((float)$g[1], 6)] : null;
+        $d = mb_substr(trim((string)($x['dir'] ?? '')), 0, 160);
+        if ($d !== '' || $g) $o[] = ['nombre' => mb_substr(trim((string)($x['nombre'] ?? '')), 0, 60), 'dir' => $d, 'ref' => mb_substr(trim((string)($x['ref'] ?? '')), 0, 120), 'geo' => $g];
+    }
+    return $o;
+}
+function gj_norm(string $t): string { return trim(preg_replace('/[^a-z0-9]+/', ' ', strtr(mb_strtolower($t), ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n']))); }
+/** Separa «Calle 123, Recoleta» en [calle, comuna]. Si la dirección no trae comuna, la busca en el nombre del local. */
+function gj_dir_comuna(string $dir, string $nombre = ''): array {
+    $com = []; foreach (gj_comunas_rm() as $k => $_) $com[gj_norm($k)] = $k;
+    $p = array_values(array_filter(array_map('trim', explode(',', $dir)), fn($x) => $x !== ''));
+    while (count($p) > 1 && (in_array($n = gj_norm(end($p)), ['chile', 'rm', 'region metropolitana', 'region metropolitana de santiago'], true) || ($n === 'santiago' && isset($com[gj_norm($p[count($p) - 2])])))) array_pop($p);
+    if (count($p) > 1 && isset($com[$n = gj_norm(preg_replace('/^\d{7}\s+/', '', end($p)))])) { array_pop($p); return [implode(', ', $p), $com[$n]]; }
+    $s = ' ' . gj_norm($nombre) . ' ';
+    foreach ($com as $n => $k) if (str_contains($s, " $n ")) return [implode(', ', $p), $k];
+    return [implode(', ', $p), ''];
+}
+/** Puntos del mapa de los locales del QR 2: marcados a mano en el panel o encontrados por la dirección. */
+function gj_mm_puntos(?array $guardar = null): array {
+    $f = GASJR_DATA . '/locales-qr2.json';
+    if ($guardar !== null) { gj_ensure_data(); @file_put_contents($f, json_encode($guardar, JSON_UNESCAPED_UNICODE), LOCK_EX); return $guardar; }
+    $j = is_file($f) ? json_decode((string)@file_get_contents($f), true) : null;
+    return is_array($j) ? $j : [];
+}
+/** Locales del QR 2 listos para la página. Si uno ya está en el panel con la misma dirección, aprovecha su foto y su punto. */
+function gj_mm_locales(array $c): array {
+    $pts = gj_mm_puntos(); $panel = []; $o = [];
+    foreach (gj_locales_panel($c) as $x) $panel[gj_norm((string)$x['direccion'])] ??= $x;
+    foreach ($c['_locales_mm'] as $x) {
+        [$d, $com] = gj_dir_comuna($x['dir'], $x['nombre']);
+        $v = $d !== '' ? ($panel[gj_norm($d)] ?? null) : null;
+        if ($v && $com === '') $com = trim($v['comuna'] ?? '');
+        $g = $x['geo']; $dir = $d ?: ($x['ref'] ?: ($x['nombre'] ?: 'Ver en el mapa'));
+        $k = gj_pos_clave($dir, $com); $p = $pts[$k] ?? null; $pos = null;
+        if (!empty($p['mano'])) $pos = [$p['lat'], $p['lng']];
+        elseif ($g) $pos = $g;
+        elseif ($v && ($v['pos_de'] ?? '') === gj_pos_clave($v['direccion'], $v['comuna'] ?? '') && gj_norm($v['comuna'] ?? '') === gj_norm($com)) $pos = [$v['lat'], $v['lng']];
+        elseif (isset($p['lat'])) $pos = [$p['lat'], $p['lng']];
+        $o[] = ['k' => 'q' . substr(md5($k), 0, 8), 'foto' => $v['foto'] ?? '', 'nombre' => $x['nombre'] ?: 'Local', 'direccion' => $dir, 'comuna' => $com,
+            'lat' => $pos[0] ?? null, 'lng' => $pos[1] ?? null, 'pos_de' => $pos ? $k : '', 'gm' => $g && ($d === '' || $com === '') ? $g[0] . ',' . $g[1] : '', 'fuera' => $g && !gj_en_rm($g[0], $g[1])];
+    }
+    usort($o, fn($a, $b) => $a['fuera'] <=> $b['fuera']);   // los de otra región al final, así los números calzan con el mapa
+    return $o;
+}
+/** Busca en el mapa los locales del QR 2 que aún no tienen punto. Los que no se encuentran se reintentan al día siguiente. */
+function gj_mm_ubicar(array $c, int $max): void {
+    if (empty($c['_locales_mm'])) return;
+    $pts = gj_mm_puntos(); $n = 0;
+    foreach (gj_mm_locales($c) as $x) {
+        $k = gj_pos_clave($x['direccion'], $x['comuna']);
+        if ($x['pos_de'] !== '' || $x['fuera'] || (isset($pts[$k]) && time() - (int)($pts[$k]['t'] ?? 0) < 86400)) continue;
+        if ($n++ >= $max) break;
+        $p = gj_geocodificar($x['direccion'], $x['comuna']);
+        $pts[$k] = ($p ? ['lat' => $p[0], 'lng' => $p[1]] : []) + ['t' => $p === null ? time() - 86400 + 600 : time()];   // servicio caído: en 10 minutos
+        gj_mm_puntos($pts);
+        if ($p === null) break;
+    }
+}
 /** Configuración pública de MrMatriz (pw_info): sectores, horario y precios del QR.
  *  Se guarda 1 minuto. Si MrMatriz no responde, se usa la última copia buena y se reintenta al minuto. */
 function gj_mm_info(array $c, bool $fresco = false): array {
     $api = gj_mm_api($c); if ($api === '') return ['ok' => false, 'error' => 'Falta la dirección de MrMatriz.'];
-    $f = GASJR_DATA . '/mrmatriz-info.json';
+    $f = GASJR_DATA . '/mrmatriz-info.json'; $qr = gj_mm_qr($c);
     $old = is_file($f) ? json_decode((string)@file_get_contents($f), true) : null;
-    if (!is_array($old) || ($old['api'] ?? '') !== $api) $old = null;
+    if (!is_array($old) || ($old['api'] ?? '') !== $api || ($old['qr'] ?? '') !== $qr) $old = null;
     if (!$fresco && $old) {
         $edad = time() - (int)($old['ts'] ?? 0);
         if ($edad < 60 || time() - (int)($old['falla_ts'] ?? 0) < 60) return $old;
     }
-    [$code, $j, $err] = gj_http_json('GET', $api . '?a=pw_info&o=link', null, 8);
+    [$code, $j, $err] = gj_http_json('GET', $api . '?a=pw_info&o=link' . ($qr === '2' ? '&q=2' : ''), null, 8);
     if (!$j || !empty($j['error'])) {
         $e = $j ? (string)$j['error'] : ($err ?: "Error $code");
         if ($old && !empty($old['ok'])) { $old['falla'] = $e; $old['falla_ts'] = time(); @file_put_contents($f, json_encode($old, JSON_UNESCAPED_UNICODE), LOCK_EX); return $old; }
@@ -481,7 +559,14 @@ function gj_mm_info(array $c, bool $fresco = false): array {
     }
     $fm = fn($x) => ['id' => (string)($x['id'] ?? ''), 'base' => (string)($x['base'] ?? ''), 'nom' => (string)($x['nom'] ?? ''), 'g' => !empty($x['g']), 'precio' => (int)($x['precio'] ?? 0), 'dqr' => max(0, (int)($x['dqr'] ?? 0))];
     $ret = is_array($j['retiro'] ?? null) ? $j['retiro'] : null;
-    $r = ['ok' => true, 'on' => !empty($j['on']), 'nombre' => (string)($j['nombre'] ?? ''), 'abierto' => !empty($j['abierto']), 'horario' => (string)($j['horario'] ?? ''),
+    // Si el QR 2 está apagado, MrMatriz contesta con los datos del QR 1: se comparan para no mostrar locales que no corresponden
+    $loc = gj_mm_leer_locales($j); $q2 = false; $q2loc = false;
+    if ($qr === '2') {
+        [, $j1] = gj_http_json('GET', $api . '?a=pw_info&o=link', null, 8);
+        if (is_array($j1) && empty($j1['error'])) { $q2loc = $loc && $loc !== gj_mm_leer_locales($j1); $q2 = $q2loc || ($j['nombre'] ?? '') !== ($j1['nombre'] ?? '') || ($j['fono'] ?? '') !== ($j1['fono'] ?? ''); }
+        elseif ($old) { $q2 = !empty($old['q2']); $q2loc = !empty($old['q2loc']); if ($q2loc && !$loc) $q2loc = false; }
+    }
+    $r = ['ok' => true, 'qr' => $qr, 'q2' => $q2, 'q2loc' => $q2loc, 'locales' => $loc, 'fono' => mb_substr(trim((string)($j['fono'] ?? '')), 0, 30), 'on' => !empty($j['on']), 'nombre' => (string)($j['nombre'] ?? ''), 'abierto' => !empty($j['abierto']), 'horario' => (string)($j['horario'] ?? ''),
         'sectores' => array_values(array_filter(array_map('strval', (array)($j['sectores'] ?? [])))),
         'formatos' => array_map($fm, (array)($j['formatos'] ?? [])),
         'retiro' => $ret ? array_map($fm, (array)($ret['formatos'] ?? [])) : [],
@@ -517,6 +602,7 @@ function gj_mm_aplicar_precios(array $c): array {
     }
     if ($i['formatos'] || $i['retiro']) $c['precios']['descuento'] = $hayQR;
     $c['_precios_mm'] = true;
+    if (!empty($c['mrmatriz']['locales']) && !empty($i['q2loc'])) $c['_locales_mm'] = $i['locales'];
     // Horario: si MrMatriz lo informa, manda el de MrMatriz (Lunes a viernes / Sábado / Domingo) y su cierre por feriado
     $dias = []; $filas = [];
     foreach (array_slice($i['semana'] ?? [], 0, 3) as $n => [$t, $hrs]) {
@@ -560,7 +646,7 @@ function gj_mm_enviar(array $c, array $p): array {
         }
         else { $calle = (string)($p['dir'] ?? ''); $num = 's/n'; }
     }
-    $body = ['items' => $items, 'nombre' => (string)($p['nombre'] ?? '') ?: 'Cliente web Gas Don Miguel', 'fono' => (string)($p['fono'] ?? ''),
+    $body = ['q' => gj_mm_qr($c) === '2' ? '2' : '', 'items' => $items, 'nombre' => (string)($p['nombre'] ?? '') ?: 'Cliente web Gas Don Miguel', 'fono' => (string)($p['fono'] ?? ''),
         'calle' => mb_substr($calle, 0, 120), 'num' => mb_substr($num, 0, 12), 'depto' => mb_substr((string)($p['depto'] ?? ''), 0, 20), 'block' => '',
         'sector' => (string)($p['comuna'] ?? ''), 'ref' => mb_substr($ref, 0, 120), 'medio' => $medio, 'o' => 'link'];
     [$code, $j, $err] = gj_http_json('POST', gj_mm_api($c) . '?a=pw_pedir', $body, 12);
@@ -578,5 +664,5 @@ function gj_mm_marcar(string $id, array $r): void {
 /** Link de la página «Pide tu gas» de MrMatriz (la misma del QR), para los botones «Hacer pedido». '' si no está conectado. */
 function gj_pedir_url(array $c): string {
     if (!gj_mm_activo($c)) return '';
-    return preg_replace('~/api/index\.php$~', '', gj_mm_api($c)) . '/pedir/?o=link';
+    return preg_replace('~/api/index\.php$~', '', gj_mm_api($c)) . '/pedir/?o=link' . (gj_mm_qr($c) === '2' ? '&q=2' : '');
 }

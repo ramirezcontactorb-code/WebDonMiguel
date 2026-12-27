@@ -59,7 +59,9 @@ Sin credenciales en el código, contraseñas cifradas (bcrypt), bloqueo de 15 mi
 
 ## Conexión con MrMatriz
 
-La página no toma pedidos: todos los botones «Hacer pedido» llevan a la página del QR de MrMatriz («Pide tu gas», `/pedir/?o=link`). Ahí el cliente pide y sigue su pedido. Los precios de toda la página también salen de MrMatriz (Precio Domicilio, Venta Local y Descuento QR) y se actualizan en 1 minuto.
+La página no toma pedidos: todos los botones «Hacer pedido» llevan a la página del QR de MrMatriz («Pide tu gas», `/pedir/?o=link&q=2`). Ahí el cliente pide y sigue su pedido. Los precios de toda la página también salen de MrMatriz (Precio Domicilio, Venta Local y Descuento QR) y se actualizan en 1 minuto.
+
+Desde la v34 la página usa el **QR 2** de MrMatriz (v398 o superior): pedidos, precios y locales. Debe estar activo en MrMatriz → Configuraciones → Pedido online → QR 2. Se puede volver al QR 1 en el panel → Conexión MrMatriz.
 
 1. En MrMatriz: Configuraciones → Pedido online → **activar**.
 2. En el panel de Gas Don Miguel: **Conexión MrMatriz** → pega el link del QR o la dirección de MrMatriz → activa **Conectar con MrMatriz** → **Guardar y probar**.
